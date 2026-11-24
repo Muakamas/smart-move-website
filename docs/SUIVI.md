@@ -25,3 +25,20 @@ Navigation complète en FR, EN et LN · changement de langue sur la même page �
 - Lingala rédigé par Claude, **non validé** : à relire avant toute communication publique.
 - La police Poppins n'a pas les lettres ɛ et ɔ (repli sur la police système si elles sont utilisées).
 - Documents de candidats = données sensibles : la durée de conservation (D-03) et la double authentification (D-17) sont à régler **avant** la mise en ligne.
+
+## Étape 2 — 24 novembre 2026 : réseaux sociaux
+
+### Réalisé
+- **Guide des réseaux sociaux** ([07_RESEAUX_SOCIAUX.md](07_RESEAUX_SOCIAUX.md)) : plateformes et phases, sécurité des comptes, rôles et validation, ligne éditoriale et interdits, liens suivis, réponses types FR/LN, escalade et crise, outils, calendrier type et rapport mensuel.
+- **Origine des demandes** : chaque demande enregistre la source mesurée (lien suivi `utm_*` ou réseau d'où vient la visite, premier contact conservé 30 jours dans un cookie signé sans donnée personnelle) et la réponse facultative « Comment avez-vous connu SMART MOVE ? ».
+- **Page d'administration « Origine des demandes »** : demandes reçues et retenues par source et par campagne, avec un générateur de liens suivis. Chaque rôle n'y voit que les demandes qu'il a le droit de consulter.
+- **Images de partage** : 9 thèmes × 3 langues, aux couleurs de la charte, avec balises Open Graph et Twitter complètes.
+- **WhatsApp** : bouton sur la page Contact et lien dans le pied de page, dès que le numéro est saisi dans les réglages.
+- Pages Cookies et Confidentialité de départ complétées (cookie `sm_src`, origine des demandes).
+- 32 tests automatisés (8 nouveaux).
+
+### Reste à faire
+Décisions RS-01 à RS-09. Création et sécurisation des comptes. Modèles Canva. Calendrier du premier mois.
+
+### Point d'attention
+La base locale de développement a été mise à jour. Sur une base déjà en service, les pages Cookies et Confidentialité devraient être mises à jour à la main dans l'administration, car le contenu de départ n'écrase jamais les modifications. Aucune base n'est encore en service.

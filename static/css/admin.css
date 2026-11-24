@@ -13,3 +13,7 @@
 #site-name img { display: block; height: auto; }
 .module h2, .module caption, .inline-group h2 { background: #0073C6; }
 .module h2, .module caption, .inline-group h2 { color: #FFFFFF; }
+.sm-origin .module { margin-bottom: 24px; max-width: 980px; }
+.sm-origin table { width: 100%; }
+.sm-origin .num { text-align: right; width: 90px; }
+.sm-origin .sm-link { width: 100%; max-width: 900px; font-family: monospace; }

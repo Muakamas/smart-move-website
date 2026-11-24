@@ -1,0 +1,29 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Accueil</a> › Origine des demandes</div>{% endblock %}
+{% block content %}
+<div id="content-main" class="sm-origin">
+  <p>Période :
+  {% for value, label in periods %}{% if value == period %}<strong>{{ label }}</strong>{% else %}<a href="?periode={{ value }}">{{ label }}</a>{% endif %}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+
+  <div class="module"><h2>Demandes reçues</h2>
+  <table><tbody>{% for name, n in totals %}<tr><td>{{ name }}</td><td class="num">{{ n }}</td></tr>{% endfor %}</tbody></table></div>
+
+  <div class="module"><h2>Origine mesurée (liens suivis et réseaux référents)</h2>
+  <table><thead><tr><th>Source</th><th>Campagne</th><th class="num">Demandes</th><th class="num">Retenues</th><th>Détail</th></tr></thead><tbody>
+  {% for key, cell in measured %}<tr><td>{{ key.0 }}</td><td>{{ key.1 }}</td><td class="num">{{ cell.total }}</td><td class="num">{{ cell.ok }}</td>
+  <td>{% for name, n in cell.by.items %}{{ name }} : {{ n }}{% if not forloop.last %} · {% endif %}{% endfor %}</td></tr>
+  {% empty %}<tr><td colspan="5">Aucune demande sur la période.</td></tr>{% endfor %}</tbody></table>
+  <p class="help">« Direct / inconnu » : lien tapé, partagé sans paramètres, ou application qui masque son origine (fréquent avec WhatsApp). D'où l'intérêt des liens suivis ci-dessous.</p></div>
+
+  <div class="module"><h2>Origine déclarée (« Comment nous avez-vous connus ? »)</h2>
+  <table><thead><tr><th>Réponse</th><th class="num">Demandes</th><th class="num">Retenues</th></tr></thead><tbody>
+  {% for label, cell in declared %}<tr><td>{{ label }}</td><td class="num">{{ cell.total }}</td><td class="num">{{ cell.ok }}</td></tr>
+  {% empty %}<tr><td colspan="3">Aucune demande sur la période.</td></tr>{% endfor %}</tbody></table></div>
+
+  <div class="module"><h2>Créer un lien suivi pour une publication</h2>
+  <form method="get"><table><tbody>{{ form.as_table }}</tbody></table>
+  <p><input type="submit" class="default" value="Créer le lien"></p></form>
+  {% if link %}<p><strong>Lien à publier :</strong></p><p><input type="text" readonly value="{{ link }}" class="vTextField sm-link"></p>
+  <p class="help">Copiez ce lien dans la publication. Pour un QR code (affiche, véhicule), utilisez la source « affiche » et le type « Imprimé / QR code ».</p>{% endif %}</div>
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "admin/index.html" %}
+{% block content %}
+<div class="module sm-shortcut"><h2>Suivi</h2><table><tbody><tr><th scope="row"><a href="{% url 'admin-origin' %}">Origine des demandes et liens suivis</a></th><td>Quels réseaux apportent des demandes ; créer un lien pour une publication</td></tr></tbody></table></div>
+{{ block.super }}
+{% endblock %}

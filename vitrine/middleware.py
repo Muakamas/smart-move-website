@@ -3,7 +3,7 @@ from django.contrib.auth.signals import user_login_failed
 from django.dispatch import receiver
 from django.http import HttpResponse
 
-from . import security
+from . import attribution, security
 from .i18n import LANGUAGES
 
 PUBLIC_CSP = (
@@ -45,6 +45,8 @@ class SiteLanguageMiddleware:
         request.lang = None
         response = self.get_response(request)
         lang = getattr(request, "lang", None)
+        if lang and response.status_code == 200:
+            attribution.remember(request, response)
         if lang and request.COOKIES.get(self.COOKIE) != lang:
             response.set_cookie(self.COOKIE, lang, max_age=365 * 24 * 3600, samesite="Lax",
                                 secure=not settings.DEBUG, httponly=True)

@@ -623,6 +623,60 @@
   "ln": "Iyo, mpo na nyonso",
   "note": ""
  },
+ "choice.heard.facebook": {
+  "fr": "Facebook",
+  "en": "Facebook",
+  "ln": "Facebook",
+  "note": ""
+ },
+ "choice.heard.field": {
+  "fr": "Sur le terrain (véhicule, affiche, événement)",
+  "en": "In the field (vehicle, poster, event)",
+  "ln": "Na balabala (motuka, affiche, fête)",
+  "note": ""
+ },
+ "choice.heard.friend": {
+  "fr": "Par un proche ou un collègue",
+  "en": "From a friend or colleague",
+  "ln": "Na moninga to moto ya libota",
+  "note": ""
+ },
+ "choice.heard.instagram": {
+  "fr": "Instagram",
+  "en": "Instagram",
+  "ln": "Instagram",
+  "note": ""
+ },
+ "choice.heard.linkedin": {
+  "fr": "LinkedIn",
+  "en": "LinkedIn",
+  "ln": "LinkedIn",
+  "note": ""
+ },
+ "choice.heard.other": {
+  "fr": "Autre",
+  "en": "Other",
+  "ln": "Mosusu",
+  "note": ""
+ },
+ "choice.heard.search": {
+  "fr": "Recherche sur Internet",
+  "en": "Internet search",
+  "ln": "Koluka na internet",
+  "note": ""
+ },
+ "choice.heard.tiktok": {
+  "fr": "TikTok",
+  "en": "TikTok",
+  "ln": "TikTok",
+  "note": ""
+ },
+ "choice.heard.whatsapp": {
+  "fr": "WhatsApp",
+  "en": "WhatsApp",
+  "ln": "WhatsApp",
+  "note": ""
+ },
  "choice.need.dedicated": {
   "fr": "Véhicule avec chauffeur à disposition",
   "en": "Dedicated vehicle with driver",
@@ -927,6 +981,24 @@
   "fr": "Accès rapides",
   "en": "Quick links",
   "ln": "Nzela ya noki",
+  "note": ""
+ },
+ "contact.whatsapp": {
+  "fr": "WhatsApp",
+  "en": "WhatsApp",
+  "ln": "WhatsApp",
+  "note": ""
+ },
+ "contact.whatsapp_cta": {
+  "fr": "Nous écrire sur WhatsApp",
+  "en": "Message us on WhatsApp",
+  "ln": "Tikela biso maloba na WhatsApp",
+  "note": ""
+ },
+ "contact.whatsapp_note": {
+  "fr": "Pour une candidature ou une demande d'entreprise, utilisez plutôt le formulaire dédié : il est suivi par l'équipe concernée.",
+  "en": "For an application or a business request, please use the dedicated form: it is followed up by the right team.",
+  "ln": "Mpo na esengi ya mosala to ya entreprise, salela formulaire na yango : ekipi oyo etali yango ekolanda yango.",
   "note": ""
  },
  "coverage.expand": {
@@ -1427,6 +1499,12 @@
   "ln": "Cookies",
   "note": ""
  },
+ "footer.follow": {
+  "fr": "Suivez-nous",
+  "en": "Follow us",
+  "ln": "Landa biso",
+  "note": ""
+ },
  "footer.join": {
   "fr": "Nous rejoindre",
   "en": "Join us",
@@ -1617,6 +1695,12 @@
   "fr": "Avez-vous un permis de conduire valide ?",
   "en": "Do you hold a valid driving licence?",
   "ln": "Ozali na permis ya kotambwisa oyo ezali malamu ?",
+  "note": ""
+ },
+ "form.heard_from.label": {
+  "fr": "Comment avez-vous connu SMART MOVE ?",
+  "en": "How did you hear about SMART MOVE?",
+  "ln": "Oyokaki SMART MOVE ndenge nini ?",
   "note": ""
  },
  "form.job_title.label": {

@@ -59,4 +59,5 @@ Chaque formulaire : une colonne sur téléphone, champs facultatifs signalés, e
 | Offres d'emploi | Publier avec une date limite. Une offre expirée disparaît automatiquement |
 | FAQ, zones, pages légales | Modifier, ordonner, publier. État des zones : disponible, lancement progressif, à l'étude. Case « validé par un juriste » |
 | Réglages du site | Coordonnées, réseaux sociaux, état de l'application, liens vers les boutiques, e-mails à prévenir |
+| Origine des demandes et liens suivis | Demandes reçues et retenues par source, campagne et réponse déclarée ; créer un lien suivi à publier sur un réseau social |
 | Demandes (6 types) | Lister, filtrer, rechercher, changer l'état, annoter, télécharger les documents (selon le rôle), exporter en CSV |

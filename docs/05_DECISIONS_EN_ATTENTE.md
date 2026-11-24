@@ -26,7 +26,7 @@ Le site fonctionne **sans** ces décisions : chaque point est remplacé par un t
 | D-13 | **Relecture du lingala** par des locuteurs de Kinshasa (599 textes, tous marqués « à relire ») et de l'anglais | Export CSV depuis l'administration, relecture d'environ 3 heures à deux, puis import |
 | D-14 | Mesure d'audience | Outil sans cookie et respectueux de la vie privée (Plausible, Umami auto-hébergé) |
 | D-15 | Hébergement (voir 02 §6) | Petit serveur virtuel, environ 5 à 10 USD par mois |
-| D-16 | Réseaux sociaux officiels (adresses) | — |
+| D-16 | Réseaux sociaux : plateformes, noms, organisation, budget | Voir les décisions RS-01 à RS-09 de [07_RESEAUX_SOCIAUX.md](07_RESEAUX_SOCIAUX.md#12-décisions-du-fondateur) |
 
 ## C. Sécurité et exploitation
 

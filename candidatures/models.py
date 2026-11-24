@@ -78,6 +78,19 @@ class PrivateDocument(models.Model):
         return f"{self.get_kind_display()} — {self.original_name}"
 
 
+HEARD_FROM = [
+    ("facebook", "Facebook"),
+    ("whatsapp", "WhatsApp"),
+    ("tiktok", "TikTok"),
+    ("instagram", "Instagram"),
+    ("linkedin", "LinkedIn"),
+    ("friend", "Bouche-à-oreille"),
+    ("search", "Recherche sur Internet"),
+    ("field", "Sur le terrain (véhicule, affiche, événement)"),
+    ("other", "Autre"),
+]
+
+
 class Submission(models.Model):
     """Champs communs à toutes les demandes."""
 
@@ -91,6 +104,12 @@ class Submission(models.Model):
     created_at = models.DateTimeField("reçu le", auto_now_add=True, db_index=True)
     updated_at = models.DateTimeField("mis à jour le", auto_now=True)
     ip_hash = models.CharField("empreinte réseau", max_length=32, editable=False)
+    # Origine (voir docs/07_RESEAUX_SOCIAUX.md) : déclarée par la personne, et mesurée par le lien suivi.
+    heard_from = models.CharField("nous a connus par (déclaré)", max_length=20, choices=HEARD_FROM, blank=True, db_index=True)
+    source = models.CharField("source mesurée", max_length=60, blank=True, db_index=True,
+                              help_text="utm_source du lien suivi, ou réseau social d'où vient la visite.")
+    medium = models.CharField("canal mesuré", max_length=60, blank=True)
+    campaign = models.CharField("campagne", max_length=80, blank=True, db_index=True)
     documents = GenericRelation(PrivateDocument)
 
     class Meta:

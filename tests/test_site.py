@@ -272,3 +272,81 @@ class CommunicationRulesTests(Base):
         for key, v in content.items():
             with self.subTest(key=key):
                 self.assertTrue(v["fr"].strip() and v["en"].strip() and v["ln"].strip())
+
+
+class SocialAndOriginTests(Base):
+    """Étape 2 : origine des demandes, images de partage, WhatsApp."""
+
+    def waitlist(self, path="/fr/application/", **extra):
+        data = {"form": "waitlist", "ts": self.ts(), "full_name": "A B", "phone": "+243812345678",
+                "profile": "client", "consent": "on", "website": ""}
+        data.update(extra)
+        return self.client.post(path, data)
+
+    def test_tracked_link_is_attached_to_the_request(self):
+        self.client.get("/fr/?utm_source=Facebook&utm_medium=paid&utm_campaign=Recrutement Dec")
+        self.client.get("/fr/devenir-chauffeur/")  # navigation sans paramètres
+        self.waitlist(heard_from="friend")
+        w = WaitlistSignup.objects.get()
+        self.assertEqual((w.source, w.medium, w.campaign), ("facebook", "paid", "recrutement-dec"))
+        self.assertEqual(w.heard_from, "friend")
+
+    def test_first_contact_is_kept(self):
+        self.client.get("/fr/?utm_source=linkedin&utm_medium=social")
+        self.client.get("/fr/?utm_source=tiktok&utm_medium=social")
+        self.waitlist()
+        self.assertEqual(WaitlistSignup.objects.get().source, "linkedin")
+
+    def test_social_referrer_without_tracked_link(self):
+        self.client.get("/fr/", HTTP_REFERER="https://l.facebook.com/l.php?u=x")
+        self.waitlist()
+        w = WaitlistSignup.objects.get()
+        self.assertEqual((w.source, w.medium), ("facebook", "social"))
+
+    def test_no_origin_and_forged_cookie(self):
+        self.client.cookies["sm_src"] = "forged"
+        self.waitlist()
+        w = WaitlistSignup.objects.get()
+        self.assertEqual((w.source, w.heard_from), ("", ""))
+
+    def test_invalid_heard_from_is_rejected(self):
+        r = self.waitlist(heard_from="hacker")
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(WaitlistSignup.objects.exists())
+
+    def test_share_images_exist_for_every_page_and_language(self):
+        from vitrine.share import theme_for
+
+        for lang in LANGUAGES:
+            for route in ROUTES:
+                with self.subTest(lang=lang, route=route):
+                    path = Path(settings.BASE_DIR) / "static" / "img" / "share" / f"{theme_for(route)}-{lang}.png"
+                    self.assertTrue(path.exists(), path)
+        body = self.client.get("/en/become-a-driver/").content.decode()
+        self.assertIn("img/share/drivers-en.png", body)
+        self.assertIn('property="og:description"', body)
+        self.assertIn('name="twitter:card" content="summary_large_image"', body)
+
+    def test_whatsapp_button_appears_when_configured(self):
+        from vitrine.models import SiteSettings
+
+        self.assertNotIn("wa.me", self.client.get("/fr/contact/").content.decode())
+        s = SiteSettings.load()
+        s.whatsapp = "+243 81 234 5678"
+        s.save()
+        self.assertContains(self.client.get("/fr/contact/"), "https://wa.me/243812345678")
+
+    def test_origin_page_and_link_builder(self):
+        url = f"/{settings.ADMIN_PATH}origine-des-demandes/"
+        self.assertEqual(self.client.get(url).status_code, 302)
+        editor = User.objects.create_user("ed", password="Mot de passe test 1!", is_staff=True)
+        editor.groups.add(Group.objects.get(name="Éditeur du site"))
+        self.client.force_login(editor)
+        self.assertEqual(self.client.get(url).status_code, 403)
+        sales = User.objects.create_user("sales", password="Mot de passe test 1!", is_staff=True)
+        sales.groups.add(Group.objects.get(name="Commercial"))
+        self.client.force_login(sales)
+        r = self.client.get(url, {"page": "drivers", "lang": "ln", "source": "tiktok", "medium": "paid", "campaign": "Chauffeurs Déc"})
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "/ln/devenir-chauffeur/?utm_source=tiktok&amp;utm_medium=paid&amp;utm_campaign=chauffeurs-dec")
+        self.assertNotContains(r, "Candidatures chauffeurs :")  # le rôle Commercial ne voit pas le recrutement

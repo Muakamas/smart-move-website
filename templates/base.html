@@ -14,8 +14,15 @@
 <meta property="og:site_name" content="SMART MOVE">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{{ lang_info.og }}">
-<meta property="og:title" content="{% block og_title %}SMART MOVE — MOBILITY MADE SMART{% endblock %}">
-<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/logo-full.png' %}">
+{% with title_key="meta."|add:route|add:".title" desc_key="meta."|add:route|add:".description" %}
+<meta property="og:title" content="{% block og_title %}{% if route == "home" %}SMART MOVE — MOBILITY MADE SMART{% else %}{% t title_key %} | SMART MOVE{% endif %}{% endblock %}">
+<meta property="og:description" content="{% block og_description %}{% t desc_key %}{% endblock %}">
+{% endwith %}
+<meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+<meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static share_image %}{% endblock %}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{% static 'fonts/poppins-regular.woff2' %}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{% static 'fonts/poppins-bold.woff2' %}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{% static 'css/site.css' %}">

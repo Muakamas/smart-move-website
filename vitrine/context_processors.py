@@ -2,6 +2,7 @@ from django.conf import settings
 
 from .i18n import DEFAULT_LANG, LANGUAGES, ROUTES, path_for
 from .models import SiteSettings
+from .share import theme_for
 
 
 def site(request):
@@ -20,4 +21,5 @@ def site(request):
         "alternates": alternates,
         "settings_site": SiteSettings.load(),
         "debug": settings.DEBUG,
+        "share_image": f"img/share/{theme_for(route)}-{lang}.png",
     }

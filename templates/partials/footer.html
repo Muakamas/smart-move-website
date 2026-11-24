@@ -37,8 +37,10 @@
           {% if settings_site.contact_email %}<li><a href="mailto:{{ settings_site.contact_email }}">{{ settings_site.contact_email }}</a></li>{% endif %}
           {% if settings_site.contact_phone %}<li><a href="tel:{{ settings_site.contact_phone|cut:' ' }}">{{ settings_site.contact_phone }}</a></li>{% endif %}
         </ul>
-        {% if settings_site.facebook_url or settings_site.instagram_url or settings_site.linkedin_url or settings_site.tiktok_url %}
+        {% if settings_site.facebook_url or settings_site.instagram_url or settings_site.linkedin_url or settings_site.tiktok_url or settings_site.whatsapp %}
+        <h2 class="mt-l">{% t "footer.follow" %}</h2>
         <ul class="social">
+          {% if settings_site.whatsapp %}<li><a href="{{ settings_site.whatsapp_url }}" rel="noopener">WhatsApp</a></li>{% endif %}
           {% if settings_site.facebook_url %}<li><a href="{{ settings_site.facebook_url }}" rel="noopener">Facebook</a></li>{% endif %}
           {% if settings_site.instagram_url %}<li><a href="{{ settings_site.instagram_url }}" rel="noopener">Instagram</a></li>{% endif %}
           {% if settings_site.linkedin_url %}<li><a href="{{ settings_site.linkedin_url }}" rel="noopener">LinkedIn</a></li>{% endif %}

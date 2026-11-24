@@ -55,11 +55,14 @@ def export_csv(modeladmin, request, queryset):
     return response
 
 
+ORIGIN_FIELDS = ["heard_from", "source", "medium", "campaign"]
+
+
 class SubmissionAdmin(admin.ModelAdmin):
     """Les données envoyées par le public sont en lecture seule ; l'équipe gère l'état et les notes."""
 
     base_list = ["full_name", "phone", "status", "language", "created_at"]
-    list_filter = ["status", "language", ("created_at", admin.DateFieldListFilter)]
+    list_filter = ["status", "language", ("created_at", admin.DateFieldListFilter), "heard_from", "source", "campaign"]
     search_fields = ["full_name", "phone", "email"]
     date_hierarchy = "created_at"
     inlines = [DocumentInline]
@@ -73,10 +76,12 @@ class SubmissionAdmin(admin.ModelAdmin):
         return [f.name for f in self.model._meta.fields if f.name not in ("status", "internal_notes")]
 
     def get_fieldsets(self, request, obj=None):
-        public = [f.name for f in self.model._meta.fields if f.name not in ("id", "status", "internal_notes", "ip_hash", "updated_at")]
+        skip = {"id", "status", "internal_notes", "ip_hash", "updated_at", *ORIGIN_FIELDS}
+        public = [f.name for f in self.model._meta.fields if f.name not in skip]
         return [
             ("Suivi par l'équipe", {"fields": ["status", "internal_notes"]}),
             ("Informations envoyées", {"fields": public}),
+            ("Origine de la demande", {"fields": ORIGIN_FIELDS, "classes": ["collapse"]}),
         ]
 
     def has_add_permission(self, request):

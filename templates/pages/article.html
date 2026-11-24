@@ -2,6 +2,8 @@
 {% block title %}{% field article "title" %} | SMART MOVE{% endblock %}
 {% block description %}{% field article "summary" %}{% endblock %}
 {% block og_title %}{% field article "title" %}{% endblock %}
+{% block og_description %}{% field article "summary" %}{% endblock %}
+{% block og_image %}{% if article.image %}{{ request.scheme }}://{{ request.get_host }}{{ article.image.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
 {% block content %}
 <section class="page-hero">
   <div class="container">

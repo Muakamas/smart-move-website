@@ -91,6 +91,11 @@ class SiteSettings(models.Model):
         self.pk = 1
         super().save(*args, **kwargs)
 
+    @property
+    def whatsapp_url(self):
+        digits = "".join(c for c in self.whatsapp if c.isdigit())
+        return f"https://wa.me/{digits}" if digits else ""
+
     @classmethod
     def load(cls):
         obj, _ = cls.objects.get_or_create(pk=1)

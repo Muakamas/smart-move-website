@@ -4,7 +4,7 @@ import logging
 from django.conf import settings
 from django.core.mail import send_mail
 
-from vitrine import security
+from vitrine import attribution, security
 from vitrine.models import SiteSettings
 from vitrine.texts import get_text
 
@@ -30,7 +30,9 @@ def handle(request, lang, key, **extra):
     if not form.is_valid():
         return form, False
 
-    obj = form.save(model, request, security.ip_hash(request), **extra)
+    # Origine : cookie du premier contact, sinon la requête elle-même (lien suivi ou référent).
+    origin = attribution.read(request) or attribution.detect(request) or {}
+    obj = form.save(model, request, security.ip_hash(request), origin=origin, **extra)
     notify(obj)
     return form_class(lang=lang), True
 

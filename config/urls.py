@@ -3,6 +3,7 @@ from django.contrib import admin
 from django.urls import path, re_path
 from django.views.static import serve
 
+from candidatures.stats import origin_view
 from candidatures.views import download_document
 from vitrine import views
 from vitrine.i18n import LANGUAGES, ROUTES
@@ -18,6 +19,7 @@ urlpatterns = [
     path("robots.txt", views.robots),
     path("sitemap.xml", views.sitemap),
     path(f"{settings.ADMIN_PATH}documents/<int:pk>/", download_document, name="private-document"),
+    path(f"{settings.ADMIN_PATH}origine-des-demandes/", admin.site.admin_view(origin_view), name="admin-origin"),
     path(settings.ADMIN_PATH, admin.site.urls),
 ]
 

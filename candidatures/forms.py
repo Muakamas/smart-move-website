@@ -85,6 +85,7 @@ class SiteForm(forms.Form):
     phone = forms.CharField(max_length=30)
     email = forms.EmailField(required=False)
     consent = forms.BooleanField()
+    heard_from = forms.ChoiceField(required=False)
 
     form_key = "base"
     file_fields = {}  # nom du champ -> type de document
@@ -111,6 +112,9 @@ class SiteForm(forms.Form):
             if isinstance(f.widget, (forms.TextInput, forms.EmailInput, forms.Textarea, forms.NumberInput, forms.URLInput)):
                 f.widget.attrs.setdefault("autocomplete", "on")
         self.fields["consent"].label = tr("form.consent.label")
+        self.fields["heard_from"].choices = [("", "—")] + _choices(lang, "heard", [v for v, _ in m.HEARD_FROM])
+        # Toujours en dernière position, juste avant le consentement.
+        self.fields["heard_from"] = self.fields.pop("heard_from")
         self.fields["phone"].widget.attrs.update({"inputmode": "tel", "autocomplete": "tel", "placeholder": "+243 …"})
         self.fields["full_name"].widget.attrs["autocomplete"] = "name"
         self.fields["email"].widget.attrs["autocomplete"] = "email"
@@ -152,7 +156,7 @@ class SiteForm(forms.Form):
             self.cleaned_files[name] = (kind, upload.name[:200], data, mime, ext)
         return cleaned
 
-    def save(self, model, request, ip_hash, **extra):
+    def save(self, model, request, ip_hash, origin=None, **extra):
         from django.contrib.contenttypes.models import ContentType
         from django.utils import timezone
 
@@ -160,7 +164,7 @@ class SiteForm(forms.Form):
         for k, v in list(data.items()):
             if isinstance(v, list):
                 data[k] = ",".join(v)
-        obj = model.objects.create(language=self.lang, ip_hash=ip_hash, **data, **extra)
+        obj = model.objects.create(language=self.lang, ip_hash=ip_hash, **(origin or {}), **data, **extra)
         ct = ContentType.objects.get_for_model(model)
         for name, (kind, original, content, mime, ext) in self.cleaned_files.items():
             doc = m.PrivateDocument(
