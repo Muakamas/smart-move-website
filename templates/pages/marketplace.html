@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+{% url_for 'owners' as cta_href %}{% url_for 'app' as cta2_href %}
+{% include "partials/page_hero.html" with p="market.hero" green=True cta_key="market.hero.cta" cta2_key="market.hero.cta2" %}
+<section class="section">
+  <div class="container split">
+    <div>
+      <span class="eyebrow eyebrow--green">{% t "market.what.eyebrow" %}</span>
+      <h2>{% t "market.what.title" %}</h2>
+      <div class="prose">{% tp "market.what.body" %}</div>
+    </div>
+    <div class="panel panel--green">
+      <h3>{% t "market.rules.title" %}</h3>
+      <ul class="checklist">{% for i in "1 2 3 4"|split %}<li>{% icon "check" %}<span>{% t "market.rules.p"|add:i %}</span></li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow eyebrow--green">{% t "market.sides.eyebrow" %}</span><h2>{% t "market.sides.title" %}</h2></div>
+    <div class="grid grid-2 grid-2--gap">
+      <div class="card pillar"><span class="pillar-tag">{% icon "user" %} {% t "market.sides.clients.tag" %}</span><h3>{% t "market.sides.clients.title" %}</h3>
+        <ul class="checklist">{% for i in "1 2 3"|split %}<li>{% icon "check" %}<span>{% t "market.sides.clients.p"|add:i %}</span></li>{% endfor %}</ul>
+        <a class="link-arrow pillar-link" href="{% url_for 'app' %}">{% t "home.aud.clients.cta" %} {% icon "arrow" %}</a></div>
+      <div class="card pillar pillar--green"><span class="pillar-tag">{% icon "key" %} {% t "market.sides.partners.tag" %}</span><h3>{% t "market.sides.partners.title" %}</h3>
+        <ul class="checklist">{% for i in "1 2 3"|split %}<li>{% icon "check" %}<span>{% t "market.sides.partners.p"|add:i %}</span></li>{% endfor %}</ul>
+        <a class="link-arrow pillar-link" href="{% url_for 'owners' %}">{% t "home.aud.owners.cta" %} {% icon "arrow" %}</a></div>
+    </div>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="container"><div class="notice">{% icon "route" %}<p>{% t "market.complement" %} <a href="{% url_for 'fleet' %}">SMART MOVE FLEET</a></p></div></div>
+</section>
+{% include "partials/cta_app.html" %}
+{% endblock %}

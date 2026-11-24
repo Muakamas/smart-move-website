@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "partials/page_hero.html" with p="contact.hero" %}
+<section class="section">
+  <div class="container split split--top">
+    <div>
+      <h2>{% t "contact.direct.title" %}</h2>
+      <div class="trust-list">
+        {% if settings_site.contact_phone %}<div class="trust-item"><span class="card-icon">{% icon "call" %}</span><div><h3>{% t "contact.phone" %}</h3><p><a href="tel:{{ settings_site.contact_phone|cut:' ' }}">{{ settings_site.contact_phone }}</a></p></div></div>{% endif %}
+        {% if settings_site.contact_email %}<div class="trust-item"><span class="card-icon card-icon--green">{% icon "mail" %}</span><div><h3>{% t "contact.email" %}</h3><p><a href="mailto:{{ settings_site.contact_email }}">{{ settings_site.contact_email }}</a></p></div></div>{% endif %}
+        {% if settings_site.address %}<div class="trust-item"><span class="card-icon">{% icon "pin" %}</span><div><h3>{% t "contact.address" %}</h3><p>{{ settings_site.address }}</p></div></div>{% endif %}
+        {% field settings_site "opening_hours" as hours %}{% if hours %}<div class="trust-item"><span class="card-icon card-icon--green">{% icon "clock" %}</span><div><h3>{% t "contact.hours" %}</h3><p>{{ hours }}</p></div></div>{% endif %}
+      </div>
+      {% if not settings_site.contact_phone and not settings_site.contact_email %}<div class="notice">{% icon "info" %}<p>{% t "contact.form_only" %}</p></div>{% endif %}
+      <h3 class="mt-l">{% t "contact.shortcuts.title" %}</h3>
+      <ul class="checklist">
+        <li>{% icon "arrow" %}<a href="{% url_for 'business' %}">{% t "contact.shortcuts.business" %}</a></li>
+        <li>{% icon "arrow" %}<a href="{% url_for 'drivers' %}">{% t "contact.shortcuts.drivers" %}</a></li>
+        <li>{% icon "arrow" %}<a href="{% url_for 'owners' %}">{% t "contact.shortcuts.owners" %}</a></li>
+        <li>{% icon "arrow" %}<a href="{% url_for 'help' %}">{% t "contact.shortcuts.help" %}</a></li>
+      </ul>
+    </div>
+    <div>{% include "partials/form.html" with title_key="contact.form.title" submit_key="contact.form.submit" %}</div>
+  </div>
+</section>
+{% endblock %}

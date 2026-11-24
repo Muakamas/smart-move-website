@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "partials/page_hero.html" with p="news.hero" %}
+<section class="section">
+  <div class="container">
+    {% if articles %}<div class="grid grid-3">{% for a in articles %}{% include "partials/news_card.html" %}{% endfor %}</div>
+    {% else %}<div class="empty">{% icon "news" %}<p>{% t "news.empty" %}</p></div>{% endif %}
+  </div>
+</section>
+{% endblock %}

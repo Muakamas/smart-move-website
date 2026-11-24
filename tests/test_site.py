@@ -1,0 +1,274 @@
+"""Tests du site SMART MOVE : pages, langues, formulaires, sécurité, règles de communication."""
+import io
+import json
+import re
+import shutil
+import tempfile
+import time
+from pathlib import Path
+
+from django.conf import settings
+from django.contrib.auth.models import Group, User
+from django.core import signing
+from django.core.cache import cache
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.core.management import call_command
+from django.test import TestCase, override_settings
+
+from candidatures.forms import SIGNER_SALT
+from candidatures.models import BusinessRequest, ContactMessage, DriverApplication, PrivateDocument, WaitlistSignup
+from vitrine import markup
+from vitrine.i18n import LANGUAGES, ROUTES, path_for
+from vitrine.models import Article, Text
+
+TMP = tempfile.mkdtemp(prefix="sm-test-")
+
+
+def png_bytes():
+    from PIL import Image
+
+    buf = io.BytesIO()
+    Image.new("RGB", (40, 30), (0, 115, 198)).save(buf, "PNG")
+    return buf.getvalue()
+
+
+@override_settings(PRIVATE_MEDIA_ROOT=Path(TMP) / "private", MEDIA_ROOT=Path(TMP) / "media")
+class Base(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command("load_site_content", verbosity=0, stdout=io.StringIO())
+        call_command("setup_roles", stdout=io.StringIO())
+
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        shutil.rmtree(TMP, ignore_errors=True)
+
+    def setUp(self):
+        cache.clear()
+
+    def ts(self, age=10):
+        return signing.dumps(int(time.time()) - age, salt=SIGNER_SALT)
+
+
+class PagesTests(Base):
+    def test_every_page_renders_in_every_language_without_missing_text(self):
+        for lang in LANGUAGES:
+            for route in ROUTES:
+                with self.subTest(lang=lang, route=route):
+                    r = self.client.get(path_for(route, lang))
+                    self.assertEqual(r.status_code, 200)
+                    body = r.content.decode()
+                    self.assertNotRegex(body, r"\[[a-z0-9_]+\.[a-z0-9_.]+\]", "texte manquant")
+                    self.assertIn(f'<html lang="{lang}"', body)
+                    for other in LANGUAGES:
+                        self.assertIn(f'hreflang="{other}"', body)
+
+    def test_detail_pages(self):
+        Article.objects.create(slug="lancement", title_fr="Lancement", summary_fr="Résumé", body_fr="## Titre\n\nTexte", is_published=True)
+        Article.objects.create(slug="brouillon", title_fr="Brouillon", summary_fr="x", body_fr="x", is_published=False)
+        self.assertEqual(self.client.get("/fr/actualites/lancement/").status_code, 200)
+        self.assertEqual(self.client.get("/en/news/lancement/").status_code, 200)
+        self.assertEqual(self.client.get("/fr/actualites/brouillon/").status_code, 404)
+        self.assertEqual(self.client.get("/fr/legal/privacy/").status_code, 200)
+
+    def test_root_redirects_by_browser_language(self):
+        r = self.client.get("/", HTTP_ACCEPT_LANGUAGE="en-US,en;q=0.9")
+        self.assertRedirects(r, "/en/", fetch_redirect_response=False)
+        r = self.client.get("/", HTTP_ACCEPT_LANGUAGE="de")
+        self.assertRedirects(r, "/fr/", fetch_redirect_response=False)
+
+    def test_language_choice_is_remembered(self):
+        self.client.get("/ln/")
+        r = self.client.get("/", HTTP_ACCEPT_LANGUAGE="en")
+        self.assertRedirects(r, "/ln/", fetch_redirect_response=False)
+
+    def test_missing_translation_falls_back_to_french_with_notice(self):
+        t = Text.objects.get(key="home.hero.lead")
+        t.ln = ""
+        t.save()
+        body = self.client.get("/ln/").content.decode()
+        self.assertIn(t.fr[:40], body)
+        self.assertIn("fallback-notice", body)
+        self.assertNotIn("fallback-notice", self.client.get("/fr/").content.decode())
+
+    def test_text_edit_is_visible_immediately(self):
+        self.client.get("/fr/")
+        Text.objects.filter(key="home.hero.eyebrow").update(fr="x")  # update() ne déclenche pas le signal
+        t = Text.objects.get(key="home.hero.eyebrow")
+        t.fr = "Nouvelle accroche"
+        t.save()
+        self.assertContains(self.client.get("/fr/"), "Nouvelle accroche")
+
+    def test_sitemap_and_robots(self):
+        xml = self.client.get("/sitemap.xml").content.decode()
+        self.assertIn("/en/how-it-works/", xml)
+        self.assertIn('hreflang="ln"', xml)
+        robots = self.client.get("/robots.txt").content.decode()
+        self.assertIn(f"Disallow: /{settings.ADMIN_PATH}", robots)
+
+    def test_404_is_branded(self):
+        r = self.client.get("/en/does-not-exist/")
+        self.assertEqual(r.status_code, 404)
+        self.assertContains(r, "Page not found", status_code=404)
+
+
+class FormTests(Base):
+    def driver_data(self, **extra):
+        data = {
+            "form": "driver", "ts": self.ts(), "website": "", "full_name": "Jean Mbala", "phone": "+243 81 234 5678",
+            "email": "", "commune": "Gombe", "has_license": "yes", "experience_years": "4",
+            "vehicle_experience": ["tricycle", "moto"], "availability": "full", "consent": "on",
+        }
+        data.update(extra)
+        return data
+
+    def test_driver_application_with_document_is_saved_privately(self):
+        upload = SimpleUploadedFile("permis.png", png_bytes(), content_type="image/png")
+        r = self.client.post("/fr/devenir-chauffeur/", self.driver_data(doc_license=upload))
+        self.assertRedirects(r, "/fr/devenir-chauffeur/?envoye=1#formulaire", fetch_redirect_response=False)
+        app = DriverApplication.objects.get()
+        self.assertEqual(app.vehicle_experience, "tricycle,moto")
+        self.assertTrue(app.has_license)
+        self.assertEqual(app.language, "fr")
+        self.assertEqual(len(app.ip_hash), 32)
+        doc = PrivateDocument.objects.get()
+        path = Path(doc.file.path)
+        self.assertTrue(path.is_relative_to(settings.PRIVATE_MEDIA_ROOT))
+        self.assertFalse(path.is_relative_to(settings.MEDIA_ROOT))
+        self.assertNotIn("permis", path.name)  # nom aléatoire
+        self.assertTrue(path.read_bytes().startswith(b"\x89PNG"))
+        self.assertContains(self.client.get("/fr/devenir-chauffeur/?envoye=1"), "form.sent" if False else "bien été envoyée")
+
+    def test_fake_file_is_rejected(self):
+        upload = SimpleUploadedFile("permis.pdf", b"MZ\x90\x00 programme", content_type="application/pdf")
+        r = self.client.post("/fr/devenir-chauffeur/", self.driver_data(doc_license=upload))
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "PDF, JPG ou PNG uniquement")
+        self.assertFalse(DriverApplication.objects.exists())
+
+    def test_invalid_phone_and_missing_consent(self):
+        data = self.driver_data(phone="abc")
+        data.pop("consent")
+        r = self.client.post("/en/become-a-driver/", data)
+        self.assertContains(r, "Invalid phone number")
+        self.assertContains(r, "This field is required.")
+        self.assertFalse(DriverApplication.objects.exists())
+
+    def test_honeypot_and_too_fast_submissions_are_silently_dropped(self):
+        r = self.client.post("/fr/devenir-chauffeur/", self.driver_data(website="http://spam"))
+        self.assertEqual(r.status_code, 302)
+        r = self.client.post("/fr/devenir-chauffeur/", self.driver_data(ts=self.ts(age=0)))
+        self.assertEqual(r.status_code, 302)
+        r = self.client.post("/fr/devenir-chauffeur/", self.driver_data(ts="forged"))
+        self.assertEqual(r.status_code, 302)
+        self.assertFalse(DriverApplication.objects.exists())
+
+    def test_rate_limit(self):
+        data = {"form": "waitlist", "full_name": "A B", "phone": "+243812345678", "profile": "client", "consent": "on", "website": ""}
+        for _ in range(settings.FORM_RATE_PER_HOUR):
+            self.client.post("/fr/application/", dict(data, ts=self.ts()))
+        r = self.client.post("/fr/application/", dict(data, ts=self.ts()))
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Trop d")
+        self.assertEqual(WaitlistSignup.objects.count(), settings.FORM_RATE_PER_HOUR)
+
+    def test_business_and_contact_forms(self):
+        r = self.client.post("/en/business/", {
+            "form": "business", "ts": self.ts(), "full_name": "Marie K", "phone": "+243 99 000 1111", "email": "m@example.com",
+            "company_name": "ACME", "needs": ["staff", "goods"], "frequency": "weekly", "message": "Besoin", "consent": "on"})
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(BusinessRequest.objects.get().needs, "staff,goods")
+        r = self.client.post("/ln/contact/", {
+            "form": "contact", "ts": self.ts(), "full_name": "Paul", "phone": "0812345678", "subject": "info", "message": "Mbote", "consent": "on"})
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(ContactMessage.objects.get().language, "ln")
+
+    def test_html_is_escaped_in_admin_markup(self):
+        html = markup.render("<script>alert(1)</script>\n\n**gras**\n\n- a\n- b")
+        self.assertNotIn("<script>", html)
+        self.assertIn("<strong>gras</strong>", html)
+        self.assertIn("<ul><li>a</li><li>b</li></ul>", html)
+
+
+class SecurityTests(Base):
+    def make_doc(self):
+        upload = SimpleUploadedFile("id.png", png_bytes(), content_type="image/png")
+        FormTests.driver_data(self)
+        self.client.post("/fr/devenir-chauffeur/", FormTests.driver_data(self, doc_id=upload))
+        cache.clear()
+        return PrivateDocument.objects.get()
+
+    def test_documents_require_the_right_role(self):
+        doc = self.make_doc()
+        url = f"/{settings.ADMIN_PATH}documents/{doc.pk}/"
+        self.assertEqual(self.client.get(url).status_code, 302)  # anonyme -> connexion
+        commercial = User.objects.create_user("com", password="Mot de passe test 1!", is_staff=True)
+        commercial.groups.add(Group.objects.get(name="Commercial"))
+        self.client.force_login(commercial)
+        self.assertEqual(self.client.get(url).status_code, 403)
+        recruiter = User.objects.create_user("rec", password="Mot de passe test 1!", is_staff=True)
+        recruiter.groups.add(Group.objects.get(name="Recrutement"))
+        self.client.force_login(recruiter)
+        r = self.client.get(url)
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("attachment", r["Content-Disposition"])
+        self.assertEqual(r["Cache-Control"], "no-store")
+
+    def test_private_files_have_no_public_url(self):
+        doc = self.make_doc()
+        with self.assertRaises(ValueError):
+            doc.file.url  # noqa: B018
+
+    def test_admin_lives_at_configured_path_only(self):
+        self.assertEqual(self.client.get("/admin/").status_code, 404)
+        self.assertEqual(self.client.get(f"/{settings.ADMIN_PATH}").status_code, 302)
+
+    def test_security_headers(self):
+        r = self.client.get("/fr/")
+        self.assertIn("script-src 'self'", r["Content-Security-Policy"])
+        self.assertNotIn("unsafe-inline", r["Content-Security-Policy"])
+        self.assertEqual(r["X-Frame-Options"], "DENY")
+        self.assertIn("geolocation=()", r["Permissions-Policy"])
+
+    def test_no_inline_styles_or_scripts_in_public_pages(self):
+        for route in ROUTES:
+            body = self.client.get(path_for(route, "fr")).content.decode()
+            self.assertNotIn(' style="', body, route)
+            self.assertIsNone(re.search(r"<script(?![^>]*\bsrc=)", body), route)
+
+    def test_admin_login_is_throttled(self):
+        url = f"/{settings.ADMIN_PATH}login/"
+        for _ in range(settings.ADMIN_LOGIN_MAX_ATTEMPTS):
+            self.client.post(url, {"username": "x", "password": "y"})
+        r = self.client.post(url, {"username": "x", "password": "y"})
+        self.assertEqual(r.status_code, 429)
+
+
+class CommunicationRulesTests(Base):
+    """Garde-fou : aucune promesse non vérifiée dans les textes publics (cahier des charges §7)."""
+
+    FORBIDDEN = [
+        r"24\s*/\s*7", r"24\s*h\s*/\s*24", r"7\s*j\s*/\s*7", r"100\s*%", r"garanti", r"guarantee",
+        r"temps réel", r"real[- ]time", r"suivi gps", r"gps tracking", r"partout en rdc", r"dans toute l'afrique",
+        r"leader", r"numéro 1", r"n°\s*1", r"versement journalier", r"recette journalière",
+    ]
+
+    def test_texts_contain_no_unverified_promises(self):
+        content = json.loads((Path(settings.BASE_DIR) / "content" / "texts.json").read_text(encoding="utf-8"))
+        content.update({f"seed:{i}": v for i, v in enumerate([json.loads((Path(settings.BASE_DIR) / "content" / "seed.json").read_text(encoding="utf-8"))])})
+        blob = json.dumps(content, ensure_ascii=False).lower()
+        for pattern in self.FORBIDDEN:
+            with self.subTest(pattern=pattern):
+                self.assertIsNone(re.search(pattern, blob), pattern)
+
+    def test_brand_rules(self):
+        blob = (Path(settings.BASE_DIR) / "content" / "texts.json").read_text(encoding="utf-8")
+        self.assertNotIn("SMM", blob)  # abréviation interdite (docs V1.0)
+        self.assertIn("MOBILITY MADE SMART", self.client.get("/fr/").content.decode())
+
+    def test_every_text_has_three_languages(self):
+        content = json.loads((Path(settings.BASE_DIR) / "content" / "texts.json").read_text(encoding="utf-8"))
+        for key, v in content.items():
+            with self.subTest(key=key):
+                self.assertTrue(v["fr"].strip() and v["en"].strip() and v["ln"].strip())

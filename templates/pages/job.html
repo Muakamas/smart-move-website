@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{% field job "title" %} | SMART MOVE{% endblock %}
+{% block description %}{% field job "title" %} — {{ job.location }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="{% t 'common.breadcrumb' %}"><a href="{% url_for 'home' %}">{% t "nav.home" %}</a> / <a href="{% url_for 'careers' %}">{% t "nav.careers" %}</a></nav>
+    <span class="eyebrow">{{ job.get_contract_display }} · {{ job.location }}</span>
+    <h1>{% field job "title" %}</h1>
+    {% if job.closes_on %}<p class="lead">{% t "careers.closes" %} {{ job.closes_on|date:"d/m/Y" }}</p>{% endif %}
+  </div>
+</section>
+<section class="section">
+  <div class="container split split--top">
+    <div class="prose">{% field_md job "description" %}</div>
+    <div>{% include "partials/form.html" with title_key="careers.form.apply" submit_key="careers.form.submit" %}</div>
+  </div>
+</section>
+{% endblock %}

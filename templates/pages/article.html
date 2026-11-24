@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{% field article "title" %} | SMART MOVE{% endblock %}
+{% block description %}{% field article "summary" %}{% endblock %}
+{% block og_title %}{% field article "title" %}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="{% t 'common.breadcrumb' %}"><a href="{% url_for 'home' %}">{% t "nav.home" %}</a> / <a href="{% url_for 'news' %}">{% t "nav.news" %}</a></nav>
+    <p class="meta"><time datetime="{{ article.published_at|date:'c' }}">{{ article.published_at|date:"d/m/Y" }}</time> · {% t "news.cat."|add:article.category %}</p>
+    <h1>{% field article "title" %}</h1>
+    <p class="lead">{% field article "summary" %}</p>
+  </div>
+</section>
+<article class="section">
+  <div class="container">
+    {% if article.image %}<p><img src="{{ article.image.url }}" alt="{{ article.image_alt_fr }}"></p>{% endif %}
+    <div class="prose">{% field_md article "body" %}</div>
+    <p class="mt-l"><a class="link-arrow" href="{% url_for 'news' %}">{% t "news.back" %} {% icon "arrow" %}</a></p>
+  </div>
+</article>
+{% if others %}<section class="section section--tint"><div class="container"><h2>{% t "news.others" %}</h2><div class="grid grid-3">{% for a in others %}{% include "partials/news_card.html" %}{% endfor %}</div></div></section>{% endif %}
+{% endblock %}

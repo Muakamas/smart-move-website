@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "partials/page_hero.html" with p="how.hero" %}
+<section class="section">
+  <div class="container">
+    <nav class="tabs" aria-label="{% t 'how.tabs_label' %}">
+      {% for a in "clients drivers owners business"|split %}<a class="tab" href="#{{ a }}">{% t "how."|add:a|add:".tab" %}</a>{% endfor %}
+    </nav>
+    {% for a in "clients drivers owners business"|split %}
+    <div class="journey" id="{{ a }}">
+      <div class="section-head"><span class="eyebrow{% if forloop.counter|divisibleby:2 %} eyebrow--green{% endif %}">{% t "how."|add:a|add:".tab" %}</span><h2>{% t "how."|add:a|add:".title" %}</h2></div>
+      <div class="steps">{% for i in "1 2 3"|split %}<div class="step"><h3>{% t "how."|add:a|add:".step"|add:i|add:".title" %}</h3><p>{% t "how."|add:a|add:".step"|add:i|add:".body" %}</p></div>{% endfor %}</div>
+    </div>
+    {% endfor %}
+    <div class="notice mt-l">{% icon "info" %}<p>{% t "how.notice" %}</p></div>
+  </div>
+</section>
+{% include "partials/cta_app.html" %}
+{% endblock %}

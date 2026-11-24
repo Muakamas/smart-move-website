@@ -1,0 +1,15 @@
+/* Administration aux couleurs SMART MOVE (variables natives de l'admin Django). */
+:root, html[data-theme="light"] {
+  --primary: #0073C6; --secondary: #005A9C; --accent: #2BB673; --primary-fg: #FFFFFF;
+  --header-color: #FFFFFF; --header-branding-color: #FFFFFF; --header-bg: #FFFFFF; --header-link-color: #333333;
+  --breadcrumbs-bg: #005A9C; --link-fg: #005A9C; --link-hover-color: #0073C6; --link-selected-fg: #0073C6;
+  --button-bg: #0073C6; --button-hover-bg: #005A9C; --default-button-bg: #005A9C; --default-button-hover-bg: #0073C6;
+  --selected-row: #E3F0FA; --body-quiet-color: #5A6068;
+}
+#header { background: #FFFFFF; border-bottom: 3px solid #0073C6; color: #333333; }
+#header a:link, #header a:visited, #user-tools a { color: #005A9C; }
+#user-tools { color: #5A6068; }
+#site-name a { display: inline-flex; align-items: center; gap: 12px; color: #333333 !important; font-weight: 700; font-size: 1.1rem; }
+#site-name img { display: block; height: auto; }
+.module h2, .module caption, .inline-group h2 { background: #0073C6; }
+.module h2, .module caption, .inline-group h2 { color: #FFFFFF; }

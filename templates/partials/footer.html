@@ -1,0 +1,59 @@
+{% load static %}<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo-card" href="{% url_for 'home' %}"><img src="{% static 'img/logo-full-small.png' %}" alt="SMART MOVE" width="340" height="102" loading="lazy"></a>
+        <p>{% t "footer.pitch" %}</p>
+        <p class="signature">MOBILITY MADE SMART</p>
+      </div>
+      <div>
+        <h2>{% t "footer.solutions" %}</h2>
+        <ul>
+          <li><a href="{% url_for 'services' %}">{% t "nav.services" %}</a></li>
+          <li><a href="{% url_for 'fleet' %}">SMART MOVE FLEET</a></li>
+          <li><a href="{% url_for 'marketplace' %}">SMART MOVE MARKETPLACE</a></li>
+          <li><a href="{% url_for 'business' %}">{% t "nav.business" %}</a></li>
+          <li><a href="{% url_for 'coverage' %}">{% t "nav.coverage" %}</a></li>
+          <li><a href="{% url_for 'how' %}">{% t "nav.how" %}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{% t "footer.join" %}</h2>
+        <ul>
+          <li><a href="{% url_for 'drivers' %}">{% t "nav.drivers" %}</a></li>
+          <li><a href="{% url_for 'owners' %}">{% t "nav.owners" %}</a></li>
+          <li><a href="{% url_for 'careers' %}">{% t "nav.careers" %}</a></li>
+          <li><a href="{% url_for 'app' %}">{% t "nav.cta_app" %}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{% t "footer.company" %}</h2>
+        <ul>
+          <li><a href="{% url_for 'about' %}">{% t "nav.about" %}</a></li>
+          <li><a href="{% url_for 'safety' %}">{% t "nav.safety" %}</a></li>
+          <li><a href="{% url_for 'news' %}">{% t "nav.news" %}</a></li>
+          <li><a href="{% url_for 'help' %}">{% t "nav.help" %}</a></li>
+          <li><a href="{% url_for 'contact' %}">{% t "nav.contact" %}</a></li>
+          {% if settings_site.contact_email %}<li><a href="mailto:{{ settings_site.contact_email }}">{{ settings_site.contact_email }}</a></li>{% endif %}
+          {% if settings_site.contact_phone %}<li><a href="tel:{{ settings_site.contact_phone|cut:' ' }}">{{ settings_site.contact_phone }}</a></li>{% endif %}
+        </ul>
+        {% if settings_site.facebook_url or settings_site.instagram_url or settings_site.linkedin_url or settings_site.tiktok_url %}
+        <ul class="social">
+          {% if settings_site.facebook_url %}<li><a href="{{ settings_site.facebook_url }}" rel="noopener">Facebook</a></li>{% endif %}
+          {% if settings_site.instagram_url %}<li><a href="{{ settings_site.instagram_url }}" rel="noopener">Instagram</a></li>{% endif %}
+          {% if settings_site.linkedin_url %}<li><a href="{{ settings_site.linkedin_url }}" rel="noopener">LinkedIn</a></li>{% endif %}
+          {% if settings_site.tiktok_url %}<li><a href="{{ settings_site.tiktok_url }}" rel="noopener">TikTok</a></li>{% endif %}
+        </ul>{% endif %}
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {% now "Y" %} SMART MOVE — Kinshasa, RDC</span>
+      <ul>
+        <li><a href="{% url_for 'legal' 'mentions' %}">{% t "footer.legal_mentions" %}</a></li>
+        <li><a href="{% url_for 'legal' 'privacy' %}">{% t "footer.privacy" %}</a></li>
+        <li><a href="{% url_for 'legal' 'cookies' %}">{% t "footer.cookies" %}</a></li>
+        <li><a href="{% url_for 'legal' 'terms' %}">{% t "footer.terms" %}</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

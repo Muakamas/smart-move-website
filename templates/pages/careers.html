@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "partials/page_hero.html" with p="careers.hero" %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">{% t "careers.jobs.eyebrow" %}</span><h2>{% t "careers.jobs.title" %}</h2></div>
+    {% for j in jobs %}
+    <a class="zone card--link" href="{% url_for 'careers' j.slug %}"><div><h3>{% field j "title" %}</h3><p>{{ j.department }}{% if j.department %} · {% endif %}{{ j.location }} · {{ j.get_contract_display }}</p></div>{% icon "arrow" %}</a>
+    {% empty %}<div class="empty">{% icon "briefcase" %}<p>{% t "careers.jobs.empty" %}</p></div>{% endfor %}
+    <div class="notice mt-l">{% icon "steering" %}<p>{% t "careers.drivers_hint" %} <a href="{% url_for 'drivers' %}">{% t "nav.drivers" %}</a></p></div>
+  </div>
+</section>
+<section class="section section--tint">
+  <div class="container split split--top">
+    <div>
+      <span class="eyebrow">{% t "careers.culture.eyebrow" %}</span>
+      <h2>{% t "careers.culture.title" %}</h2>
+      <ul class="checklist">{% for i in "1 2 3"|split %}<li>{% icon "check" %}<span>{% t "careers.culture.p"|add:i %}</span></li>{% endfor %}</ul>
+    </div>
+    <div>{% include "partials/form.html" with title_key="careers.form.title" intro_key="careers.form.intro" submit_key="careers.form.submit" %}</div>
+  </div>
+</section>
+{% endblock %}

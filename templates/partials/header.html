@@ -1,0 +1,48 @@
+{% load static %}<header class="site-header">
+  <div class="container header-bar">
+    <a class="brand" href="{% url_for 'home' %}" aria-label="SMART MOVE — {% t 'nav.home' %}">
+      <img src="{% static 'img/logo-full-small.png' %}" alt="SMART MOVE" width="340" height="102">
+    </a>
+    <nav class="nav" id="site-nav" aria-label="{% t 'nav.label' %}">
+      <ul class="nav-list">
+        <li class="has-sub">
+          <button class="nav-link" type="button" aria-expanded="false">{% t "nav.solutions" %} {% icon "chevron" %}</button>
+          <ul class="submenu">
+            <li><a href="{% url_for 'services' %}"><strong>{% t "nav.services" %}</strong><span>{% t "nav.services_hint" %}</span></a></li>
+            <li><a href="{% url_for 'fleet' %}"><strong>SMART MOVE FLEET</strong><span>{% t "nav.fleet_hint" %}</span></a></li>
+            <li><a href="{% url_for 'marketplace' %}"><strong>SMART MOVE MARKETPLACE</strong><span>{% t "nav.marketplace_hint" %}</span></a></li>
+            <li><a href="{% url_for 'business' %}"><strong>{% t "nav.business" %}</strong><span>{% t "nav.business_hint" %}</span></a></li>
+            <li><a href="{% url_for 'coverage' %}"><strong>{% t "nav.coverage" %}</strong><span>{% t "nav.coverage_hint" %}</span></a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="{% url_for 'how' %}"{% if route == "how" %} aria-current="page"{% endif %}>{% t "nav.how" %}</a></li>
+        <li><a class="nav-link" href="{% url_for 'safety' %}"{% if route == "safety" %} aria-current="page"{% endif %}>{% t "nav.safety_short" %}</a></li>
+        <li class="has-sub">
+          <button class="nav-link" type="button" aria-expanded="false">{% t "nav.join" %} {% icon "chevron" %}</button>
+          <ul class="submenu">
+            <li><a href="{% url_for 'drivers' %}"><strong>{% t "nav.drivers" %}</strong><span>{% t "nav.drivers_hint" %}</span></a></li>
+            <li><a href="{% url_for 'owners' %}"><strong>{% t "nav.owners" %}</strong><span>{% t "nav.owners_hint" %}</span></a></li>
+            <li><a href="{% url_for 'careers' %}"><strong>{% t "nav.careers" %}</strong><span>{% t "nav.careers_hint" %}</span></a></li>
+          </ul>
+        </li>
+        <li class="has-sub">
+          <button class="nav-link" type="button" aria-expanded="false">{% t "nav.company" %} {% icon "chevron" %}</button>
+          <ul class="submenu">
+            <li><a href="{% url_for 'about' %}"><strong>{% t "nav.about" %}</strong><span>{% t "nav.about_hint" %}</span></a></li>
+            <li><a href="{% url_for 'news' %}"><strong>{% t "nav.news" %}</strong><span>{% t "nav.news_hint" %}</span></a></li>
+            <li><a href="{% url_for 'help' %}"><strong>{% t "nav.help" %}</strong><span>{% t "nav.help_hint" %}</span></a></li>
+            <li><a href="{% url_for 'contact' %}"><strong>{% t "nav.contact" %}</strong><span>{% t "nav.contact_hint" %}</span></a></li>
+          </ul>
+        </li>
+      </ul>
+      <a class="btn btn--primary btn--block nav-mobile-cta" href="{% url_for 'app' %}">{% icon "phone" %} {% t "nav.cta_app" %}</a>
+    </nav>
+    <div class="header-tools">
+      <div class="lang-switch" role="navigation" aria-label="{% t 'nav.language' %}">
+        {% for alt in alternates %}<a href="{{ alt.path }}" hreflang="{{ alt.info.html }}" lang="{{ alt.info.html }}" title="{{ alt.info.name }}"{% if alt.code == lang %} aria-current="true"{% endif %}>{{ alt.info.short }}</a>{% endfor %}
+      </div>
+      <a class="btn btn--primary header-cta" href="{% url_for 'app' %}">{% t "nav.cta_app" %}</a>
+      <button class="menu-toggle" type="button" data-menu-toggle data-sprite="{% static 'img/icons.svg' %}" aria-controls="site-nav" aria-expanded="false" aria-label="{% t 'nav.menu' %}">{% icon "menu" %}</button>
+    </div>
+  </div>
+</header>

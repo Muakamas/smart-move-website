@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+{% url_for 'app' as cta_href %}{% url_for 'business' as cta2_href %}
+{% include "partials/page_hero.html" with p="services.hero" cta_key="services.hero.cta" cta2_key="services.hero.cta2" %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">{% t "services.list.eyebrow" %}</span><h2>{% t "services.list.title" %}</h2><p class="lead">{% t "services.list.lead" %}</p></div>
+    <div class="grid grid-2">
+      <div class="card"><span class="card-icon">{% icon "users" %}</span><h3>{% t "services.people.title" %}</h3><p>{% t "services.people.body" %}</p></div>
+      <div class="card"><span class="card-icon card-icon--green">{% icon "box" %}</span><h3>{% t "services.parcels.title" %}</h3><p>{% t "services.parcels.body" %}</p></div>
+      <div class="card"><span class="card-icon card-icon--green">{% icon "truck" %}</span><h3>{% t "services.goods.title" %}</h3><p>{% t "services.goods.body" %}</p></div>
+      <div class="card"><span class="card-icon">{% icon "calendar" %}</span><h3>{% t "services.dedicated.title" %}</h3><p>{% t "services.dedicated.body" %}</p></div>
+    </div>
+    <div class="notice mt-l">{% icon "info" %}<p>{% t "services.availability_notice" %} <a href="{% url_for 'coverage' %}">{% t "nav.coverage" %}</a></p></div>
+  </div>
+</section>
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head section-head--center"><span class="eyebrow">{% t "services.how.eyebrow" %}</span><h2>{% t "services.how.title" %}</h2><p class="lead">{% t "services.how.lead" %}</p></div>
+    <div class="grid grid-2 grid-2--gap">
+      <a class="card card--link pillar" href="{% url_for 'fleet' %}"><span class="pillar-tag">{% icon "car" %} SMART MOVE FLEET</span><h3>{% t "fleet.hero.title" %}</h3><p>{% t "services.how.fleet" %}</p><span class="link-arrow">{% t "home.fleet.link" %} {% icon "arrow" %}</span></a>
+      <a class="card card--link pillar pillar--green" href="{% url_for 'marketplace' %}"><span class="pillar-tag">{% icon "network" %} SMART MOVE MARKETPLACE</span><h3>{% t "market.hero.title" %}</h3><p>{% t "services.how.market" %}</p><span class="link-arrow">{% t "home.market.link" %} {% icon "arrow" %}</span></a>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">{% t "services.vehicles.eyebrow" %}</span><h2>{% t "services.vehicles.title" %}</h2><p class="lead">{% t "services.vehicles.lead" %}</p></div>
+    <div class="grid grid-3">
+      {% for v in "tricycle moto car van bus truck"|split %}<div class="card"><span class="card-icon{% if forloop.counter|divisibleby:2 %} card-icon--green{% endif %}">{% icon v %}</span><h3>{% t "choice.vehicle_short."|add:v %}</h3><p>{% t "services.vehicles."|add:v %}</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% include "partials/cta_app.html" %}
+{% endblock %}

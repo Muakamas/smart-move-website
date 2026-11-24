@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "partials/page_hero.html" with p="help.hero" %}
+<section class="section">
+  <div class="container">
+    {% for cat, items in faq_groups %}
+    <div class="faq-group faq">
+      <h2>{% t "help.cat."|add:cat %}</h2>
+      {% for item in items %}<details><summary>{% field item "question" %}</summary><div class="answer">{% field_md item "answer" %}</div></details>{% endfor %}
+    </div>
+    {% empty %}<div class="empty">{% t "help.empty" %}</div>{% endfor %}
+    <div class="cta-band mt-l">
+      <div><h2>{% t "help.more.title" %}</h2><p>{% t "help.more.body" %}</p></div>
+      <div class="actions"><a class="btn btn--white" href="{% url_for 'contact' %}">{% t "cta.contact" %}</a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

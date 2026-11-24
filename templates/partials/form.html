@@ -1,0 +1,43 @@
+{# Formulaire générique. Variables : form, form_key, sent, submit_key, title_key, intro_key #}
+<div class="form-card" id="formulaire">
+  {% if title_key %}<h2>{% t title_key %}</h2>{% endif %}
+  {% if intro_key %}<p class="muted">{% t intro_key %}</p>{% endif %}
+  {% if sent %}
+  <div class="notice notice--success" role="status">{% icon "check" %}<div><p><strong>{% t "form.sent.title" %}</strong></p><p>{% t "form.sent.body" %}</p></div></div>
+  {% else %}
+  {% if form.errors %}<div class="notice notice--error" role="alert">{% icon "alert" %}<div>{% if form.non_field_errors %}{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}{% else %}<p>{% t "form.error.summary" %}</p>{% endif %}</div></div><br>{% endif %}
+  <form method="post" enctype="multipart/form-data" novalidate data-once>
+    {% csrf_token %}
+    <input type="hidden" name="form" value="{{ form_key }}">
+    {{ form.ts }}
+    <div class="hp" aria-hidden="true"><label for="id_website">Website</label>{{ form.website }}</div>
+    <div class="form-grid">
+    {% for f in form %}{% if f.name != "website" and f.name != "ts" and f.name != "consent" %}
+      {% with w=f|widget_type %}
+      <div class="field{% if f.errors %} has-error{% endif %}{% if w == 'textarea' or w == 'radioselect' or w == 'checkboxselectmultiple' or w == 'fileinput' or w == 'clearablefileinput' %} span-2{% endif %}">
+        {% if w == "radioselect" or w == "checkboxselectmultiple" %}
+        <fieldset>
+          <legend>{{ f.label }}{% if not f.field.required %} <span class="opt">{% t "form.optional" %}</span>{% endif %}</legend>
+          <div class="choices">{% for opt in f %}<label for="{{ opt.id_for_label }}">{{ opt.tag }} {{ opt.choice_label }}</label>{% endfor %}</div>
+        </fieldset>
+        {% else %}
+        <label for="{{ f.id_for_label }}">{{ f.label }}{% if not f.field.required %} <span class="opt">{% t "form.optional" %}</span>{% endif %}</label>
+        {{ f }}
+        {% endif %}
+        {% if f.help_text %}<div class="help">{{ f.help_text }}</div>{% endif %}
+        {% for e in f.errors %}<div class="error">{{ e }}</div>{% endfor %}
+      </div>
+      {% endwith %}
+    {% endif %}{% endfor %}
+      <div class="field consent span-2{% if form.consent.errors %} has-error{% endif %}">
+        <label for="{{ form.consent.id_for_label }}">{{ form.consent }} <span>{{ form.consent.label }} <a href="{% url_for 'legal' 'privacy' %}">{% t "form.consent.link" %}</a></span></label>
+        {% for e in form.consent.errors %}<div class="error">{{ e }}</div>{% endfor %}
+      </div>
+    </div>
+    <div class="form-footer">
+      <small>{% icon "lock" %} {% t "form.privacy_short" %}</small>
+      <button class="btn btn--primary" type="submit">{% t submit_key|default:"form.submit" %} {% icon "arrow" %}</button>
+    </div>
+  </form>
+  {% endif %}
+</div>

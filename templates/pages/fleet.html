@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+{% url_for 'business' as cta_href %}{% url_for 'drivers' as cta2_href %}
+{% include "partials/page_hero.html" with p="fleet.hero" cta_key="fleet.hero.cta" cta2_key="fleet.hero.cta2" %}
+<section class="section">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">{% t "fleet.what.eyebrow" %}</span>
+      <h2>{% t "fleet.what.title" %}</h2>
+      <div class="prose">{% tp "fleet.what.body" %}</div>
+    </div>
+    <div class="panel panel--blue">
+      <h3>{% t "fleet.why.title" %}</h3>
+      <ul class="checklist">{% for i in "1 2 3 4"|split %}<li>{% icon "check" %}<span>{% t "fleet.why.p"|add:i %}</span></li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">{% t "fleet.for.eyebrow" %}</span><h2>{% t "fleet.for.title" %}</h2></div>
+    <div class="grid grid-3">
+      <div class="card"><span class="card-icon">{% icon "user" %}</span><h3>{% t "fleet.for.clients.title" %}</h3><p>{% t "fleet.for.clients.body" %}</p></div>
+      <div class="card"><span class="card-icon card-icon--green">{% icon "building" %}</span><h3>{% t "fleet.for.business.title" %}</h3><p>{% t "fleet.for.business.body" %}</p><a class="link-arrow" href="{% url_for 'business' %}">{% t "nav.business" %} {% icon "arrow" %}</a></div>
+      <div class="card"><span class="card-icon">{% icon "steering" %}</span><h3>{% t "fleet.for.drivers.title" %}</h3><p>{% t "fleet.for.drivers.body" %}</p><a class="link-arrow" href="{% url_for 'drivers' %}">{% t "nav.drivers" %} {% icon "arrow" %}</a></div>
+    </div>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="container"><div class="notice">{% icon "route" %}<p>{% t "fleet.complement" %} <a href="{% url_for 'marketplace' %}">SMART MOVE MARKETPLACE</a></p></div></div>
+</section>
+{% include "partials/cta_app.html" %}
+{% endblock %}

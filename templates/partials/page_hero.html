@@ -1,0 +1,10 @@
+{# Variables : p (préfixe des clés), green, cta_href/cta_key, cta2_href/cta2_key #}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="{% t 'common.breadcrumb' %}"><a href="{% url_for 'home' %}">{% t "nav.home" %}</a> / <span>{% t "meta."|add:route|add:".title" %}</span></nav>
+    <span class="eyebrow{% if green %} eyebrow--green{% endif %}">{% t p|add:".eyebrow" %}</span>
+    <h1>{% t p|add:".title" %}</h1>
+    <p class="lead">{% t p|add:".lead" %}</p>
+    {% if cta_href %}<div class="actions hero-actions"><a class="btn btn--primary" href="{{ cta_href }}">{% t cta_key %} {% icon "arrow" %}</a>{% if cta2_href %}<a class="btn btn--outline" href="{{ cta2_href }}">{% t cta2_key %}</a>{% endif %}</div>{% endif %}
+  </div>
+</section>

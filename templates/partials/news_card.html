@@ -1,0 +1,9 @@
+<a class="card card--link news-card" href="{% url_for 'news' a.slug %}">
+  <div class="thumb">{% if a.image %}<img src="{{ a.image.url }}" alt="{{ a.image_alt_fr }}" loading="lazy">{% else %}{% icon "news" %}{% endif %}</div>
+  <div class="body">
+    <p class="meta"><time datetime="{{ a.published_at|date:'c' }}">{{ a.published_at|date:"d/m/Y" }}</time> · {% t "news.cat."|add:a.category %}</p>
+    <h3>{% field a "title" %}</h3>
+    <p>{% field a "summary" %}</p>
+    <span class="link-arrow">{% t "news.read" %} {% icon "arrow" %}</span>
+  </div>
+</a>

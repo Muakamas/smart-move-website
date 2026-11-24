@@ -1,0 +1,14 @@
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>{% if settings_site.app_status == "available" %}{% t "cta.app.title_available" %}{% else %}{% t "cta.app.title" %}{% endif %}</h2>
+        <p>{% if settings_site.app_status == "available" %}{% t "cta.app.body_available" %}{% else %}{% t "cta.app.body" %}{% endif %}</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn--white" href="{% url_for 'app' %}">{% icon "phone" %} {% if settings_site.app_status == "available" %}{% t "cta.app.button_available" %}{% else %}{% t "cta.app.button" %}{% endif %}</a>
+        <a class="btn btn--ghost-white" href="{% url_for 'contact' %}">{% t "cta.contact" %}</a>
+      </div>
+    </div>
+  </div>
+</section>

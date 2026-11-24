@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "partials/page_hero.html" with p="coverage.hero" %}
+<section class="section">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">{% t "coverage.zones.eyebrow" %}</span>
+      <h2>{% t "coverage.zones.title" %}</h2>
+      <p class="lead">{% t "coverage.zones.lead" %}</p>
+      {% for z in zones %}
+      <div class="zone">
+        <h3>{% icon "pin" %} {{ z.name }}</h3><span class="badge badge--{{ z.status }}">{% t "coverage.status."|add:z.status %}</span>
+        {% field z "note" as note %}{% if note %}<p>{{ note }}</p>{% endif %}
+      </div>
+      {% with areas=z.areas.all %}{% if areas %}<div class="zone-areas">{% for a in areas %}{% if a.is_published %}<div class="zone"><h3>{{ a.name }}</h3><span class="badge badge--{{ a.status }}">{% t "coverage.status."|add:a.status %}</span></div>{% endif %}{% endfor %}</div>{% endif %}{% endwith %}
+      {% empty %}
+      <div class="empty">{% t "coverage.zones.empty" %}</div>
+      {% endfor %}
+      <p class="small muted mt-l">{% t "coverage.zones.legend" %}</p>
+    </div>
+    <div class="panel panel--blue">
+      <span class="eyebrow">{% icon "tag" %} {% t "coverage.prices.eyebrow" %}</span>
+      <h3>{% t "coverage.prices.title" %}</h3>
+      <p>{% t "coverage.prices.body" %}</p>
+      <ul class="checklist">{% for i in "1 2 3"|split %}<li>{% icon "check" %}<span>{% t "coverage.prices.p"|add:i %}</span></li>{% endfor %}</ul>
+      <div class="actions"><a class="btn btn--primary" href="{% url_for 'business' %}">{% t "coverage.prices.cta" %}</a></div>
+    </div>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="container"><div class="notice">{% icon "map" %}<p>{% t "coverage.expand" %} <a href="{% url_for 'app' %}">{% t "nav.cta_app" %}</a></p></div></div>
+</section>
+{% endblock %}

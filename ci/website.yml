@@ -1,0 +1,28 @@
+# PROPOSITION de workflow GitHub Actions pour le site (non activée).
+# À placer dans .github/workflows/ du futur dépôt dédié au site (décision D-01) ;
+# dans ce dépôt-là, retirer « working-directory: website ».
+name: website
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    env:
+      SM_DEBUG: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - name: Migrations à jour
+        run: python manage.py makemigrations --check --dry-run
+      - name: Tests du site
+        run: python manage.py test tests

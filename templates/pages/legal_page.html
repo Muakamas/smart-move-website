@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{% field legal "title" %} | SMART MOVE{% endblock %}
+{% block description %}{% field legal "title" %} — SMART MOVE{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container">
+  <nav class="breadcrumb" aria-label="{% t 'common.breadcrumb' %}"><a href="{% url_for 'home' %}">{% t "nav.home" %}</a> / <a href="{% url_for 'legal' %}">{% t "meta.legal.title" %}</a></nav>
+  <h1>{% field legal "title" %}</h1>
+  <p class="meta">{% t "legal.updated" %} {{ legal.updated_at|date:"d/m/Y" }}</p>
+</div></section>
+<section class="section"><div class="container">
+  {% if not legal.legal_validated %}<div class="notice notice--warn">{% icon "alert" %}<p>{% t "legal.provisional" %}</p></div><br>{% endif %}
+  <div class="prose">{% field_md legal "body" %}</div>
+</div></section>
+{% endblock %}

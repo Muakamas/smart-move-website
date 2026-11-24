@@ -1,0 +1,3596 @@
+{
+ "about.hero.eyebrow": {
+  "fr": "À propos",
+  "en": "About us",
+  "ln": "Biso banani",
+  "note": ""
+ },
+ "about.hero.lead": {
+  "fr": "SMART MOVE est une entreprise technologique congolaise de mobilité. Notre ambition : relier clients, chauffeurs, propriétaires de véhicules et entreprises autour de solutions de transport fiables.",
+  "en": "SMART MOVE is a Congolese mobility technology company. Our ambition: to bring customers, drivers, vehicle owners and businesses together around reliable transport solutions.",
+  "ln": "SMART MOVE ezali entreprise ya technologie ya transport ya Congo. Mposa na biso : kokutanisa ba client, ba chauffeur, bankolo ya mituka mpe ba entreprise.",
+  "note": ""
+ },
+ "about.hero.title": {
+  "fr": "Construire un écosystème de mobilité, à partir de Kinshasa",
+  "en": "Building a mobility ecosystem, starting from Kinshasa",
+  "ln": "Kotonga mwa misala ya transport, kobanda na Kinshasa",
+  "note": ""
+ },
+ "about.mission.card1.body": {
+  "fr": "Rendre le transport des personnes et des biens plus simple, plus fiable et plus accessible.",
+  "en": "To make moving people and goods simpler, more reliable and more accessible.",
+  "ln": "Kosala ete komema bato mpe biloko ezala pete mpe ya kotyela motema.",
+  "note": ""
+ },
+ "about.mission.card1.title": {
+  "fr": "Notre mission",
+  "en": "Our mission",
+  "ln": "Mokumba na biso",
+  "note": ""
+ },
+ "about.mission.card2.body": {
+  "fr": "Deux activités complémentaires : une flotte que nous exploitons et une plateforme ouverte à des prestataires indépendants.",
+  "en": "Two complementary activities: a fleet we operate and a platform open to independent providers.",
+  "ln": "Misala mibale : mituka na biso moko mpe plateforme mpo na ba partenaire.",
+  "note": ""
+ },
+ "about.mission.card2.title": {
+  "fr": "Notre modèle",
+  "en": "Our model",
+  "ln": "Ndenge na biso",
+  "note": ""
+ },
+ "about.mission.card3.body": {
+  "fr": "Devenir une référence de la mobilité en RDC, puis porter notre modèle au-delà, étape par étape.",
+  "en": "To become a mobility reference in the DRC, then take our model further, step by step.",
+  "ln": "Kokoma ndakisa ya transport na RDC, sima kokende mosika, mokemoke.",
+  "note": ""
+ },
+ "about.mission.card3.title": {
+  "fr": "Notre ambition",
+  "en": "Our ambition",
+  "ln": "Mposa na biso",
+  "note": ""
+ },
+ "about.mission.eyebrow": {
+  "fr": "Mission et vision",
+  "en": "Mission and vision",
+  "ln": "Mokumba mpe emoneli",
+  "note": ""
+ },
+ "about.mission.title": {
+  "fr": "Ce qui nous anime",
+  "en": "What drives us",
+  "ln": "Nini etindaka biso",
+  "note": ""
+ },
+ "about.path.eyebrow": {
+  "fr": "Notre trajectoire",
+  "en": "Our path",
+  "ln": "Nzela na biso",
+  "note": ""
+ },
+ "about.path.lead": {
+  "fr": "Nous avançons à un rythme qui nous permet de garder la maîtrise de la qualité.",
+  "en": "We move at a pace that lets us keep control of quality.",
+  "ln": "Tokendaka na lombangu oyo epesaka biso nzela ya kobatela bolamu.",
+  "note": ""
+ },
+ "about.path.s1.body": {
+  "fr": "Organiser et suivre nos propres véhicules et chauffeurs à Kinshasa.",
+  "en": "Organise and supervise our own vehicles and drivers in Kinshasa.",
+  "ln": "Kobongisa mpe kolanda mituka mpe ba chauffeur na biso na Kinshasa.",
+  "note": ""
+ },
+ "about.path.s1.title": {
+  "fr": "Maîtriser notre flotte",
+  "en": "Master our fleet",
+  "ln": "Koyeba malamu mituka na biso",
+  "note": ""
+ },
+ "about.path.s2.body": {
+  "fr": "Accueillir progressivement des propriétaires de véhicules avec chauffeur.",
+  "en": "Gradually welcome owners of vehicles with drivers.",
+  "ln": "Koyamba mokemoke bankolo ya mituka na chauffeur.",
+  "note": ""
+ },
+ "about.path.s2.title": {
+  "fr": "Ouvrir la plateforme",
+  "en": "Open the platform",
+  "ln": "Kofungola plateforme",
+  "note": ""
+ },
+ "about.path.s3.body": {
+  "fr": "Ajouter de nouveaux services, véhicules et zones lorsque chaque étape est maîtrisée.",
+  "en": "Add new services, vehicles and areas once each step is mastered.",
+  "ln": "Kobakisa misala, mituka mpe bisika ya sika soki eteni moko na moko esili kosalema malamu.",
+  "note": ""
+ },
+ "about.path.s3.title": {
+  "fr": "Élargir l'offre",
+  "en": "Broaden the offer",
+  "ln": "Kobakisa misala",
+  "note": ""
+ },
+ "about.path.title": {
+  "fr": "Grandir étape par étape",
+  "en": "Growing step by step",
+  "ln": "Kokola mokemoke",
+  "note": ""
+ },
+ "about.philosophy": {
+  "fr": "La simplicité dans la conception, la puissance dans l'exécution et la flexibilité dans l'évolution.",
+  "en": "Simplicity in design, strength in execution and flexibility in evolution.",
+  "ln": "Pete na bobongisi, makasi na mosala, mpe bobongoli na bokoli.",
+  "note": ""
+ },
+ "about.signature.body": {
+  "fr": "Une mobilité plus intelligente, c'est une mobilité mieux organisée, plus lisible et plus respectueuse du temps de chacun.",
+  "en": "Smarter mobility means better organised, clearer mobility that respects everyone's time.",
+  "ln": "Transport ya mayele ezali transport oyo ebongisami malamu mpe etosaka ntango ya moto nyonso.",
+  "note": ""
+ },
+ "about.signature.label": {
+  "fr": "Notre signature",
+  "en": "Our signature",
+  "ln": "Signature na biso",
+  "note": ""
+ },
+ "about.story.body": {
+  "fr": "SMART MOVE est née d'un constat simple : à Kinshasa, se déplacer ou faire transporter des biens demande souvent beaucoup de temps, d'appels et d'incertitudes.\n\nNous avons choisi de commencer par ce que nous pouvons maîtriser : exploiter nos propres véhicules, avec nos propres règles de qualité. Les tricycles sont notre premier moyen de développement opérationnel, mais notre vision englobe plusieurs catégories de véhicules et plusieurs services de mobilité.\n\nEn parallèle, nous construisons une plateforme qui permettra à des propriétaires de véhicules avec chauffeur de rejoindre notre réseau.",
+  "en": "SMART MOVE was born from a simple observation: in Kinshasa, travelling or moving goods often takes a lot of time, phone calls and uncertainty.\n\nWe chose to start with what we can control: operating our own vehicles under our own quality rules. Tricycles are our first operational vehicle, but our vision covers several vehicle categories and several mobility services.\n\nAt the same time, we are building a platform that will allow owners of vehicles with drivers to join our network.",
+  "ln": "SMART MOVE ebotamaki na likanisi moko ya pete : na Kinshasa, kotambola to komema biloko esengaka ntango mingi.\n\nToponaki kobanda na oyo tokoki kokamba : kosalela mituka na biso moko na mibeko na biso ya bolamu. Ba tricycle ezali nzela na biso ya liboso, kasi emoneli na biso ezali mpo na ba catégorie mingi ya mituka.\n\nNa ntango moko, tozali kotonga plateforme mpo bankolo ya mituka na chauffeur bakoka koya na réseau na biso.",
+  "note": ""
+ },
+ "about.story.eyebrow": {
+  "fr": "Notre histoire",
+  "en": "Our story",
+  "ln": "Lisolo na biso",
+  "note": ""
+ },
+ "about.story.title": {
+  "fr": "Partir du terrain",
+  "en": "Starting from the ground",
+  "ln": "Kobanda na mabele",
+  "note": ""
+ },
+ "about.values.eyebrow": {
+  "fr": "Nos valeurs",
+  "en": "Our values",
+  "ln": "Mitindo na biso",
+  "note": ""
+ },
+ "about.values.title": {
+  "fr": "Comment nous travaillons",
+  "en": "How we work",
+  "ln": "Ndenge tosalaka",
+  "note": ""
+ },
+ "about.values.v1.body": {
+  "fr": "Tenir ce que nous annonçons, et n'annoncer que ce que nous pouvons tenir.",
+  "en": "Deliver what we announce, and only announce what we can deliver.",
+  "ln": "Kosala oyo tolobi, mpe koloba kaka oyo tokoki kosala.",
+  "note": ""
+ },
+ "about.values.v1.title": {
+  "fr": "Fiabilité",
+  "en": "Reliability",
+  "ln": "Kotyela motema",
+  "note": ""
+ },
+ "about.values.v2.body": {
+  "fr": "Envers les clients, les chauffeurs, les partenaires et nos équipes.",
+  "en": "Towards customers, drivers, partners and our teams.",
+  "ln": "Epai ya ba client, ba chauffeur, ba partenaire mpe ekipi na biso.",
+  "note": ""
+ },
+ "about.values.v2.title": {
+  "fr": "Respect",
+  "en": "Respect",
+  "ln": "Limemya",
+  "note": ""
+ },
+ "about.values.v3.body": {
+  "fr": "Des parcours clairs, des règles compréhensibles, des outils faciles à utiliser.",
+  "en": "Clear journeys, understandable rules, easy-to-use tools.",
+  "ln": "Nzela ya polele, mibeko ya pete, bisaleli ya pete.",
+  "note": ""
+ },
+ "about.values.v3.title": {
+  "fr": "Simplicité",
+  "en": "Simplicity",
+  "ln": "Pete",
+  "note": ""
+ },
+ "about.values.v4.body": {
+  "fr": "Mesurer, apprendre et améliorer en continu, avant de grandir.",
+  "en": "Measure, learn and keep improving before growing.",
+  "ln": "Komeka, koyekola mpe kobongisa liboso ya kokola.",
+  "note": ""
+ },
+ "about.values.v4.title": {
+  "fr": "Progrès",
+  "en": "Progress",
+  "ln": "Bokoli",
+  "note": ""
+ },
+ "app.available.lead": {
+  "fr": "Disponible pour les zones indiquées sur la page Tarifs et zones.",
+  "en": "Available in the areas listed on the Pricing and coverage page.",
+  "ln": "Ezali mpo na bisika oyo elakisami na lokasa Ntalo mpe bisika.",
+  "note": ""
+ },
+ "app.available.title": {
+  "fr": "Téléchargez l'application",
+  "en": "Download the app",
+  "ln": "Kitisa application",
+  "note": ""
+ },
+ "app.available.web": {
+  "fr": "Version web",
+  "en": "Web version",
+  "ln": "Version ya web",
+  "note": ""
+ },
+ "app.features.note": {
+  "fr": "Les fonctionnalités seront ouvertes progressivement, selon les zones et les services.",
+  "en": "Features will open gradually, depending on areas and services.",
+  "ln": "Biteni ekofungwama mokemoke, engebene na bisika mpe misala.",
+  "note": ""
+ },
+ "app.features.p1": {
+  "fr": "Exprimer un besoin de transport en quelques étapes",
+  "en": "Request transport in a few steps",
+  "ln": "Kosenga transport na ba étape moke",
+  "note": ""
+ },
+ "app.features.p2": {
+  "fr": "Connaître les conditions avant de confirmer",
+  "en": "Know the conditions before confirming",
+  "ln": "Koyeba makambo liboso ya kondima",
+  "note": ""
+ },
+ "app.features.p3": {
+  "fr": "Passer du profil client au profil partenaire",
+  "en": "Switch between customer and partner profiles",
+  "ln": "Kobongola kati na profil client mpe partenaire",
+  "note": ""
+ },
+ "app.form.intro": {
+  "fr": "Nous utiliserons ces informations uniquement pour vous informer du lancement.",
+  "en": "We will only use this information to tell you about the launch.",
+  "ln": "Tokosalela basango oyo kaka mpo na koyebisa yo ebandeli.",
+  "note": ""
+ },
+ "app.form.submit": {
+  "fr": "M'inscrire",
+  "en": "Sign me up",
+  "ln": "Komikoma",
+  "note": ""
+ },
+ "app.form.title": {
+  "fr": "Inscription à la liste d'attente",
+  "en": "Join the waiting list",
+  "ln": "Komikoma na liste ya kozela",
+  "note": ""
+ },
+ "app.hero.eyebrow": {
+  "fr": "Application",
+  "en": "App",
+  "ln": "Application",
+  "note": ""
+ },
+ "app.hero.lead": {
+  "fr": "Une seule application pour accéder aux solutions de mobilité SMART MOVE, en tant que client ou partenaire.",
+  "en": "One app to access SMART MOVE mobility solutions, as a customer or a partner.",
+  "ln": "Application moko mpo na kozwa mwa misala ya SMART MOVE, lokola client to partenaire.",
+  "note": ""
+ },
+ "app.hero.title": {
+  "fr": "L'application SMART MOVE",
+  "en": "The SMART MOVE app",
+  "ln": "Application ya SMART MOVE",
+  "note": ""
+ },
+ "app.waitlist.eyebrow": {
+  "fr": "Bientôt disponible",
+  "en": "Coming soon",
+  "ln": "Ekoya noki",
+  "note": ""
+ },
+ "app.waitlist.lead": {
+  "fr": "L'application n'est pas encore ouverte au public. Laissez vos coordonnées : nous vous préviendrons dès qu'elle sera disponible dans votre zone.",
+  "en": "The app is not yet open to the public. Leave your details: we will let you know as soon as it is available in your area.",
+  "ln": "Application efungwami naino te. Tika nimero na yo : tokoyebisa yo soki ekomi na esika na yo.",
+  "note": ""
+ },
+ "app.waitlist.title": {
+  "fr": "Rejoignez la liste d'attente",
+  "en": "Join the waiting list",
+  "ln": "Komikoma na liste ya kozela",
+  "note": ""
+ },
+ "business.approach.eyebrow": {
+  "fr": "Notre démarche",
+  "en": "Our approach",
+  "ln": "Ndenge na biso",
+  "note": ""
+ },
+ "business.approach.s1.body": {
+  "fr": "Nous comprenons votre activité, vos volumes et vos contraintes.",
+  "en": "We understand your business, volumes and constraints.",
+  "ln": "Toyekolaka mosala, motango mpe mikakatano na bino.",
+  "note": ""
+ },
+ "business.approach.s1.title": {
+  "fr": "Échange",
+  "en": "Discussion",
+  "ln": "Lisolo",
+  "note": ""
+ },
+ "business.approach.s2.body": {
+  "fr": "Nous vous adressons une proposition écrite, avec ses conditions.",
+  "en": "We send you a written proposal with its terms.",
+  "ln": "Totindelaka bino likanisi na makomi, na makambo na yango.",
+  "note": ""
+ },
+ "business.approach.s2.title": {
+  "fr": "Proposition",
+  "en": "Proposal",
+  "ln": "Likanisi",
+  "note": ""
+ },
+ "business.approach.s3.body": {
+  "fr": "Un interlocuteur dédié fait le point régulièrement avec vous.",
+  "en": "A dedicated contact reviews the service with you regularly.",
+  "ln": "Moto moko akosolola na bino mbala na mbala.",
+  "note": ""
+ },
+ "business.approach.s3.title": {
+  "fr": "Suivi",
+  "en": "Follow-up",
+  "ln": "Kolanda",
+  "note": ""
+ },
+ "business.approach.title": {
+  "fr": "Une réponse construite avec vous",
+  "en": "An answer built with you",
+  "ln": "Eyano oyo totongaka elongo",
+  "note": ""
+ },
+ "business.form.intro": {
+  "fr": "Nous revenons vers vous pour en discuter. Aucun engagement à ce stade.",
+  "en": "We will get back to you to discuss it. No commitment at this stage.",
+  "ln": "Tokozongela bino mpo na kosolola. Bondimi te sik'oyo.",
+  "note": ""
+ },
+ "business.form.submit": {
+  "fr": "Envoyer ma demande",
+  "en": "Send my request",
+  "ln": "Tinda esengi",
+  "note": ""
+ },
+ "business.form.title": {
+  "fr": "Décrivez votre besoin",
+  "en": "Describe your need",
+  "ln": "Limbola mposa na bino",
+  "note": ""
+ },
+ "business.hero.cta": {
+  "fr": "Exprimer un besoin",
+  "en": "Tell us your need",
+  "ln": "Lobela biso mposa na bino",
+  "note": ""
+ },
+ "business.hero.eyebrow": {
+  "fr": "Entreprises",
+  "en": "Businesses",
+  "ln": "Ba entreprise",
+  "note": ""
+ },
+ "business.hero.lead": {
+  "fr": "Transport de votre personnel, livraisons, marchandises ou véhicule avec chauffeur : parlons de vos besoins et construisons une réponse adaptée.",
+  "en": "Staff transport, deliveries, goods or a vehicle with driver: let's discuss your needs and build the right answer.",
+  "ln": "Komema ba mosali, ba colis, biloko to motuka na chauffeur : tolobela bamposa na bino.",
+  "note": ""
+ },
+ "business.hero.title": {
+  "fr": "Des solutions de mobilité adaptées à votre activité",
+  "en": "Mobility solutions tailored to your business",
+  "ln": "Transport oyo ekokani na mosala na bino",
+  "note": ""
+ },
+ "business.needs.c1.body": {
+  "fr": "Des trajets réguliers pour vos équipes.",
+  "en": "Regular trips for your teams.",
+  "ln": "Mobembo ya mbala na mbala mpo na ba ekipi na bino.",
+  "note": ""
+ },
+ "business.needs.c1.title": {
+  "fr": "Transport du personnel",
+  "en": "Staff transport",
+  "ln": "Komema ba mosali",
+  "note": ""
+ },
+ "business.needs.c2.body": {
+  "fr": "L'acheminement de vos colis et documents.",
+  "en": "Delivery of your parcels and documents.",
+  "ln": "Komema ba colis mpe mikanda na bino.",
+  "note": ""
+ },
+ "business.needs.c2.title": {
+  "fr": "Livraisons",
+  "en": "Deliveries",
+  "ln": "Kokabola biloko",
+  "note": ""
+ },
+ "business.needs.c3.body": {
+  "fr": "Le transport de vos produits et équipements.",
+  "en": "Transport of your products and equipment.",
+  "ln": "Komema biloko mpe bisaleli na bino.",
+  "note": ""
+ },
+ "business.needs.c3.title": {
+  "fr": "Marchandises",
+  "en": "Goods",
+  "ln": "Biloko",
+  "note": ""
+ },
+ "business.needs.c4.body": {
+  "fr": "Un véhicule avec chauffeur pour une durée définie.",
+  "en": "A vehicle with driver for a set period.",
+  "ln": "Motuka na chauffeur mpo na ntango oyo eyebani.",
+  "note": ""
+ },
+ "business.needs.c4.title": {
+  "fr": "Véhicule dédié",
+  "en": "Dedicated vehicle",
+  "ln": "Motuka mpo na bino",
+  "note": ""
+ },
+ "business.needs.eyebrow": {
+  "fr": "Vos besoins",
+  "en": "Your needs",
+  "ln": "Bamposa na bino",
+  "note": ""
+ },
+ "business.needs.title": {
+  "fr": "Ce que nous pouvons étudier avec vous",
+  "en": "What we can explore with you",
+  "ln": "Oyo tokoki kotala elongo",
+  "note": ""
+ },
+ "careers.closes": {
+  "fr": "Date limite de candidature :",
+  "en": "Application deadline:",
+  "ln": "Mokolo ya suka :",
+  "note": ""
+ },
+ "careers.culture.eyebrow": {
+  "fr": "Travailler chez SMART MOVE",
+  "en": "Working at SMART MOVE",
+  "ln": "Kosala na SMART MOVE",
+  "note": ""
+ },
+ "careers.culture.p1": {
+  "fr": "De la rigueur et le goût du travail bien fait",
+  "en": "Rigour and pride in a job well done",
+  "ln": "Molende mpe kosala malamu",
+  "note": ""
+ },
+ "careers.culture.p2": {
+  "fr": "L'envie d'apprendre et de résoudre des problèmes concrets",
+  "en": "A desire to learn and solve real problems",
+  "ln": "Mposa ya koyekola mpe kosilisa mikakatano",
+  "note": ""
+ },
+ "careers.culture.p3": {
+  "fr": "Une entreprise jeune, où chaque contribution compte",
+  "en": "A young company where every contribution counts",
+  "ln": "Entreprise ya sika, esika mosala ya moto nyonso ezali na ntina",
+  "note": ""
+ },
+ "careers.culture.title": {
+  "fr": "Ce que nous attendons, ce que nous offrons",
+  "en": "What we expect, what we offer",
+  "ln": "Oyo tolukaka, oyo topesaka",
+  "note": ""
+ },
+ "careers.drivers_hint": {
+  "fr": "Vous souhaitez conduire avec SMART MOVE ? Utilisez la page dédiée :",
+  "en": "Want to drive with SMART MOVE? Use the dedicated page:",
+  "ln": "Olingi kotambwisa na SMART MOVE ? Kende na lokasa oyo :",
+  "note": ""
+ },
+ "careers.form.apply": {
+  "fr": "Postuler à cette offre",
+  "en": "Apply for this position",
+  "ln": "Tinda esengi mpo na mosala oyo",
+  "note": ""
+ },
+ "careers.form.intro": {
+  "fr": "Présentez-vous et indiquez le type de poste qui vous intéresse.",
+  "en": "Introduce yourself and tell us the kind of role you are interested in.",
+  "ln": "Lakisa yo moko mpe mosala olingi.",
+  "note": ""
+ },
+ "careers.form.submit": {
+  "fr": "Envoyer ma candidature",
+  "en": "Send my application",
+  "ln": "Tinda esengi na ngai",
+  "note": ""
+ },
+ "careers.form.title": {
+  "fr": "Candidature spontanée",
+  "en": "Open application",
+  "ln": "Esengi ya mosala",
+  "note": ""
+ },
+ "careers.hero.eyebrow": {
+  "fr": "Carrières",
+  "en": "Careers",
+  "ln": "Misala",
+  "note": ""
+ },
+ "careers.hero.lead": {
+  "fr": "Rejoignez une équipe qui allie technologie, terrain et sens du service.",
+  "en": "Join a team that combines technology, field work and a sense of service.",
+  "ln": "Yaka na ekipi oyo esangisaka technologie, mosala ya mabele mpe molende ya kosalela bato.",
+  "note": ""
+ },
+ "careers.hero.title": {
+  "fr": "Construisons ensemble la mobilité de demain",
+  "en": "Let's build tomorrow's mobility together",
+  "ln": "Totonga elongo transport ya lobi",
+  "note": ""
+ },
+ "careers.jobs.empty": {
+  "fr": "Aucune offre ouverte pour le moment. Vous pouvez nous adresser une candidature spontanée.",
+  "en": "No open positions right now. You can send us an open application.",
+  "ln": "Mosala moko te sik'oyo. Okoki kotinda esengi na yo.",
+  "note": ""
+ },
+ "careers.jobs.eyebrow": {
+  "fr": "Offres",
+  "en": "Openings",
+  "ln": "Misala ezali",
+  "note": ""
+ },
+ "careers.jobs.title": {
+  "fr": "Postes ouverts",
+  "en": "Open positions",
+  "ln": "Misala efungwami",
+  "note": ""
+ },
+ "choice.availability.full": {
+  "fr": "Temps plein",
+  "en": "Full time",
+  "ln": "Mokolo mobimba",
+  "note": ""
+ },
+ "choice.availability.part": {
+  "fr": "Temps partiel",
+  "en": "Part time",
+  "ln": "Ndambo ya mokolo",
+  "note": ""
+ },
+ "choice.availability.weekend": {
+  "fr": "Fins de semaine",
+  "en": "Weekends",
+  "ln": "Suka ya poso",
+  "note": ""
+ },
+ "choice.frequency.daily": {
+  "fr": "Chaque jour",
+  "en": "Daily",
+  "ln": "Mokolo na mokolo",
+  "note": ""
+ },
+ "choice.frequency.once": {
+  "fr": "Ponctuelle",
+  "en": "One-off",
+  "ln": "Mbala moko",
+  "note": ""
+ },
+ "choice.frequency.unknown": {
+  "fr": "À définir",
+  "en": "To be defined",
+  "ln": "Tokoyeba na nsima",
+  "note": ""
+ },
+ "choice.frequency.weekly": {
+  "fr": "Chaque semaine",
+  "en": "Weekly",
+  "ln": "Poso na poso",
+  "note": ""
+ },
+ "choice.has_driver.no": {
+  "fr": "Non, pas encore",
+  "en": "Not yet",
+  "ln": "Naino te",
+  "note": ""
+ },
+ "choice.has_driver.partly": {
+  "fr": "Pour une partie",
+  "en": "For some",
+  "ln": "Mpo na mosusu",
+  "note": ""
+ },
+ "choice.has_driver.yes": {
+  "fr": "Oui, pour tous",
+  "en": "Yes, for all",
+  "ln": "Iyo, mpo na nyonso",
+  "note": ""
+ },
+ "choice.need.dedicated": {
+  "fr": "Véhicule avec chauffeur à disposition",
+  "en": "Dedicated vehicle with driver",
+  "ln": "Motuka na chauffeur mpo na bino",
+  "note": ""
+ },
+ "choice.need.goods": {
+  "fr": "Transport de marchandises",
+  "en": "Goods transport",
+  "ln": "Komema biloko",
+  "note": ""
+ },
+ "choice.need.other": {
+  "fr": "Autre besoin",
+  "en": "Other need",
+  "ln": "Mposa mosusu",
+  "note": ""
+ },
+ "choice.need.parcels": {
+  "fr": "Livraison de colis",
+  "en": "Parcel delivery",
+  "ln": "Kokabola ba colis",
+  "note": ""
+ },
+ "choice.need.staff": {
+  "fr": "Transport du personnel",
+  "en": "Staff transport",
+  "ln": "Komema ba mosali",
+  "note": ""
+ },
+ "choice.owner_type.company": {
+  "fr": "Entreprise",
+  "en": "Company",
+  "ln": "Entreprise",
+  "note": ""
+ },
+ "choice.owner_type.person": {
+  "fr": "Particulier",
+  "en": "Individual",
+  "ln": "Moto moko",
+  "note": ""
+ },
+ "choice.profile.business": {
+  "fr": "Entreprise",
+  "en": "Business",
+  "ln": "Entreprise",
+  "note": ""
+ },
+ "choice.profile.client": {
+  "fr": "Client",
+  "en": "Customer",
+  "ln": "Client",
+  "note": ""
+ },
+ "choice.profile.driver": {
+  "fr": "Chauffeur",
+  "en": "Driver",
+  "ln": "Chauffeur",
+  "note": ""
+ },
+ "choice.profile.owner": {
+  "fr": "Propriétaire de véhicule",
+  "en": "Vehicle owner",
+  "ln": "Nkolo ya motuka",
+  "note": ""
+ },
+ "choice.subject.client": {
+  "fr": "Je suis client",
+  "en": "I am a customer",
+  "ln": "Nazali client",
+  "note": ""
+ },
+ "choice.subject.info": {
+  "fr": "Information générale",
+  "en": "General information",
+  "ln": "Basango ya libanda",
+  "note": ""
+ },
+ "choice.subject.other": {
+  "fr": "Autre",
+  "en": "Other",
+  "ln": "Mosusu",
+  "note": ""
+ },
+ "choice.subject.partner": {
+  "fr": "Partenariat",
+  "en": "Partnership",
+  "ln": "Boyokani",
+  "note": ""
+ },
+ "choice.subject.press": {
+  "fr": "Presse et médias",
+  "en": "Press and media",
+  "ln": "Ba journaliste",
+  "note": ""
+ },
+ "choice.vehicle.car": {
+  "fr": "Voiture",
+  "en": "Car",
+  "ln": "Motuka",
+  "note": ""
+ },
+ "choice.vehicle.minibus": {
+  "fr": "Minibus",
+  "en": "Minibus",
+  "ln": "Minibus",
+  "note": ""
+ },
+ "choice.vehicle.moto": {
+  "fr": "Moto",
+  "en": "Motorbike",
+  "ln": "Moto",
+  "note": ""
+ },
+ "choice.vehicle.other": {
+  "fr": "Autre",
+  "en": "Other",
+  "ln": "Mosusu",
+  "note": ""
+ },
+ "choice.vehicle.tricycle": {
+  "fr": "Tricycle",
+  "en": "Tricycle",
+  "ln": "Tricycle",
+  "note": ""
+ },
+ "choice.vehicle.truck": {
+  "fr": "Camion",
+  "en": "Truck",
+  "ln": "Camion",
+  "note": ""
+ },
+ "choice.vehicle.van": {
+  "fr": "Camionnette / pick-up",
+  "en": "Van / pick-up",
+  "ln": "Camionnette / pick-up",
+  "note": ""
+ },
+ "choice.vehicle_short.bus": {
+  "fr": "Minibus",
+  "en": "Minibuses",
+  "ln": "Ba minibus",
+  "note": ""
+ },
+ "choice.vehicle_short.car": {
+  "fr": "Voitures",
+  "en": "Cars",
+  "ln": "Mituka",
+  "note": ""
+ },
+ "choice.vehicle_short.moto": {
+  "fr": "Motos",
+  "en": "Motorbikes",
+  "ln": "Ba moto",
+  "note": ""
+ },
+ "choice.vehicle_short.tricycle": {
+  "fr": "Tricycles",
+  "en": "Tricycles",
+  "ln": "Ba tricycle",
+  "note": ""
+ },
+ "choice.vehicle_short.truck": {
+  "fr": "Camions",
+  "en": "Trucks",
+  "ln": "Ba camion",
+  "note": ""
+ },
+ "choice.vehicle_short.van": {
+  "fr": "Utilitaires",
+  "en": "Vans",
+  "ln": "Ba camionnette",
+  "note": ""
+ },
+ "choice.yesno.no": {
+  "fr": "Non",
+  "en": "No",
+  "ln": "Te",
+  "note": ""
+ },
+ "choice.yesno.yes": {
+  "fr": "Oui",
+  "en": "Yes",
+  "ln": "Iyo",
+  "note": ""
+ },
+ "common.breadcrumb": {
+  "fr": "Fil d'Ariane",
+  "en": "Breadcrumb",
+  "ln": "Nzela",
+  "note": ""
+ },
+ "common.fallback_notice": {
+  "fr": "Certaines parties de cette page ne sont pas encore traduites et sont affichées en français.",
+  "en": "Some parts of this page are not yet translated and are shown in French.",
+  "ln": "Biteni mosusu ya lokasa oyo ebongolami naino te ; ezali na lifalanse.",
+  "note": ""
+ },
+ "common.signature_text": {
+  "fr": "Mobility made smart",
+  "en": "Mobility made smart",
+  "ln": "Mobility made smart",
+  "note": "Signature : ne pas traduire."
+ },
+ "common.skip": {
+  "fr": "Aller au contenu",
+  "en": "Skip to content",
+  "ln": "Kende na makambo ya ntina",
+  "note": ""
+ },
+ "contact.address": {
+  "fr": "Adresse",
+  "en": "Address",
+  "ln": "Adresse",
+  "note": ""
+ },
+ "contact.direct.title": {
+  "fr": "Nous joindre",
+  "en": "Reach us",
+  "ln": "Kozwa biso",
+  "note": ""
+ },
+ "contact.email": {
+  "fr": "E-mail",
+  "en": "Email",
+  "ln": "E-mail",
+  "note": ""
+ },
+ "contact.form.submit": {
+  "fr": "Envoyer le message",
+  "en": "Send message",
+  "ln": "Tinda maloba",
+  "note": ""
+ },
+ "contact.form.title": {
+  "fr": "Envoyer un message",
+  "en": "Send a message",
+  "ln": "Tinda maloba",
+  "note": ""
+ },
+ "contact.form_only": {
+  "fr": "Le formulaire ci-contre est le moyen le plus sûr de nous joindre : chaque message est suivi par notre équipe.",
+  "en": "The form is the most reliable way to reach us: every message is followed up by our team.",
+  "ln": "Formulaire oyo ezali nzela ya malamu mpo na kozwa biso : ekipi na biso etalaka maloba nyonso.",
+  "note": ""
+ },
+ "contact.hero.eyebrow": {
+  "fr": "Contact",
+  "en": "Contact",
+  "ln": "Solola na biso",
+  "note": ""
+ },
+ "contact.hero.lead": {
+  "fr": "Une question, une suggestion, un partenariat ? Écrivez-nous, notre équipe vous répond.",
+  "en": "A question, a suggestion, a partnership? Write to us, our team will answer.",
+  "ln": "Motuna, likanisi to boyokani ? Tikela biso maloba, ekipi na biso ekoyanola.",
+  "note": ""
+ },
+ "contact.hero.title": {
+  "fr": "Parlons de votre projet",
+  "en": "Let's talk",
+  "ln": "Tosolola",
+  "note": ""
+ },
+ "contact.hours": {
+  "fr": "Horaires",
+  "en": "Opening hours",
+  "ln": "Ntango",
+  "note": ""
+ },
+ "contact.phone": {
+  "fr": "Téléphone",
+  "en": "Phone",
+  "ln": "Telefone",
+  "note": ""
+ },
+ "contact.shortcuts.business": {
+  "fr": "Vous êtes une entreprise",
+  "en": "You are a business",
+  "ln": "Ozali entreprise",
+  "note": ""
+ },
+ "contact.shortcuts.drivers": {
+  "fr": "Vous souhaitez conduire avec nous",
+  "en": "You want to drive with us",
+  "ln": "Olingi kotambwisa elongo na biso",
+  "note": ""
+ },
+ "contact.shortcuts.help": {
+  "fr": "Consulter les questions fréquentes",
+  "en": "Browse frequently asked questions",
+  "ln": "Tala mituna oyo batunaka mingi",
+  "note": ""
+ },
+ "contact.shortcuts.owners": {
+  "fr": "Vous avez un véhicule avec chauffeur",
+  "en": "You have a vehicle with driver",
+  "ln": "Ozali na motuka na chauffeur",
+  "note": ""
+ },
+ "contact.shortcuts.title": {
+  "fr": "Accès rapides",
+  "en": "Quick links",
+  "ln": "Nzela ya noki",
+  "note": ""
+ },
+ "coverage.expand": {
+  "fr": "Votre quartier n'est pas encore couvert ? Inscrivez-vous pour être informé de son ouverture :",
+  "en": "Your area is not covered yet? Sign up to be told when it opens:",
+  "ln": "Esika na yo naino te ? Komikoma mpo na koyeba ntango ekofungwama :",
+  "note": ""
+ },
+ "coverage.hero.eyebrow": {
+  "fr": "Tarifs et zones",
+  "en": "Pricing and coverage",
+  "ln": "Ntalo mpe bisika",
+  "note": ""
+ },
+ "coverage.hero.lead": {
+  "fr": "Nous préférons des informations exactes à des promesses : cette page indique l'état réel de notre couverture.",
+  "en": "We prefer accurate information to promises: this page shows the real state of our coverage.",
+  "ln": "Tolingi basango ya solo koleka bilaka : lokasa oyo elakisi ezalela ya solo.",
+  "note": ""
+ },
+ "coverage.hero.title": {
+  "fr": "Où nous intervenons, et comment les prix sont établis",
+  "en": "Where we operate, and how prices are set",
+  "ln": "Esika tosalaka, mpe ndenge ntalo esalemaka",
+  "note": ""
+ },
+ "coverage.prices.body": {
+  "fr": "Le prix d'une prestation dépend notamment du service, du type de véhicule et du trajet. Notre grille tarifaire publique sera publiée après validation.",
+  "en": "The price of a service depends in particular on the service, the vehicle type and the route. Our public price list will be published once validated.",
+  "ln": "Ntalo ya mosala etali mosala, motindo ya motuka mpe nzela. Liste ya ntalo ekolakisama sima ya kondimama.",
+  "note": ""
+ },
+ "coverage.prices.cta": {
+  "fr": "Demander une proposition",
+  "en": "Request a proposal",
+  "ln": "Senga likanisi",
+  "note": ""
+ },
+ "coverage.prices.eyebrow": {
+  "fr": "Tarifs",
+  "en": "Pricing",
+  "ln": "Ntalo",
+  "note": ""
+ },
+ "coverage.prices.p1": {
+  "fr": "Le prix vous est présenté avant toute confirmation",
+  "en": "The price is shown to you before any confirmation",
+  "ln": "Ntalo emonisamaka liboso ya kondima",
+  "note": ""
+ },
+ "coverage.prices.p2": {
+  "fr": "Des tarifs publiés uniquement après leur validation",
+  "en": "Prices published only once validated",
+  "ln": "Ntalo ekolakisama kaka sima ya kondimama",
+  "note": ""
+ },
+ "coverage.prices.p3": {
+  "fr": "Pour les entreprises : une proposition sur mesure",
+  "en": "For businesses: a tailored proposal",
+  "ln": "Mpo na ba entreprise : likanisi oyo ebongi",
+  "note": ""
+ },
+ "coverage.prices.title": {
+  "fr": "Un prix connu avant de confirmer",
+  "en": "A price you know before confirming",
+  "ln": "Ntalo oyebi liboso ya kondima",
+  "note": ""
+ },
+ "coverage.status.active": {
+  "fr": "Service disponible",
+  "en": "Service available",
+  "ln": "Mosala ezali",
+  "note": ""
+ },
+ "coverage.status.launching": {
+  "fr": "Lancement progressif",
+  "en": "Gradual launch",
+  "ln": "Ebandeli mokemoke",
+  "note": ""
+ },
+ "coverage.status.planned": {
+  "fr": "À l'étude",
+  "en": "Under study",
+  "ln": "Ezali kotalama",
+  "note": ""
+ },
+ "coverage.zones.empty": {
+  "fr": "Les zones de couverture seront publiées prochainement.",
+  "en": "Coverage areas will be published soon.",
+  "ln": "Bisika ekolakisama noki.",
+  "note": ""
+ },
+ "coverage.zones.eyebrow": {
+  "fr": "Zones de couverture",
+  "en": "Coverage areas",
+  "ln": "Bisika",
+  "note": ""
+ },
+ "coverage.zones.lead": {
+  "fr": "Les zones s'ouvrent progressivement. Leur état est mis à jour par notre équipe.",
+  "en": "Areas open gradually. Their status is updated by our team.",
+  "ln": "Bisika efungwamaka mokemoke. Ekipi na biso ebongisaka ezalela na yango.",
+  "note": ""
+ },
+ "coverage.zones.legend": {
+  "fr": "« Service disponible » : le service fonctionne. « Lancement progressif » : le service démarre avec une capacité limitée. « À l'étude » : zone envisagée, sans date annoncée.",
+  "en": "“Service available”: the service is running. “Gradual launch”: the service is starting with limited capacity. “Under study”: area being considered, no date announced.",
+  "ln": "« Mosala ezali » : mosala ezali kosalema. « Ebandeli mokemoke » : mosala ebandi na bokoki moke. « Ezali kotalama » : esika tozali kokanisa, mokolo eyebani te.",
+  "note": ""
+ },
+ "coverage.zones.title": {
+  "fr": "Kinshasa, notre premier marché",
+  "en": "Kinshasa, our first market",
+  "ln": "Kinshasa, zando na biso ya liboso",
+  "note": ""
+ },
+ "cta.app.body": {
+  "fr": "Inscrivez-vous sur la liste d'attente : nous vous préviendrons dès son ouverture dans votre zone.",
+  "en": "Join the waiting list: we will let you know as soon as it opens in your area.",
+  "ln": "Komikoma na liste ya kozela : tokoyebisa yo soki efungwami na esika na yo.",
+  "note": ""
+ },
+ "cta.app.body_available": {
+  "fr": "Toutes nos solutions de mobilité, dans votre téléphone.",
+  "en": "All our mobility solutions, on your phone.",
+  "ln": "Mwa misala na biso nyonso ya transport, na telefone na yo.",
+  "note": ""
+ },
+ "cta.app.button": {
+  "fr": "Rejoindre la liste d'attente",
+  "en": "Join the waiting list",
+  "ln": "Komikoma na liste ya kozela",
+  "note": ""
+ },
+ "cta.app.button_available": {
+  "fr": "Télécharger l'application",
+  "en": "Download the app",
+  "ln": "Kitisa application",
+  "note": ""
+ },
+ "cta.app.title": {
+  "fr": "L'application SMART MOVE arrive",
+  "en": "The SMART MOVE app is coming",
+  "ln": "Application ya SMART MOVE ezali koya",
+  "note": ""
+ },
+ "cta.app.title_available": {
+  "fr": "Téléchargez l'application SMART MOVE",
+  "en": "Download the SMART MOVE app",
+  "ln": "Kitisa application ya SMART MOVE",
+  "note": ""
+ },
+ "cta.contact": {
+  "fr": "Nous contacter",
+  "en": "Contact us",
+  "ln": "Solola na biso",
+  "note": ""
+ },
+ "drivers.form.intro": {
+  "fr": "Tous les champs sans mention « facultatif » sont nécessaires pour étudier votre candidature.",
+  "en": "All fields not marked “optional” are needed to review your application.",
+  "ln": "Bisika nyonso oyo ekomami te « soki olingi » esengeli mpo na kotala esengi na yo.",
+  "note": ""
+ },
+ "drivers.form.submit": {
+  "fr": "Envoyer ma candidature",
+  "en": "Send my application",
+  "ln": "Tinda esengi na ngai",
+  "note": ""
+ },
+ "drivers.form.title": {
+  "fr": "Formulaire de candidature",
+  "en": "Application form",
+  "ln": "Formulaire ya esengi",
+  "note": ""
+ },
+ "drivers.hero.cta": {
+  "fr": "Déposer ma candidature",
+  "en": "Submit my application",
+  "ln": "Tinda esengi na ngai",
+  "note": ""
+ },
+ "drivers.hero.eyebrow": {
+  "fr": "Chauffeurs",
+  "en": "Drivers",
+  "ln": "Ba chauffeur",
+  "note": ""
+ },
+ "drivers.hero.lead": {
+  "fr": "Vous êtes un conducteur sérieux et vous connaissez Kinshasa ? Rejoignez une entreprise qui organise, accompagne et valorise le travail de ses chauffeurs.",
+  "en": "Are you a serious driver who knows Kinshasa? Join a company that organises, supports and values its drivers' work.",
+  "ln": "Ozali chauffeur ya molende mpe oyebi Kinshasa ? Yaka na entreprise oyo ebongisaka, esalisaka mpe epesaka mosala ya ba chauffeur na yango lokumu.",
+  "note": ""
+ },
+ "drivers.hero.title": {
+  "fr": "Devenez chauffeur partenaire SMART MOVE",
+  "en": "Become a SMART MOVE partner driver",
+  "ln": "Kokoma chauffeur partenaire ya SMART MOVE",
+  "note": ""
+ },
+ "drivers.process.s1.body": {
+  "fr": "Remplissez ce formulaire. Les documents peuvent être joints maintenant ou présentés plus tard.",
+  "en": "Fill in this form. Documents can be attached now or shown later.",
+  "ln": "Tondisa formulaire oyo. Okoki kotia mikanda sik'oyo to kolakisa yango na nsima.",
+  "note": ""
+ },
+ "drivers.process.s1.title": {
+  "fr": "Candidature",
+  "en": "Application",
+  "ln": "Esengi",
+  "note": ""
+ },
+ "drivers.process.s2.body": {
+  "fr": "Si votre profil correspond, nous vous contactons pour un entretien.",
+  "en": "If your profile matches, we contact you for an interview.",
+  "ln": "Soki profil na yo ekokani, tokobenga yo mpo na lisolo.",
+  "note": ""
+ },
+ "drivers.process.s2.title": {
+  "fr": "Entretien et vérification",
+  "en": "Interview and checks",
+  "ln": "Lisolo mpe botali",
+  "note": ""
+ },
+ "drivers.process.s3.body": {
+  "fr": "Présentation de nos règles, du véhicule et des outils avant de commencer.",
+  "en": "Introduction to our rules, the vehicle and the tools before starting.",
+  "ln": "Koyekola mibeko, motuka mpe bisaleli liboso ya kobanda.",
+  "note": ""
+ },
+ "drivers.process.s3.title": {
+  "fr": "Intégration",
+  "en": "Onboarding",
+  "ln": "Kokota",
+  "note": ""
+ },
+ "drivers.process.title": {
+  "fr": "Les étapes",
+  "en": "The steps",
+  "ln": "Ba étape",
+  "note": ""
+ },
+ "drivers.req.eyebrow": {
+  "fr": "Profil recherché",
+  "en": "What we look for",
+  "ln": "Moto tolukaka",
+  "note": ""
+ },
+ "drivers.req.note": {
+  "fr": "Les conditions détaillées (catégories de permis, âge minimum, documents complémentaires) vous seront précisées lors de l'entretien.",
+  "en": "Detailed requirements (licence categories, minimum age, additional documents) will be explained during the interview.",
+  "ln": "Makambo mosusu (ba catégorie ya permis, mibu, mikanda mosusu) ekolimbolama na lisolo.",
+  "note": ""
+ },
+ "drivers.req.p1": {
+  "fr": "Être majeur et résider à Kinshasa",
+  "en": "Be of legal age and live in Kinshasa",
+  "ln": "Kozala mokolo mpe kofanda na Kinshasa",
+  "note": ""
+ },
+ "drivers.req.p2": {
+  "fr": "Être titulaire d'un permis de conduire valide, adapté au véhicule",
+  "en": "Hold a valid driving licence suitable for the vehicle",
+  "ln": "Kozala na permis oyo ezali malamu mpo na motuka",
+  "note": ""
+ },
+ "drivers.req.p3": {
+  "fr": "Avoir une expérience de conduite en ville",
+  "en": "Have city driving experience",
+  "ln": "Koyeba kotambwisa na engumba",
+  "note": ""
+ },
+ "drivers.req.p4": {
+  "fr": "Présenter une pièce d'identité valide",
+  "en": "Present a valid ID document",
+  "ln": "Kolakisa carte d'identité oyo ezali malamu",
+  "note": ""
+ },
+ "drivers.req.p5": {
+  "fr": "Être ponctuel, courtois et respectueux des règles",
+  "en": "Be punctual, courteous and respectful of the rules",
+  "ln": "Kozala na ntango, na limemya mpe kotosa mibeko",
+  "note": ""
+ },
+ "drivers.req.title": {
+  "fr": "Les conditions pour postuler",
+  "en": "Requirements to apply",
+  "ln": "Makambo esengeli",
+  "note": ""
+ },
+ "drivers.why.c1.body": {
+  "fr": "Des règles de travail expliquées dès le départ, les mêmes pour tous.",
+  "en": "Working rules explained from the start, the same for everyone.",
+  "ln": "Mibeko ya mosala elimbolamaka kobanda ebandeli, ndenge moko mpo na bato nyonso.",
+  "note": ""
+ },
+ "drivers.why.c1.title": {
+  "fr": "Un cadre clair",
+  "en": "Clear rules",
+  "ln": "Mibeko ya polele",
+  "note": ""
+ },
+ "drivers.why.c2.body": {
+  "fr": "Des interlocuteurs identifiés pour répondre à vos questions au quotidien.",
+  "en": "Named contacts to answer your questions day to day.",
+  "ln": "Bato oyo bayebani mpo na koyanola mituna na yo mokolo na mokolo.",
+  "note": ""
+ },
+ "drivers.why.c2.title": {
+  "fr": "Une équipe qui accompagne",
+  "en": "A supportive team",
+  "ln": "Ekipi oyo esalisaka",
+  "note": ""
+ },
+ "drivers.why.c3.body": {
+  "fr": "Participez au développement d'une entreprise de mobilité congolaise.",
+  "en": "Take part in building a Congolese mobility company.",
+  "ln": "Sangana na bokoli ya entreprise ya transport ya Congo.",
+  "note": ""
+ },
+ "drivers.why.c3.title": {
+  "fr": "Une entreprise qui grandit",
+  "en": "A growing company",
+  "ln": "Entreprise oyo ezali kokola",
+  "note": ""
+ },
+ "drivers.why.eyebrow": {
+  "fr": "Pourquoi SMART MOVE",
+  "en": "Why SMART MOVE",
+  "ln": "Mpo na nini SMART MOVE",
+  "note": ""
+ },
+ "drivers.why.title": {
+  "fr": "Un cadre de travail organisé",
+  "en": "An organised working environment",
+  "ln": "Esika ya mosala ebongisami",
+  "note": ""
+ },
+ "e404.body": {
+  "fr": "La page demandée n'existe pas ou a été déplacée.",
+  "en": "The page you requested does not exist or has moved.",
+  "ln": "Lokasa olukaki ezali te to ebongolami esika.",
+  "note": ""
+ },
+ "e404.home": {
+  "fr": "Retour à l'accueil",
+  "en": "Back to home",
+  "ln": "Zonga na ebandeli",
+  "note": ""
+ },
+ "e404.title": {
+  "fr": "Page introuvable",
+  "en": "Page not found",
+  "ln": "Lokasa ezwami te",
+  "note": ""
+ },
+ "fleet.complement": {
+  "fr": "SMART MOVE FLEET fonctionne en complément de notre plateforme de prestataires :",
+  "en": "SMART MOVE FLEET works alongside our provider platform:",
+  "ln": "SMART MOVE FLEET esalaka elongo na plateforme na biso :",
+  "note": ""
+ },
+ "fleet.for.business.body": {
+  "fr": "Des solutions sur mesure, à étudier ensemble selon vos besoins.",
+  "en": "Tailored solutions, to be designed together around your needs.",
+  "ln": "Mwa misala oyo ebongi na bamposa na bino.",
+  "note": ""
+ },
+ "fleet.for.business.title": {
+  "fr": "Les entreprises",
+  "en": "Businesses",
+  "ln": "Ba entreprise",
+  "note": ""
+ },
+ "fleet.for.clients.body": {
+  "fr": "Des trajets et des livraisons réalisés par un véhicule SMART MOVE.",
+  "en": "Trips and deliveries carried out by a SMART MOVE vehicle.",
+  "ln": "Mobembo mpe kokabola biloko na motuka ya SMART MOVE.",
+  "note": ""
+ },
+ "fleet.for.clients.title": {
+  "fr": "Les clients",
+  "en": "Customers",
+  "ln": "Ba client",
+  "note": ""
+ },
+ "fleet.for.drivers.body": {
+  "fr": "Des opportunités de conduire des véhicules SMART MOVE dans un cadre organisé.",
+  "en": "Opportunities to drive SMART MOVE vehicles within an organised framework.",
+  "ln": "Nzela ya kotambwisa mituka ya SMART MOVE na ebongiseli malamu.",
+  "note": ""
+ },
+ "fleet.for.drivers.title": {
+  "fr": "Les chauffeurs",
+  "en": "Drivers",
+  "ln": "Ba chauffeur",
+  "note": ""
+ },
+ "fleet.for.eyebrow": {
+  "fr": "Pour qui ?",
+  "en": "Who is it for?",
+  "ln": "Mpo na banani ?",
+  "note": ""
+ },
+ "fleet.for.title": {
+  "fr": "Une flotte au service de plusieurs publics",
+  "en": "A fleet serving several audiences",
+  "ln": "Mituka mpo na bato ndenge na ndenge",
+  "note": ""
+ },
+ "fleet.hero.cta": {
+  "fr": "Solutions pour entreprises",
+  "en": "Business solutions",
+  "ln": "Mpo na ba entreprise",
+  "note": ""
+ },
+ "fleet.hero.cta2": {
+  "fr": "Devenir chauffeur",
+  "en": "Become a driver",
+  "ln": "Kokoma chauffeur",
+  "note": ""
+ },
+ "fleet.hero.eyebrow": {
+  "fr": "Pilier 1",
+  "en": "Pillar 1",
+  "ln": "Likonzi 1",
+  "note": ""
+ },
+ "fleet.hero.lead": {
+  "fr": "Nous exploitons et gérons nos propres véhicules, avec des chauffeurs sélectionnés et des procédures de suivi rigoureuses.",
+  "en": "We operate and manage our own vehicles, with selected drivers and rigorous monitoring procedures.",
+  "ln": "Tosalelaka mpe tobatelaka mituka na biso moko, na ba chauffeur oyo toponaki mpe kolanda malamu.",
+  "note": ""
+ },
+ "fleet.hero.title": {
+  "fr": "SMART MOVE FLEET, notre propre flotte",
+  "en": "SMART MOVE FLEET, our own fleet",
+  "ln": "SMART MOVE FLEET, mituka na biso moko",
+  "note": ""
+ },
+ "fleet.what.body": {
+  "fr": "Avec SMART MOVE FLEET, les véhicules appartiennent à SMART MOVE. Nous recrutons les chauffeurs, nous organisons l'activité et nous veillons à l'entretien des véhicules.\n\nCette maîtrise directe nous permet d'appliquer nos standards de qualité et d'apprendre du terrain pour améliorer en continu nos services.",
+  "en": "With SMART MOVE FLEET, the vehicles belong to SMART MOVE. We recruit the drivers, organise operations and look after vehicle maintenance.\n\nThis direct control lets us apply our quality standards and learn from the field to keep improving our services.",
+  "ln": "Na SMART MOVE FLEET, mituka ezali ya SMART MOVE. Toponaka ba chauffeur, tobongisaka mosala mpe tobatelaka mituka.\n\nYango epesaka biso nzela ya kobatela bolamu mpe koyekola mpo na kobongisa misala na biso.",
+  "note": ""
+ },
+ "fleet.what.eyebrow": {
+  "fr": "Ce que c'est",
+  "en": "What it is",
+  "ln": "Ezali nini",
+  "note": ""
+ },
+ "fleet.what.title": {
+  "fr": "Des véhicules SMART MOVE, gérés par SMART MOVE",
+  "en": "SMART MOVE vehicles, managed by SMART MOVE",
+  "ln": "Mituka ya SMART MOVE, ebatelami na SMART MOVE",
+  "note": ""
+ },
+ "fleet.why.p1": {
+  "fr": "Un interlocuteur unique : SMART MOVE",
+  "en": "A single point of contact: SMART MOVE",
+  "ln": "Moto moko ya kosolola na ye : SMART MOVE",
+  "note": ""
+ },
+ "fleet.why.p2": {
+  "fr": "Des véhicules identifiables aux couleurs de SMART MOVE",
+  "en": "Vehicles identifiable in SMART MOVE colours",
+  "ln": "Mituka na langi ya SMART MOVE",
+  "note": ""
+ },
+ "fleet.why.p3": {
+  "fr": "Un entretien planifié selon nos procédures",
+  "en": "Maintenance planned according to our procedures",
+  "ln": "Kobongisa mituka na ntango na yango",
+  "note": ""
+ },
+ "fleet.why.p4": {
+  "fr": "Des chauffeurs formés à nos règles de service",
+  "en": "Drivers trained in our service rules",
+  "ln": "Ba chauffeur bayekoli mibeko na biso",
+  "note": ""
+ },
+ "fleet.why.title": {
+  "fr": "Ce que cela change",
+  "en": "What difference it makes",
+  "ln": "Nini ebongwanaka",
+  "note": ""
+ },
+ "footer.company": {
+  "fr": "Entreprise",
+  "en": "Company",
+  "ln": "Entreprise",
+  "note": ""
+ },
+ "footer.cookies": {
+  "fr": "Cookies",
+  "en": "Cookies",
+  "ln": "Cookies",
+  "note": ""
+ },
+ "footer.join": {
+  "fr": "Nous rejoindre",
+  "en": "Join us",
+  "ln": "Yaka elongo na biso",
+  "note": ""
+ },
+ "footer.legal_mentions": {
+  "fr": "Mentions légales",
+  "en": "Legal notice",
+  "ln": "Mibeko ya entreprise",
+  "note": ""
+ },
+ "footer.pitch": {
+  "fr": "SMART MOVE est une entreprise technologique congolaise de solutions de mobilité, née à Kinshasa.",
+  "en": "SMART MOVE is a Congolese technology company building mobility solutions, born in Kinshasa.",
+  "ln": "SMART MOVE ezali entreprise ya technologie ya Congo oyo esalaka mwa misala ya transport, ebotamaki na Kinshasa.",
+  "note": ""
+ },
+ "footer.privacy": {
+  "fr": "Confidentialité",
+  "en": "Privacy",
+  "ln": "Kobatela basango",
+  "note": ""
+ },
+ "footer.solutions": {
+  "fr": "Solutions",
+  "en": "Solutions",
+  "ln": "Mwa misala",
+  "note": ""
+ },
+ "footer.terms": {
+  "fr": "Conditions d'utilisation",
+  "en": "Terms of use",
+  "ln": "Mibeko ya kosalela site",
+  "note": ""
+ },
+ "form.area.label": {
+  "fr": "Zones concernées",
+  "en": "Areas concerned",
+  "ln": "Bisika",
+  "note": ""
+ },
+ "form.availability.label": {
+  "fr": "Disponibilité",
+  "en": "Availability",
+  "ln": "Ntango ozali na yango",
+  "note": ""
+ },
+ "form.commune.label": {
+  "fr": "Commune ou quartier",
+  "en": "Municipality or neighbourhood",
+  "ln": "Commune to quartier",
+  "note": ""
+ },
+ "form.company_name.label": {
+  "fr": "Nom de l'entreprise",
+  "en": "Company name",
+  "ln": "Kombo ya entreprise",
+  "note": ""
+ },
+ "form.consent.label": {
+  "fr": "J'accepte que SMART MOVE utilise ces informations pour traiter ma demande et me recontacter.",
+  "en": "I agree that SMART MOVE may use this information to process my request and contact me.",
+  "ln": "Nandimi ete SMART MOVE esalela basango oyo mpo na kotala esengi na ngai mpe kobenga ngai.",
+  "note": ""
+ },
+ "form.consent.link": {
+  "fr": "Politique de confidentialité",
+  "en": "Privacy policy",
+  "ln": "Mibeko ya kobatela basango",
+  "note": ""
+ },
+ "form.desired_role.label": {
+  "fr": "Poste souhaité",
+  "en": "Desired position",
+  "ln": "Mosala olingi",
+  "note": ""
+ },
+ "form.doc_cv.label": {
+  "fr": "CV",
+  "en": "CV / résumé",
+  "ln": "CV",
+  "note": ""
+ },
+ "form.doc_id.label": {
+  "fr": "Copie de la pièce d'identité",
+  "en": "Copy of ID document",
+  "ln": "Copie ya carte d'identité",
+  "note": ""
+ },
+ "form.doc_license.label": {
+  "fr": "Copie du permis",
+  "en": "Copy of driving licence",
+  "ln": "Copie ya permis",
+  "note": ""
+ },
+ "form.doc_vehicle.label": {
+  "fr": "Document du véhicule (carte grise)",
+  "en": "Vehicle document (registration)",
+  "ln": "Mokanda ya motuka (carte grise)",
+  "note": ""
+ },
+ "form.email.label": {
+  "fr": "E-mail",
+  "en": "Email",
+  "ln": "E-mail",
+  "note": ""
+ },
+ "form.error.file_size": {
+  "fr": "Fichier trop volumineux (5 Mo maximum).",
+  "en": "File too large (5 MB maximum).",
+  "ln": "Fichier eleki monene (5 Mo koleka te).",
+  "note": ""
+ },
+ "form.error.file_type": {
+  "fr": "Format non accepté : PDF, JPG ou PNG uniquement.",
+  "en": "Format not accepted: PDF, JPG or PNG only.",
+  "ln": "Format endimami te : kaka PDF, JPG to PNG.",
+  "note": ""
+ },
+ "form.error.invalid": {
+  "fr": "Valeur non valide.",
+  "en": "Invalid value.",
+  "ln": "Ezali malamu te.",
+  "note": ""
+ },
+ "form.error.phone": {
+  "fr": "Numéro de téléphone non valide (ex. +243 81 234 5678).",
+  "en": "Invalid phone number (e.g. +243 81 234 5678).",
+  "ln": "Nimero ya telefone ezali malamu te (ndakisa +243 81 234 5678).",
+  "note": ""
+ },
+ "form.error.rate": {
+  "fr": "Trop d'envois depuis votre connexion. Merci de réessayer plus tard.",
+  "en": "Too many submissions from your connection. Please try again later.",
+  "ln": "Botindi mbala mingi. Meka lisusu na nsima.",
+  "note": ""
+ },
+ "form.error.required": {
+  "fr": "Ce champ est obligatoire.",
+  "en": "This field is required.",
+  "ln": "Esengeli kotonda esika oyo.",
+  "note": ""
+ },
+ "form.error.summary": {
+  "fr": "Certaines informations sont à corriger. Merci de vérifier les champs indiqués.",
+  "en": "Some information needs correcting. Please check the highlighted fields.",
+  "ln": "Basango mosusu esengeli kobongisama. Tala esika elakisami.",
+  "note": ""
+ },
+ "form.error.too_long": {
+  "fr": "Texte trop long.",
+  "en": "Text too long.",
+  "ln": "Maloba eleki molai.",
+  "note": ""
+ },
+ "form.experience_years.label": {
+  "fr": "Années d'expérience de conduite",
+  "en": "Years of driving experience",
+  "ln": "Mibu ya mayele ya kotambwisa",
+  "note": ""
+ },
+ "form.file.help": {
+  "fr": "PDF, JPG ou PNG, 5 Mo maximum. Facultatif.",
+  "en": "PDF, JPG or PNG, 5 MB maximum. Optional.",
+  "ln": "PDF, JPG to PNG, 5 Mo koleka te. Soki olingi.",
+  "note": ""
+ },
+ "form.frequency.label": {
+  "fr": "Fréquence prévue",
+  "en": "Expected frequency",
+  "ln": "Mbala boni",
+  "note": ""
+ },
+ "form.full_name.label": {
+  "fr": "Nom complet",
+  "en": "Full name",
+  "ln": "Kombo mobimba",
+  "note": ""
+ },
+ "form.has_driver.label": {
+  "fr": "Disposez-vous de chauffeurs pour ces véhicules ?",
+  "en": "Do you have drivers for these vehicles?",
+  "ln": "Ozali na ba chauffeur mpo na mituka oyo ?",
+  "note": ""
+ },
+ "form.has_license.label": {
+  "fr": "Avez-vous un permis de conduire valide ?",
+  "en": "Do you hold a valid driving licence?",
+  "ln": "Ozali na permis ya kotambwisa oyo ezali malamu ?",
+  "note": ""
+ },
+ "form.job_title.label": {
+  "fr": "Votre fonction",
+  "en": "Your position",
+  "ln": "Mosala na yo",
+  "note": ""
+ },
+ "form.license_categories.label": {
+  "fr": "Catégories du permis",
+  "en": "Licence categories",
+  "ln": "Ba catégorie ya permis",
+  "note": ""
+ },
+ "form.message.label": {
+  "fr": "Votre message",
+  "en": "Your message",
+  "ln": "Maloba na yo",
+  "note": ""
+ },
+ "form.needs.label": {
+  "fr": "Vos besoins",
+  "en": "Your needs",
+  "ln": "Bamposa na bino",
+  "note": ""
+ },
+ "form.optional": {
+  "fr": "(facultatif)",
+  "en": "(optional)",
+  "ln": "(soki olingi)",
+  "note": ""
+ },
+ "form.owner_type.label": {
+  "fr": "Vous êtes",
+  "en": "You are",
+  "ln": "Ozali",
+  "note": ""
+ },
+ "form.phone.label": {
+  "fr": "Téléphone",
+  "en": "Phone number",
+  "ln": "Nimero ya telefone",
+  "note": ""
+ },
+ "form.privacy_short": {
+  "fr": "Vos informations restent confidentielles.",
+  "en": "Your information stays confidential.",
+  "ln": "Basango na yo ekobatelama.",
+  "note": ""
+ },
+ "form.profile.label": {
+  "fr": "Vous êtes intéressé en tant que",
+  "en": "You are interested as",
+  "ln": "Olingi koya lokola",
+  "note": ""
+ },
+ "form.profile_url.label": {
+  "fr": "Lien vers votre profil (LinkedIn, portfolio)",
+  "en": "Link to your profile (LinkedIn, portfolio)",
+  "ln": "Lien ya profil na yo (LinkedIn)",
+  "note": ""
+ },
+ "form.sector.label": {
+  "fr": "Secteur d'activité",
+  "en": "Industry",
+  "ln": "Etando ya mosala",
+  "note": ""
+ },
+ "form.sent.body": {
+  "fr": "Notre équipe l'examinera et vous recontactera si nécessaire.",
+  "en": "Our team will review it and get back to you if needed.",
+  "ln": "Ekipi na biso ekotala yango mpe ekobenga yo soki ezali na ntina.",
+  "note": ""
+ },
+ "form.sent.title": {
+  "fr": "Merci, votre demande a bien été envoyée.",
+  "en": "Thank you, your request has been sent.",
+  "ln": "Matondo, esengi na yo etindami malamu.",
+  "note": ""
+ },
+ "form.subject.label": {
+  "fr": "Sujet",
+  "en": "Subject",
+  "ln": "Likambo",
+  "note": ""
+ },
+ "form.submit": {
+  "fr": "Envoyer",
+  "en": "Send",
+  "ln": "Tinda",
+  "note": ""
+ },
+ "form.vehicle_categories.label": {
+  "fr": "Catégories de véhicules",
+  "en": "Vehicle categories",
+  "ln": "Ba catégorie ya mituka",
+  "note": ""
+ },
+ "form.vehicle_count.label": {
+  "fr": "Nombre de véhicules",
+  "en": "Number of vehicles",
+  "ln": "Motango ya mituka",
+  "note": ""
+ },
+ "form.vehicle_experience.label": {
+  "fr": "Véhicules que vous avez déjà conduits",
+  "en": "Vehicles you have already driven",
+  "ln": "Mituka osila kotambwisa",
+  "note": ""
+ },
+ "help.cat.business": {
+  "fr": "Entreprises",
+  "en": "Businesses",
+  "ln": "Ba entreprise",
+  "note": ""
+ },
+ "help.cat.clients": {
+  "fr": "Clients",
+  "en": "Customers",
+  "ln": "Ba client",
+  "note": ""
+ },
+ "help.cat.drivers": {
+  "fr": "Chauffeurs",
+  "en": "Drivers",
+  "ln": "Ba chauffeur",
+  "note": ""
+ },
+ "help.cat.general": {
+  "fr": "Questions générales",
+  "en": "General questions",
+  "ln": "Mituna ya libanda",
+  "note": ""
+ },
+ "help.cat.owners": {
+  "fr": "Propriétaires de véhicules",
+  "en": "Vehicle owners",
+  "ln": "Bankolo ya mituka",
+  "note": ""
+ },
+ "help.cat.safety": {
+  "fr": "Sécurité",
+  "en": "Safety",
+  "ln": "Bokengi",
+  "note": ""
+ },
+ "help.empty": {
+  "fr": "Les questions fréquentes seront publiées prochainement.",
+  "en": "Frequently asked questions will be published soon.",
+  "ln": "Mituna ekolakisama noki.",
+  "note": ""
+ },
+ "help.hero.eyebrow": {
+  "fr": "Aide",
+  "en": "Help",
+  "ln": "Lisungi",
+  "note": ""
+ },
+ "help.hero.lead": {
+  "fr": "Les réponses aux questions les plus courantes. Vous ne trouvez pas ? Écrivez-nous.",
+  "en": "Answers to the most common questions. Can't find yours? Write to us.",
+  "ln": "Biyano na mituna oyo ebimaka mingi. Ozwi te ? Tikela biso maloba.",
+  "note": ""
+ },
+ "help.hero.title": {
+  "fr": "Aide et questions fréquentes",
+  "en": "Help and frequently asked questions",
+  "ln": "Lisungi mpe mituna oyo batunaka mingi",
+  "note": ""
+ },
+ "help.more.body": {
+  "fr": "Notre équipe vous répond.",
+  "en": "Our team will answer you.",
+  "ln": "Ekipi na biso ekoyanola yo.",
+  "note": ""
+ },
+ "help.more.title": {
+  "fr": "Une autre question ?",
+  "en": "Another question?",
+  "ln": "Motuna mosusu ?",
+  "note": ""
+ },
+ "home.aud.business.body": {
+  "fr": "Organisations qui ont des besoins réguliers ou ponctuels de transport.",
+  "en": "Organisations with regular or one-off transport needs.",
+  "ln": "Ba organisation oyo bazali na bamposa ya transport.",
+  "note": ""
+ },
+ "home.aud.business.cta": {
+  "fr": "Exprimer un besoin",
+  "en": "Tell us your need",
+  "ln": "Lobela biso mposa na bino",
+  "note": ""
+ },
+ "home.aud.business.title": {
+  "fr": "Entreprises",
+  "en": "Businesses",
+  "ln": "Ba entreprise",
+  "note": ""
+ },
+ "home.aud.clients.body": {
+  "fr": "Particuliers et commerçants qui veulent se déplacer ou faire transporter.",
+  "en": "Individuals and traders who want to travel or move goods.",
+  "ln": "Bato mpe bateki oyo balingi kotambola to komema biloko.",
+  "note": ""
+ },
+ "home.aud.clients.cta": {
+  "fr": "Être informé du lancement",
+  "en": "Get launch updates",
+  "ln": "Yeba ntango tokobanda",
+  "note": ""
+ },
+ "home.aud.clients.title": {
+  "fr": "Clients",
+  "en": "Customers",
+  "ln": "Ba client",
+  "note": ""
+ },
+ "home.aud.drivers.body": {
+  "fr": "Professionnels de la conduite qui souhaitent travailler avec SMART MOVE.",
+  "en": "Professional drivers who want to work with SMART MOVE.",
+  "ln": "Ba chauffeur oyo balingi kosala na SMART MOVE.",
+  "note": ""
+ },
+ "home.aud.drivers.cta": {
+  "fr": "Postuler",
+  "en": "Apply",
+  "ln": "Tinda esengi",
+  "note": ""
+ },
+ "home.aud.drivers.title": {
+  "fr": "Chauffeurs",
+  "en": "Drivers",
+  "ln": "Ba chauffeur",
+  "note": ""
+ },
+ "home.aud.eyebrow": {
+  "fr": "Pour qui ?",
+  "en": "Who is it for?",
+  "ln": "Mpo na banani ?",
+  "note": ""
+ },
+ "home.aud.owners.body": {
+  "fr": "Propriétaires de véhicules avec chauffeur qui veulent rejoindre la plateforme.",
+  "en": "Owners of vehicles with drivers who want to join the platform.",
+  "ln": "Bankolo ya mituka na chauffeur oyo balingi koya na plateforme.",
+  "note": ""
+ },
+ "home.aud.owners.cta": {
+  "fr": "Proposer mon véhicule",
+  "en": "Offer my vehicle",
+  "ln": "Pesa motuka na ngai",
+  "note": ""
+ },
+ "home.aud.owners.title": {
+  "fr": "Propriétaires",
+  "en": "Vehicle owners",
+  "ln": "Bankolo ya mituka",
+  "note": ""
+ },
+ "home.aud.title": {
+  "fr": "Une place pour chacun dans l'écosystème",
+  "en": "A place for everyone in the ecosystem",
+  "ln": "Esika mpo na moto nyonso",
+  "note": ""
+ },
+ "home.fleet.body": {
+  "fr": "Avec SMART MOVE FLEET, nous mettons en service nos propres véhicules, conduits par des chauffeurs sélectionnés et suivis par nos équipes.",
+  "en": "With SMART MOVE FLEET, we put our own vehicles into service, driven by selected drivers and supervised by our teams.",
+  "ln": "Na SMART MOVE FLEET, tosalelaka mituka na biso moko, na ba chauffeur oyo toponaki mpe ekipi na biso ekengelaka.",
+  "note": ""
+ },
+ "home.fleet.link": {
+  "fr": "Découvrir SMART MOVE FLEET",
+  "en": "Discover SMART MOVE FLEET",
+  "ln": "Yeba SMART MOVE FLEET",
+  "note": ""
+ },
+ "home.fleet.point1": {
+  "fr": "Des véhicules SMART MOVE entretenus selon nos procédures",
+  "en": "SMART MOVE vehicles maintained according to our procedures",
+  "ln": "Mituka ya SMART MOVE ebongisamaka malamu",
+  "note": ""
+ },
+ "home.fleet.point2": {
+  "fr": "Des chauffeurs recrutés et accompagnés par SMART MOVE",
+  "en": "Drivers recruited and supported by SMART MOVE",
+  "ln": "Ba chauffeur oyo SMART MOVE eponaka mpe esalisaka",
+  "note": ""
+ },
+ "home.fleet.point3": {
+  "fr": "Un suivi rigoureux de la qualité de service",
+  "en": "Close monitoring of service quality",
+  "ln": "Kolanda malamu bolamu ya mosala",
+  "note": ""
+ },
+ "home.fleet.title": {
+  "fr": "Une flotte que nous gérons nous-mêmes",
+  "en": "A fleet we manage ourselves",
+  "ln": "Mituka oyo biso moko tobatelaka",
+  "note": ""
+ },
+ "home.hero.chip_fleet": {
+  "fr": "Notre flotte",
+  "en": "Our fleet",
+  "ln": "Mituka na biso",
+  "note": ""
+ },
+ "home.hero.chip_market": {
+  "fr": "Prestataires partenaires",
+  "en": "Partner providers",
+  "ln": "Ba partenaire",
+  "note": ""
+ },
+ "home.hero.cta_primary": {
+  "fr": "Rejoindre la liste d'attente",
+  "en": "Join the waiting list",
+  "ln": "Komikoma na liste ya kozela",
+  "note": ""
+ },
+ "home.hero.cta_secondary": {
+  "fr": "Découvrir nos solutions",
+  "en": "Discover our solutions",
+  "ln": "Yeba mwa misala na biso",
+  "note": ""
+ },
+ "home.hero.eyebrow": {
+  "fr": "Entreprise technologique de mobilité",
+  "en": "Mobility technology company",
+  "ln": "Entreprise ya technologie ya transport",
+  "note": ""
+ },
+ "home.hero.lead": {
+  "fr": "SMART MOVE connecte les clients, les chauffeurs, les propriétaires de véhicules et les entreprises autour de solutions de transport fiables, à commencer par Kinshasa.",
+  "en": "SMART MOVE connects customers, drivers, vehicle owners and businesses around reliable transport solutions, starting with Kinshasa.",
+  "ln": "SMART MOVE ekutanisaka ba client, ba chauffeur, bankolo ya mituka mpe ba entreprise na transport ya malamu, kobanda na Kinshasa.",
+  "note": ""
+ },
+ "home.hero.note": {
+  "fr": "Lancement progressif à Kinshasa, notre premier marché.",
+  "en": "Gradual launch in Kinshasa, our first market.",
+  "ln": "Tozali kobanda mokemoke na Kinshasa, zando na biso ya liboso.",
+  "note": ""
+ },
+ "home.hero.title_a": {
+  "fr": "Se déplacer et transporter,",
+  "en": "Moving people and goods,",
+  "ln": "Kotambola mpe komema biloko,",
+  "note": ""
+ },
+ "home.hero.title_b": {
+  "fr": "plus simplement",
+  "en": "more simply",
+  "ln": "na pete",
+  "note": ""
+ },
+ "home.hero.title_c": {
+  "fr": "et",
+  "en": "and",
+  "ln": "mpe",
+  "note": ""
+ },
+ "home.hero.title_d": {
+  "fr": "plus intelligemment.",
+  "en": "more smartly.",
+  "ln": "na mayele.",
+  "note": ""
+ },
+ "home.hero.vehicles_label": {
+  "fr": "Catégories de véhicules prévues dans l'écosystème SMART MOVE",
+  "en": "Vehicle categories planned in the SMART MOVE ecosystem",
+  "ln": "Ba catégorie ya mituka",
+  "note": ""
+ },
+ "home.hero.visual_label": {
+  "fr": "Illustration : un trajet entre deux points sur un plan de ville",
+  "en": "Illustration: a trip between two points on a city map",
+  "ln": "Elilingi : nzela na kati ya bisika mibale",
+  "note": ""
+ },
+ "home.how.eyebrow": {
+  "fr": "Simple et clair",
+  "en": "Simple and clear",
+  "ln": "Pete mpe polele",
+  "note": ""
+ },
+ "home.how.link": {
+  "fr": "Voir le fonctionnement pour chaque profil",
+  "en": "See how it works for each profile",
+  "ln": "Tala ndenge esalaka mpo na moto nyonso",
+  "note": ""
+ },
+ "home.how.title": {
+  "fr": "Comment ça marche pour les clients",
+  "en": "How it works for customers",
+  "ln": "Ndenge esalaka mpo na ba client",
+  "note": ""
+ },
+ "home.kin.cta": {
+  "fr": "Voir les zones de couverture",
+  "en": "See coverage areas",
+  "ln": "Tala bisika tosalaka",
+  "note": ""
+ },
+ "home.kin.eyebrow": {
+  "fr": "Notre premier marché",
+  "en": "Our first market",
+  "ln": "Zando na biso ya liboso",
+  "note": ""
+ },
+ "home.kin.lead": {
+  "fr": "Nous commençons là où nous connaissons le terrain. Chaque étape est consolidée avant d'ouvrir de nouveaux services ou de nouvelles zones.",
+  "en": "We are starting where we know the ground. Each step is consolidated before opening new services or new areas.",
+  "ln": "Tobandi esika toyebi malamu. Eteni moko na moko esalemaka malamu liboso ya kofungola misala to bisika ya sika.",
+  "note": ""
+ },
+ "home.kin.panel_title": {
+  "fr": "Notre approche",
+  "en": "Our approach",
+  "ln": "Ndenge na biso",
+  "note": ""
+ },
+ "home.kin.point1": {
+  "fr": "Commencer par maîtriser nos propres opérations",
+  "en": "Start by mastering our own operations",
+  "ln": "Kobanda na koyeba malamu misala na biso moko",
+  "note": ""
+ },
+ "home.kin.point2": {
+  "fr": "Ouvrir les services de manière progressive",
+  "en": "Open services gradually",
+  "ln": "Kofungola misala mokemoke",
+  "note": ""
+ },
+ "home.kin.point3": {
+  "fr": "Mesurer, améliorer, puis étendre",
+  "en": "Measure, improve, then expand",
+  "ln": "Komeka, kobongisa, sima kopanza",
+  "note": ""
+ },
+ "home.kin.title": {
+  "fr": "Nés à Kinshasa, construits pour grandir",
+  "en": "Born in Kinshasa, built to grow",
+  "ln": "Tobotamaki na Kinshasa, tosalemi mpo na kokola",
+  "note": ""
+ },
+ "home.market.body": {
+  "fr": "Avec SMART MOVE MARKETPLACE, des propriétaires de véhicules avec chauffeur rejoignent notre réseau pour répondre aux demandes des clients.",
+  "en": "With SMART MOVE MARKETPLACE, owners of vehicles with drivers join our network to meet customer requests.",
+  "ln": "Na SMART MOVE MARKETPLACE, bankolo ya mituka na chauffeur bayaka na réseau na biso mpo na kosalela ba client.",
+  "note": ""
+ },
+ "home.market.link": {
+  "fr": "Découvrir SMART MOVE MARKETPLACE",
+  "en": "Discover SMART MOVE MARKETPLACE",
+  "ln": "Yeba SMART MOVE MARKETPLACE",
+  "note": ""
+ },
+ "home.market.point1": {
+  "fr": "Des prestataires indépendants, vérifiés avant d'être acceptés",
+  "en": "Independent providers, checked before being accepted",
+  "ln": "Ba partenaire oyo batalami liboso ya kondimama",
+  "note": ""
+ },
+ "home.market.point2": {
+  "fr": "Plusieurs catégories de véhicules pour des besoins variés",
+  "en": "Several vehicle categories for varied needs",
+  "ln": "Ba catégorie ndenge na ndenge ya mituka",
+  "note": ""
+ },
+ "home.market.point3": {
+  "fr": "Des règles claires, identiques pour tous les partenaires",
+  "en": "Clear rules, the same for every partner",
+  "ln": "Mibeko ya polele, ndenge moko mpo na bato nyonso",
+  "note": ""
+ },
+ "home.market.title": {
+  "fr": "Une plateforme ouverte aux prestataires",
+  "en": "A platform open to providers",
+  "ln": "Plateforme efungwami na ba partenaire",
+  "note": ""
+ },
+ "home.news.title": {
+  "fr": "Les dernières nouvelles",
+  "en": "Latest news",
+  "ln": "Sango ya sika",
+  "note": ""
+ },
+ "home.pillars.complement": {
+  "fr": "Ensemble, nos deux activités élargissent le choix des clients tout en gardant le même niveau d'exigence.",
+  "en": "Together, our two activities widen customer choice while keeping the same standards.",
+  "ln": "Misala na biso mibale epesaka ba client maponi mingi na mposa moko ya bolamu.",
+  "note": ""
+ },
+ "home.pillars.eyebrow": {
+  "fr": "Deux activités, une même exigence",
+  "en": "Two activities, one standard",
+  "ln": "Misala mibale, mposa moko",
+  "note": ""
+ },
+ "home.pillars.lead": {
+  "fr": "Nous exploitons notre propre flotte et nous ouvrons notre plateforme à des prestataires indépendants. Deux activités complémentaires, au service des mêmes clients.",
+  "en": "We operate our own fleet and open our platform to independent providers. Two complementary activities serving the same customers.",
+  "ln": "Tosalaka na mituka na biso moko mpe tofungolaka plateforme na biso na ba partenaire. Misala mibale oyo esalisanaka.",
+  "note": ""
+ },
+ "home.pillars.title": {
+  "fr": "Les deux piliers de SMART MOVE",
+  "en": "The two pillars of SMART MOVE",
+  "ln": "Makonzi mibale ya SMART MOVE",
+  "note": ""
+ },
+ "home.services.cta": {
+  "fr": "Voir tous les services",
+  "en": "See all services",
+  "ln": "Tala misala nyonso",
+  "note": ""
+ },
+ "home.services.eyebrow": {
+  "fr": "Ce que nous transportons",
+  "en": "What we move",
+  "ln": "Nini tomemaka",
+  "note": ""
+ },
+ "home.services.lead": {
+  "fr": "Nos services ouvrent progressivement, en fonction des véhicules et des partenaires disponibles dans chaque zone.",
+  "en": "Our services are opening gradually, depending on the vehicles and partners available in each area.",
+  "ln": "Misala na biso efungwamaka mokemoke, engebene na mituka mpe ba partenaire oyo bazali na esika moko na moko.",
+  "note": ""
+ },
+ "home.services.title": {
+  "fr": "Des solutions pour les personnes et pour les biens",
+  "en": "Solutions for people and goods",
+  "ln": "Mwa misala mpo na bato mpe biloko",
+  "note": ""
+ },
+ "home.trust.eyebrow": {
+  "fr": "Sécurité et confiance",
+  "en": "Safety and trust",
+  "ln": "Bokengi mpe elikya",
+  "note": ""
+ },
+ "home.trust.lead": {
+  "fr": "Nous préférons des engagements concrets aux grandes promesses. Voici les principes qui guident notre travail.",
+  "en": "We prefer concrete commitments to big promises. These are the principles that guide our work.",
+  "ln": "Tolingi bilaka ya solo koleka maloba minene. Tala mibeko oyo etambwisaka mosala na biso.",
+  "note": ""
+ },
+ "home.trust.link": {
+  "fr": "Nos engagements en détail",
+  "en": "Our commitments in detail",
+  "ln": "Bilaka na biso na bozindo",
+  "note": ""
+ },
+ "home.trust.title": {
+  "fr": "La confiance se construit chaque jour",
+  "en": "Trust is built every day",
+  "ln": "Elikya etongamaka mokolo na mokolo",
+  "note": ""
+ },
+ "how.business.step1.body": {
+  "fr": "Transport du personnel, livraisons ou marchandises : dites-nous ce dont vous avez besoin.",
+  "en": "Staff transport, deliveries or goods: tell us what you need.",
+  "ln": "Komema ba mosali, ba colis to biloko : yebisa biso mposa na bino.",
+  "note": ""
+ },
+ "how.business.step1.title": {
+  "fr": "Décrivez votre besoin",
+  "en": "Describe your need",
+  "ln": "Limbola mposa na bino",
+  "note": ""
+ },
+ "how.business.step2.body": {
+  "fr": "Nous étudions la faisabilité et vous adressons une proposition adaptée.",
+  "en": "We study feasibility and send you a tailored proposal.",
+  "ln": "Totalaka soki ekoki kosalema mpe totindelaka bino likanisi.",
+  "note": ""
+ },
+ "how.business.step2.title": {
+  "fr": "Recevez une proposition",
+  "en": "Receive a proposal",
+  "ln": "Zwa likanisi",
+  "note": ""
+ },
+ "how.business.step3.body": {
+  "fr": "Nous organisons la prestation et faisons le point régulièrement avec vous.",
+  "en": "We organise the service and review it with you regularly.",
+  "ln": "Tobongisaka mosala mpe tosololaka na bino mbala na mbala.",
+  "note": ""
+ },
+ "how.business.step3.title": {
+  "fr": "Lancez la collaboration",
+  "en": "Start working together",
+  "ln": "Banda kosala elongo",
+  "note": ""
+ },
+ "how.business.tab": {
+  "fr": "Entreprises",
+  "en": "Businesses",
+  "ln": "Ba entreprise",
+  "note": ""
+ },
+ "how.business.title": {
+  "fr": "Pour les entreprises",
+  "en": "For businesses",
+  "ln": "Mpo na ba entreprise",
+  "note": ""
+ },
+ "how.clients.step1.body": {
+  "fr": "Indiquez le service souhaité, le point de départ et la destination.",
+  "en": "Indicate the service you want, the pick-up point and the destination.",
+  "ln": "Lakisa mosala olingi, esika ya kobanda mpe esika ya kokende.",
+  "note": ""
+ },
+ "how.clients.step1.title": {
+  "fr": "Exprimez votre besoin",
+  "en": "Tell us what you need",
+  "ln": "Lobá mposa na yo",
+  "note": ""
+ },
+ "how.clients.step2.body": {
+  "fr": "Consultez les conditions de la prestation, dont le prix, avant de confirmer.",
+  "en": "Review the service conditions, including the price, before confirming.",
+  "ln": "Tala makambo ya mosala, na ntalo, liboso ya kondima.",
+  "note": ""
+ },
+ "how.clients.step2.title": {
+  "fr": "Validez les conditions",
+  "en": "Confirm the conditions",
+  "ln": "Ndima makambo",
+  "note": ""
+ },
+ "how.clients.step3.body": {
+  "fr": "Un véhicule SMART MOVE ou un partenaire vérifié réalise la prestation.",
+  "en": "A SMART MOVE vehicle or a checked partner carries out the service.",
+  "ln": "Motuka ya SMART MOVE to partenaire oyo atalami asali mosala.",
+  "note": ""
+ },
+ "how.clients.step3.title": {
+  "fr": "Déplacez-vous",
+  "en": "Get moving",
+  "ln": "Tambola",
+  "note": ""
+ },
+ "how.clients.tab": {
+  "fr": "Clients",
+  "en": "Customers",
+  "ln": "Ba client",
+  "note": ""
+ },
+ "how.clients.title": {
+  "fr": "Pour les clients",
+  "en": "For customers",
+  "ln": "Mpo na ba client",
+  "note": ""
+ },
+ "how.drivers.step1.body": {
+  "fr": "Remplissez le formulaire de candidature en quelques minutes.",
+  "en": "Fill in the application form in a few minutes.",
+  "ln": "Tondisa formulaire na miniti moke.",
+  "note": ""
+ },
+ "how.drivers.step1.title": {
+  "fr": "Postulez en ligne",
+  "en": "Apply online",
+  "ln": "Tinda esengi na internet",
+  "note": ""
+ },
+ "how.drivers.step2.body": {
+  "fr": "Nous vérifions votre profil et vos documents lors d'un entretien.",
+  "en": "We check your profile and documents during an interview.",
+  "ln": "Totalaka profil mpe mikanda na yo na lisolo.",
+  "note": ""
+ },
+ "how.drivers.step2.title": {
+  "fr": "Rencontrez notre équipe",
+  "en": "Meet our team",
+  "ln": "Kutana na ekipi na biso",
+  "note": ""
+ },
+ "how.drivers.step3.body": {
+  "fr": "Après validation et présentation de nos règles, vous rejoignez nos équipes.",
+  "en": "After approval and an introduction to our rules, you join our teams.",
+  "ln": "Sima ya kondimama mpe koyekola mibeko na biso, okoya na ekipi na biso.",
+  "note": ""
+ },
+ "how.drivers.step3.title": {
+  "fr": "Commencez l'activité",
+  "en": "Start working",
+  "ln": "Banda mosala",
+  "note": ""
+ },
+ "how.drivers.tab": {
+  "fr": "Chauffeurs",
+  "en": "Drivers",
+  "ln": "Ba chauffeur",
+  "note": ""
+ },
+ "how.drivers.title": {
+  "fr": "Pour les chauffeurs",
+  "en": "For drivers",
+  "ln": "Mpo na ba chauffeur",
+  "note": ""
+ },
+ "how.hero.eyebrow": {
+  "fr": "Comment ça marche",
+  "en": "How it works",
+  "ln": "Ndenge esalaka",
+  "note": ""
+ },
+ "how.hero.lead": {
+  "fr": "Choisissez votre profil pour découvrir les étapes qui vous concernent.",
+  "en": "Choose your profile to see the steps that concern you.",
+  "ln": "Pona ndenge na yo mpo na komona makambo oyo etali yo.",
+  "note": ""
+ },
+ "how.hero.title": {
+  "fr": "Le fonctionnement de SMART MOVE, profil par profil",
+  "en": "How SMART MOVE works, profile by profile",
+  "ln": "Ndenge SMART MOVE esalaka, mpo na moto moko na moko",
+  "note": ""
+ },
+ "how.notice": {
+  "fr": "Les étapes décrites correspondent au fonctionnement prévu. Certaines fonctionnalités de l'application sont encore en cours de déploiement.",
+  "en": "The steps described reflect how the service is designed to work. Some app features are still being rolled out.",
+  "ln": "Makambo oyo elimbolami ezali ndenge mosala ebongisami. Biteni mosusu ya application ezali naino kobongisama.",
+  "note": ""
+ },
+ "how.owners.step1.body": {
+  "fr": "Décrivez votre véhicule et votre chauffeur dans le formulaire.",
+  "en": "Describe your vehicle and your driver in the form.",
+  "ln": "Limbola motuka mpe chauffeur na yo na formulaire.",
+  "note": ""
+ },
+ "how.owners.step1.title": {
+  "fr": "Présentez votre véhicule",
+  "en": "Present your vehicle",
+  "ln": "Lakisa motuka na yo",
+  "note": ""
+ },
+ "how.owners.step2.body": {
+  "fr": "SMART MOVE vérifie les documents du véhicule et du chauffeur.",
+  "en": "SMART MOVE checks the vehicle's and the driver's documents.",
+  "ln": "SMART MOVE etalaka mikanda ya motuka mpe ya chauffeur.",
+  "note": ""
+ },
+ "how.owners.step2.title": {
+  "fr": "Vérification",
+  "en": "Verification",
+  "ln": "Botali",
+  "note": ""
+ },
+ "how.owners.step3.body": {
+  "fr": "Une fois activé, votre véhicule peut recevoir des demandes de clients.",
+  "en": "Once activated, your vehicle can receive customer requests.",
+  "ln": "Soki endimami, motuka na yo ekoki kozwa ba demande ya ba client.",
+  "note": ""
+ },
+ "how.owners.step3.title": {
+  "fr": "Recevez des demandes",
+  "en": "Receive requests",
+  "ln": "Zwa ba demande",
+  "note": ""
+ },
+ "how.owners.tab": {
+  "fr": "Propriétaires",
+  "en": "Owners",
+  "ln": "Bankolo ya mituka",
+  "note": ""
+ },
+ "how.owners.title": {
+  "fr": "Pour les propriétaires de véhicules",
+  "en": "For vehicle owners",
+  "ln": "Mpo na bankolo ya mituka",
+  "note": ""
+ },
+ "how.tabs_label": {
+  "fr": "Profils",
+  "en": "Profiles",
+  "ln": "Ba profil",
+  "note": ""
+ },
+ "legal.hero.eyebrow": {
+  "fr": "Informations légales",
+  "en": "Legal information",
+  "ln": "Mibeko",
+  "note": ""
+ },
+ "legal.hero.lead": {
+  "fr": "Les règles qui encadrent l'utilisation de ce site et la protection de vos données.",
+  "en": "The rules governing the use of this website and the protection of your data.",
+  "ln": "Mibeko ya kosalela site oyo mpe ya kobatela basango na yo.",
+  "note": ""
+ },
+ "legal.hero.title": {
+  "fr": "Informations légales",
+  "en": "Legal information",
+  "ln": "Mibeko",
+  "note": ""
+ },
+ "legal.provisional": {
+  "fr": "Version provisoire, en cours de validation juridique. Le texte définitif remplacera cette version.",
+  "en": "Provisional version, pending legal review. The final text will replace this version.",
+  "ln": "Version ya ntango moke, ezali kotalama na ba juriste. Makomi ya suka ekoya.",
+  "note": ""
+ },
+ "legal.read": {
+  "fr": "Consulter",
+  "en": "Read",
+  "ln": "Tanga",
+  "note": ""
+ },
+ "legal.updated": {
+  "fr": "Dernière mise à jour :",
+  "en": "Last updated:",
+  "ln": "Ebongisami mokolo :",
+  "note": ""
+ },
+ "market.complement": {
+  "fr": "SMART MOVE MARKETPLACE fonctionne en complément de notre propre flotte :",
+  "en": "SMART MOVE MARKETPLACE works alongside our own fleet:",
+  "ln": "SMART MOVE MARKETPLACE esalaka elongo na mituka na biso moko :",
+  "note": ""
+ },
+ "market.hero.cta": {
+  "fr": "Proposer mon véhicule",
+  "en": "Offer my vehicle",
+  "ln": "Pesa motuka na ngai",
+  "note": ""
+ },
+ "market.hero.cta2": {
+  "fr": "Être informé du lancement",
+  "en": "Get launch updates",
+  "ln": "Yeba ntango tokobanda",
+  "note": ""
+ },
+ "market.hero.eyebrow": {
+  "fr": "Pilier 2",
+  "en": "Pillar 2",
+  "ln": "Likonzi 2",
+  "note": ""
+ },
+ "market.hero.lead": {
+  "fr": "Nous mettons en relation les clients avec des propriétaires et prestataires indépendants disposant de véhicules avec chauffeur.",
+  "en": "We connect customers with independent owners and providers who have vehicles with drivers.",
+  "ln": "Tokutanisaka ba client na bankolo mpe ba partenaire oyo bazali na mituka na chauffeur.",
+  "note": ""
+ },
+ "market.hero.title": {
+  "fr": "SMART MOVE MARKETPLACE, notre plateforme de mise en relation",
+  "en": "SMART MOVE MARKETPLACE, our matching platform",
+  "ln": "SMART MOVE MARKETPLACE, plateforme ya kokutanisa",
+  "note": ""
+ },
+ "market.rules.p1": {
+  "fr": "Chaque véhicule est proposé avec son chauffeur",
+  "en": "Every vehicle is offered with its driver",
+  "ln": "Motuka nyonso epesamaka na chauffeur na yango",
+  "note": ""
+ },
+ "market.rules.p2": {
+  "fr": "Les partenaires sont vérifiés avant leur activation",
+  "en": "Partners are checked before activation",
+  "ln": "Ba partenaire batalamaka liboso ya kobanda",
+  "note": ""
+ },
+ "market.rules.p3": {
+  "fr": "Les coordonnées ne sont partagées qu'une fois la prestation confirmée",
+  "en": "Contact details are only shared once the service is confirmed",
+  "ln": "Ba nimero epesamaka kaka soki mosala endimami",
+  "note": ""
+ },
+ "market.rules.p4": {
+  "fr": "Les mêmes règles s'appliquent à tous les partenaires",
+  "en": "The same rules apply to every partner",
+  "ln": "Mibeko moko mpo na ba partenaire nyonso",
+  "note": ""
+ },
+ "market.rules.title": {
+  "fr": "Nos règles de base",
+  "en": "Our ground rules",
+  "ln": "Mibeko na biso ya moboko",
+  "note": ""
+ },
+ "market.sides.clients.p1": {
+  "fr": "Accéder à différentes catégories de véhicules",
+  "en": "Access different vehicle categories",
+  "ln": "Kozwa mituka ndenge na ndenge",
+  "note": ""
+ },
+ "market.sides.clients.p2": {
+  "fr": "Connaître les conditions avant de confirmer",
+  "en": "Know the conditions before confirming",
+  "ln": "Koyeba makambo liboso ya kondima",
+  "note": ""
+ },
+ "market.sides.clients.p3": {
+  "fr": "Pouvoir s'adresser à SMART MOVE en cas de besoin",
+  "en": "Be able to contact SMART MOVE when needed",
+  "ln": "Kokoka kosolola na SMART MOVE soki mposa ezali",
+  "note": ""
+ },
+ "market.sides.clients.tag": {
+  "fr": "Pour les clients",
+  "en": "For customers",
+  "ln": "Mpo na ba client",
+  "note": ""
+ },
+ "market.sides.clients.title": {
+  "fr": "Plus de choix, avec un cadre clair",
+  "en": "More choice, within a clear framework",
+  "ln": "Maponi mingi, na mibeko ya polele",
+  "note": ""
+ },
+ "market.sides.eyebrow": {
+  "fr": "Une plateforme, deux côtés",
+  "en": "One platform, two sides",
+  "ln": "Plateforme moko, ngambo mibale",
+  "note": ""
+ },
+ "market.sides.partners.p1": {
+  "fr": "Recevoir des demandes adaptées à votre véhicule",
+  "en": "Receive requests suited to your vehicle",
+  "ln": "Kozwa ba demande oyo ekokani na motuka na yo",
+  "note": ""
+ },
+ "market.sides.partners.p2": {
+  "fr": "Rester indépendant dans l'organisation de votre activité",
+  "en": "Stay independent in organising your activity",
+  "ln": "Kotikala na bonsomi ya kobongisa mosala na yo",
+  "note": ""
+ },
+ "market.sides.partners.p3": {
+  "fr": "Bénéficier de l'image et des outils de SMART MOVE",
+  "en": "Benefit from the SMART MOVE brand and tools",
+  "ln": "Kozwa litomba ya kombo mpe bisaleli ya SMART MOVE",
+  "note": ""
+ },
+ "market.sides.partners.tag": {
+  "fr": "Pour les partenaires",
+  "en": "For partners",
+  "ln": "Mpo na ba partenaire",
+  "note": ""
+ },
+ "market.sides.partners.title": {
+  "fr": "Plus de visibilité pour votre véhicule",
+  "en": "More visibility for your vehicle",
+  "ln": "Motuka na yo emonana mingi",
+  "note": ""
+ },
+ "market.sides.title": {
+  "fr": "Ce que la plateforme apporte",
+  "en": "What the platform brings",
+  "ln": "Nini plateforme ememaka",
+  "note": ""
+ },
+ "market.what.body": {
+  "fr": "SMART MOVE MARKETPLACE est une activité de SMART MOVE. Elle permet à des propriétaires de véhicules avec chauffeur de proposer leurs services aux clients de la plateforme.\n\nSMART MOVE vérifie les partenaires avant de les accepter, fixe des règles communes et accompagne la relation entre le client et le prestataire.",
+  "en": "SMART MOVE MARKETPLACE is a SMART MOVE activity. It allows owners of vehicles with drivers to offer their services to the platform's customers.\n\nSMART MOVE checks partners before accepting them, sets common rules and supports the relationship between customer and provider.",
+  "ln": "SMART MOVE MARKETPLACE ezali mosala ya SMART MOVE. Epesaka bankolo ya mituka na chauffeur nzela ya kosalela ba client ya plateforme.\n\nSMART MOVE etalaka ba partenaire liboso ya kondima bango, etiaka mibeko ya bato nyonso mpe esalisaka boyokani kati na client mpe partenaire.",
+  "note": ""
+ },
+ "market.what.eyebrow": {
+  "fr": "Ce que c'est",
+  "en": "What it is",
+  "ln": "Ezali nini",
+  "note": ""
+ },
+ "market.what.title": {
+  "fr": "Un réseau de prestataires, une même exigence",
+  "en": "A network of providers, one standard",
+  "ln": "Réseau ya ba partenaire, mposa moko",
+  "note": ""
+ },
+ "meta.about.description": {
+  "fr": "Qui nous sommes, notre vision et notre manière de construire un écosystème de mobilité à partir de Kinshasa.",
+  "en": "Who we are, our vision and how we are building a mobility ecosystem starting from Kinshasa.",
+  "ln": "Biso banani mpe emoneli na biso.",
+  "note": ""
+ },
+ "meta.about.title": {
+  "fr": "À propos de SMART MOVE",
+  "en": "About SMART MOVE",
+  "ln": "Biso banani",
+  "note": ""
+ },
+ "meta.app.description": {
+  "fr": "L'application SMART MOVE : rejoignez la liste d'attente pour être informé de son ouverture.",
+  "en": "The SMART MOVE app: join the waiting list to be told when it opens.",
+  "ln": "Application ya SMART MOVE : komikoma na liste ya kozela.",
+  "note": ""
+ },
+ "meta.app.title": {
+  "fr": "Application SMART MOVE",
+  "en": "SMART MOVE app",
+  "ln": "Application ya SMART MOVE",
+  "note": ""
+ },
+ "meta.business.description": {
+  "fr": "Transport du personnel, livraisons, marchandises : parlons de vos besoins de mobilité à Kinshasa.",
+  "en": "Staff transport, deliveries, goods: let's talk about your mobility needs in Kinshasa.",
+  "ln": "Tolobela bamposa na bino ya transport.",
+  "note": ""
+ },
+ "meta.business.title": {
+  "fr": "Solutions pour entreprises",
+  "en": "Business solutions",
+  "ln": "Mwa misala mpo na ba entreprise",
+  "note": ""
+ },
+ "meta.careers.description": {
+  "fr": "Rejoignez l'équipe SMART MOVE à Kinshasa : offres d'emploi et candidatures spontanées.",
+  "en": "Join the SMART MOVE team in Kinshasa: job offers and open applications.",
+  "ln": "Yaka kosala na SMART MOVE.",
+  "note": ""
+ },
+ "meta.careers.title": {
+  "fr": "Carrières",
+  "en": "Careers",
+  "ln": "Misala na SMART MOVE",
+  "note": ""
+ },
+ "meta.contact.description": {
+  "fr": "Une question, un projet, un partenariat ? Écrivez à SMART MOVE.",
+  "en": "A question, a project, a partnership? Write to SMART MOVE.",
+  "ln": "Motuna, mosala to boyokani ? Tikela SMART MOVE maloba.",
+  "note": ""
+ },
+ "meta.contact.title": {
+  "fr": "Contact",
+  "en": "Contact",
+  "ln": "Solola na biso",
+  "note": ""
+ },
+ "meta.coverage.description": {
+  "fr": "Où SMART MOVE intervient aujourd'hui et comment le prix d'une prestation est établi.",
+  "en": "Where SMART MOVE operates today and how the price of a service is set.",
+  "ln": "Esika SMART MOVE esalaka mpe ndenge ntalo esalemaka.",
+  "note": ""
+ },
+ "meta.coverage.title": {
+  "fr": "Tarifs et zones de couverture",
+  "en": "Pricing and coverage areas",
+  "ln": "Ntalo mpe bisika",
+  "note": ""
+ },
+ "meta.drivers.description": {
+  "fr": "Vous êtes chauffeur à Kinshasa ? Déposez votre candidature pour conduire avec SMART MOVE.",
+  "en": "Are you a driver in Kinshasa? Apply to drive with SMART MOVE.",
+  "ln": "Ozali chauffeur na Kinshasa ? Tinda esengi na yo.",
+  "note": ""
+ },
+ "meta.drivers.title": {
+  "fr": "Devenir chauffeur partenaire",
+  "en": "Become a partner driver",
+  "ln": "Kokoma chauffeur partenaire",
+  "note": ""
+ },
+ "meta.fleet.description": {
+  "fr": "SMART MOVE FLEET : notre activité d'exploitation et de gestion de notre propre flotte de véhicules.",
+  "en": "SMART MOVE FLEET: how we operate and manage our own vehicle fleet.",
+  "ln": "SMART MOVE FLEET : mituka na biso moko.",
+  "note": ""
+ },
+ "meta.fleet.title": {
+  "fr": "SMART MOVE FLEET",
+  "en": "SMART MOVE FLEET",
+  "ln": "SMART MOVE FLEET",
+  "note": ""
+ },
+ "meta.help.description": {
+  "fr": "Les réponses aux questions fréquentes des clients, chauffeurs, propriétaires et entreprises.",
+  "en": "Answers to frequent questions from customers, drivers, owners and businesses.",
+  "ln": "Biyano na mituna oyo batunaka mingi.",
+  "note": ""
+ },
+ "meta.help.title": {
+  "fr": "Aide et FAQ",
+  "en": "Help and FAQ",
+  "ln": "Lisungi mpe mituna",
+  "note": ""
+ },
+ "meta.home.description": {
+  "fr": "SMART MOVE, entreprise technologique congolaise de mobilité : une flotte gérée et une plateforme de prestataires partenaires, à Kinshasa.",
+  "en": "SMART MOVE, a Congolese mobility technology company: a managed fleet and a platform of partner providers, in Kinshasa.",
+  "ln": "SMART MOVE, entreprise ya technologie ya transport na Kinshasa.",
+  "note": ""
+ },
+ "meta.home.title": {
+  "fr": "Accueil",
+  "en": "Home",
+  "ln": "Ebandeli",
+  "note": ""
+ },
+ "meta.how.description": {
+  "fr": "Clients, chauffeurs, propriétaires et entreprises : le fonctionnement de SMART MOVE expliqué simplement.",
+  "en": "Customers, drivers, owners and businesses: how SMART MOVE works, explained simply.",
+  "ln": "Ndenge SMART MOVE esalaka.",
+  "note": ""
+ },
+ "meta.how.title": {
+  "fr": "Comment ça marche",
+  "en": "How it works",
+  "ln": "Ndenge esalaka",
+  "note": ""
+ },
+ "meta.legal.description": {
+  "fr": "Mentions légales, confidentialité, cookies et conditions d'utilisation du site SMART MOVE.",
+  "en": "Legal notice, privacy, cookies and terms of use of the SMART MOVE website.",
+  "ln": "Mibeko ya site SMART MOVE.",
+  "note": ""
+ },
+ "meta.legal.title": {
+  "fr": "Informations légales",
+  "en": "Legal information",
+  "ln": "Mibeko",
+  "note": ""
+ },
+ "meta.marketplace.description": {
+  "fr": "SMART MOVE MARKETPLACE : la plateforme qui met en relation les clients et des prestataires de transport indépendants.",
+  "en": "SMART MOVE MARKETPLACE: the platform connecting customers with independent transport providers.",
+  "ln": "SMART MOVE MARKETPLACE : plateforme ya kokutanisa ba client na ba partenaire.",
+  "note": ""
+ },
+ "meta.marketplace.title": {
+  "fr": "SMART MOVE MARKETPLACE",
+  "en": "SMART MOVE MARKETPLACE",
+  "ln": "SMART MOVE MARKETPLACE",
+  "note": ""
+ },
+ "meta.news.description": {
+  "fr": "Les dernières nouvelles de SMART MOVE.",
+  "en": "The latest news from SMART MOVE.",
+  "ln": "Sango ya sika ya SMART MOVE.",
+  "note": ""
+ },
+ "meta.news.title": {
+  "fr": "Actualités",
+  "en": "News",
+  "ln": "Sango",
+  "note": ""
+ },
+ "meta.owners.description": {
+  "fr": "Vous possédez un ou plusieurs véhicules avec chauffeur ? Rejoignez le réseau SMART MOVE MARKETPLACE.",
+  "en": "Do you own one or more vehicles with a driver? Join the SMART MOVE MARKETPLACE network.",
+  "ln": "Ozali na motuka na chauffeur ? Yaka na SMART MOVE MARKETPLACE.",
+  "note": ""
+ },
+ "meta.owners.title": {
+  "fr": "Devenir partenaire propriétaire de véhicule",
+  "en": "Become a vehicle owner partner",
+  "ln": "Kokoma partenaire nkolo ya motuka",
+  "note": ""
+ },
+ "meta.safety.description": {
+  "fr": "Nos engagements pour des déplacements plus sereins : vérification des partenaires, véhicules suivis, protection des données.",
+  "en": "Our commitments for more reassuring journeys: partner checks, maintained vehicles, data protection.",
+  "ln": "Bilaka na biso mpo na bokengi.",
+  "note": ""
+ },
+ "meta.safety.title": {
+  "fr": "Sécurité et confiance",
+  "en": "Safety and trust",
+  "ln": "Bokengi mpe elikya",
+  "note": ""
+ },
+ "meta.services.description": {
+  "fr": "Déplacements de personnes, livraison de colis, transport de marchandises et véhicules avec chauffeur : découvrez les services SMART MOVE.",
+  "en": "Passenger trips, parcel delivery, goods transport and vehicles with driver: discover SMART MOVE services.",
+  "ln": "Mwa misala ya SMART MOVE.",
+  "note": ""
+ },
+ "meta.services.title": {
+  "fr": "Nos services",
+  "en": "Our services",
+  "ln": "Misala na biso",
+  "note": ""
+ },
+ "nav.about": {
+  "fr": "À propos",
+  "en": "About us",
+  "ln": "Biso banani",
+  "note": ""
+ },
+ "nav.about_hint": {
+  "fr": "Notre vision et notre ambition",
+  "en": "Our vision and ambition",
+  "ln": "Emoneli mpe mposa na biso",
+  "note": ""
+ },
+ "nav.business": {
+  "fr": "Solutions pour entreprises",
+  "en": "Business solutions",
+  "ln": "Mwa misala mpo na ba entreprise",
+  "note": ""
+ },
+ "nav.business_hint": {
+  "fr": "Des solutions de mobilité adaptées à votre activité",
+  "en": "Mobility solutions tailored to your activity",
+  "ln": "Transport oyo ekokani na mosala na bino",
+  "note": ""
+ },
+ "nav.careers": {
+  "fr": "Carrières",
+  "en": "Careers",
+  "ln": "Misala na SMART MOVE",
+  "note": ""
+ },
+ "nav.careers_hint": {
+  "fr": "Rejoignez notre équipe",
+  "en": "Join our team",
+  "ln": "Yaka na ekipi na biso",
+  "note": ""
+ },
+ "nav.company": {
+  "fr": "SMART MOVE",
+  "en": "SMART MOVE",
+  "ln": "SMART MOVE",
+  "note": ""
+ },
+ "nav.contact": {
+  "fr": "Contact",
+  "en": "Contact",
+  "ln": "Solola na biso",
+  "note": ""
+ },
+ "nav.contact_hint": {
+  "fr": "Écrivez-nous",
+  "en": "Write to us",
+  "ln": "Tikela biso maloba",
+  "note": ""
+ },
+ "nav.coverage": {
+  "fr": "Tarifs et zones",
+  "en": "Pricing and coverage",
+  "ln": "Ntalo mpe bisika",
+  "note": ""
+ },
+ "nav.coverage_hint": {
+  "fr": "Où nous intervenons et comment les prix sont établis",
+  "en": "Where we operate and how prices are set",
+  "ln": "Esika tosalaka mpe ndenge ntalo esalemaka",
+  "note": ""
+ },
+ "nav.cta_app": {
+  "fr": "Obtenir l'application",
+  "en": "Get the app",
+  "ln": "Zwa application",
+  "note": ""
+ },
+ "nav.drivers": {
+  "fr": "Devenir chauffeur partenaire",
+  "en": "Become a partner driver",
+  "ln": "Kokoma chauffeur partenaire",
+  "note": ""
+ },
+ "nav.drivers_hint": {
+  "fr": "Conduisez avec SMART MOVE",
+  "en": "Drive with SMART MOVE",
+  "ln": "Tambwisa motuka elongo na SMART MOVE",
+  "note": ""
+ },
+ "nav.fleet_hint": {
+  "fr": "Notre propre flotte de véhicules",
+  "en": "Our own vehicle fleet",
+  "ln": "Mituka na biso moko",
+  "note": ""
+ },
+ "nav.help": {
+  "fr": "Aide et FAQ",
+  "en": "Help and FAQ",
+  "ln": "Lisungi mpe mituna",
+  "note": ""
+ },
+ "nav.help_hint": {
+  "fr": "Les réponses à vos questions",
+  "en": "Answers to your questions",
+  "ln": "Biyano na mituna na bino",
+  "note": ""
+ },
+ "nav.home": {
+  "fr": "Accueil",
+  "en": "Home",
+  "ln": "Ebandeli",
+  "note": ""
+ },
+ "nav.how": {
+  "fr": "Comment ça marche",
+  "en": "How it works",
+  "ln": "Ndenge esalaka",
+  "note": ""
+ },
+ "nav.join": {
+  "fr": "Nous rejoindre",
+  "en": "Join us",
+  "ln": "Yaka elongo na biso",
+  "note": ""
+ },
+ "nav.label": {
+  "fr": "Navigation principale",
+  "en": "Main navigation",
+  "ln": "Nzela ya monene",
+  "note": ""
+ },
+ "nav.language": {
+  "fr": "Choisir la langue",
+  "en": "Choose language",
+  "ln": "Pona monoko",
+  "note": ""
+ },
+ "nav.marketplace_hint": {
+  "fr": "Notre plateforme de prestataires indépendants",
+  "en": "Our platform of independent providers",
+  "ln": "Plateforme ya ba partenaire oyo bamipesaka",
+  "note": ""
+ },
+ "nav.menu": {
+  "fr": "Ouvrir le menu",
+  "en": "Open menu",
+  "ln": "Fungola menu",
+  "note": ""
+ },
+ "nav.news": {
+  "fr": "Actualités",
+  "en": "News",
+  "ln": "Sango",
+  "note": ""
+ },
+ "nav.news_hint": {
+  "fr": "Les nouvelles de SMART MOVE",
+  "en": "SMART MOVE updates",
+  "ln": "Sango ya SMART MOVE",
+  "note": ""
+ },
+ "nav.owners": {
+  "fr": "Propriétaires de véhicules",
+  "en": "Vehicle owners",
+  "ln": "Bankolo ya mituka",
+  "note": ""
+ },
+ "nav.owners_hint": {
+  "fr": "Proposez votre véhicule avec chauffeur",
+  "en": "Offer your vehicle with a driver",
+  "ln": "Pesa motuka na yo na chauffeur",
+  "note": ""
+ },
+ "nav.safety": {
+  "fr": "Sécurité et confiance",
+  "en": "Safety and trust",
+  "ln": "Bokengi mpe elikya",
+  "note": ""
+ },
+ "nav.safety_short": {
+  "fr": "Sécurité",
+  "en": "Safety",
+  "ln": "Bokengi",
+  "note": ""
+ },
+ "nav.services": {
+  "fr": "Nos services",
+  "en": "Our services",
+  "ln": "Misala na biso",
+  "note": ""
+ },
+ "nav.services_hint": {
+  "fr": "Personnes, colis, marchandises, véhicules avec chauffeur",
+  "en": "People, parcels, goods, vehicles with driver",
+  "ln": "Bato, ba colis, biloko, mituka na chauffeur",
+  "note": ""
+ },
+ "nav.solutions": {
+  "fr": "Solutions",
+  "en": "Solutions",
+  "ln": "Mwa misala",
+  "note": ""
+ },
+ "news.back": {
+  "fr": "Toutes les actualités",
+  "en": "All news",
+  "ln": "Sango nyonso",
+  "note": ""
+ },
+ "news.cat.community": {
+  "fr": "Communauté",
+  "en": "Community",
+  "ln": "Lisanga",
+  "note": ""
+ },
+ "news.cat.company": {
+  "fr": "Entreprise",
+  "en": "Company",
+  "ln": "Entreprise",
+  "note": ""
+ },
+ "news.cat.partners": {
+  "fr": "Partenaires",
+  "en": "Partners",
+  "ln": "Ba partenaire",
+  "note": ""
+ },
+ "news.cat.service": {
+  "fr": "Services",
+  "en": "Services",
+  "ln": "Misala",
+  "note": ""
+ },
+ "news.empty": {
+  "fr": "Aucune actualité publiée pour le moment.",
+  "en": "No news published yet.",
+  "ln": "Sango moko te sik'oyo.",
+  "note": ""
+ },
+ "news.hero.eyebrow": {
+  "fr": "Actualités",
+  "en": "News",
+  "ln": "Sango",
+  "note": ""
+ },
+ "news.hero.lead": {
+  "fr": "Lancements, partenariats et vie de l'entreprise.",
+  "en": "Launches, partnerships and company life.",
+  "ln": "Mabandeli, boyokani mpe bomoi ya entreprise.",
+  "note": ""
+ },
+ "news.hero.title": {
+  "fr": "Les nouvelles de SMART MOVE",
+  "en": "SMART MOVE news",
+  "ln": "Sango ya SMART MOVE",
+  "note": ""
+ },
+ "news.others": {
+  "fr": "À lire aussi",
+  "en": "Read also",
+  "ln": "Tanga lisusu",
+  "note": ""
+ },
+ "news.read": {
+  "fr": "Lire",
+  "en": "Read",
+  "ln": "Tanga",
+  "note": ""
+ },
+ "owners.form.intro": {
+  "fr": "Nous étudions chaque demande et revenons vers vous pour la suite.",
+  "en": "We review every request and get back to you about next steps.",
+  "ln": "Totalaka esengi nyonso mpe tozongelaka yo.",
+  "note": ""
+ },
+ "owners.form.submit": {
+  "fr": "Envoyer ma demande",
+  "en": "Send my request",
+  "ln": "Tinda esengi na ngai",
+  "note": ""
+ },
+ "owners.form.title": {
+  "fr": "Présentez votre véhicule",
+  "en": "Present your vehicle",
+  "ln": "Lakisa motuka na yo",
+  "note": ""
+ },
+ "owners.hero.cta": {
+  "fr": "Présenter mon véhicule",
+  "en": "Present my vehicle",
+  "ln": "Lakisa motuka na ngai",
+  "note": ""
+ },
+ "owners.hero.eyebrow": {
+  "fr": "Propriétaires de véhicules",
+  "en": "Vehicle owners",
+  "ln": "Bankolo ya mituka",
+  "note": ""
+ },
+ "owners.hero.lead": {
+  "fr": "Vous possédez un ou plusieurs véhicules avec chauffeur ? Rejoignez notre réseau de prestataires et accédez à de nouvelles demandes de transport.",
+  "en": "Do you own one or more vehicles with a driver? Join our provider network and access new transport requests.",
+  "ln": "Ozali na motuka moko to mingi na chauffeur ? Yaka na réseau na biso mpe zwa ba demande ya sika ya transport.",
+  "note": ""
+ },
+ "owners.hero.title": {
+  "fr": "Proposez votre véhicule avec chauffeur sur SMART MOVE MARKETPLACE",
+  "en": "Offer your vehicle with a driver on SMART MOVE MARKETPLACE",
+  "ln": "Pesa motuka na yo na chauffeur na SMART MOVE MARKETPLACE",
+  "note": ""
+ },
+ "owners.req.eyebrow": {
+  "fr": "Conditions",
+  "en": "Requirements",
+  "ln": "Makambo esengeli",
+  "note": ""
+ },
+ "owners.req.no_rental": {
+  "fr": "SMART MOVE ne propose pas de location de véhicule sans chauffeur : chaque véhicule est proposé avec son chauffeur.",
+  "en": "SMART MOVE does not offer vehicle rental without a driver: every vehicle is offered with its driver.",
+  "ln": "SMART MOVE epesaka motuka te soki chauffeur azali te : motuka nyonso ezali na chauffeur na yango.",
+  "note": ""
+ },
+ "owners.req.note": {
+  "fr": "La liste définitive des documents et les conditions financières du partenariat vous seront communiquées lors de l'étude de votre dossier.",
+  "en": "The final list of documents and the financial terms of the partnership will be shared while your file is reviewed.",
+  "ln": "Liste ya mikanda mpe makambo ya mbongo ya boyokani ekopesamela yo ntango tokotala dossier na yo.",
+  "note": ""
+ },
+ "owners.req.p1": {
+  "fr": "Un véhicule en bon état, avec ses documents en règle",
+  "en": "A vehicle in good condition, with valid papers",
+  "ln": "Motuka ya malamu, na mikanda na yango malamu",
+  "note": ""
+ },
+ "owners.req.p2": {
+  "fr": "Un chauffeur titulaire d'un permis valide",
+  "en": "A driver with a valid licence",
+  "ln": "Chauffeur na permis oyo ezali malamu",
+  "note": ""
+ },
+ "owners.req.p3": {
+  "fr": "Une assurance conforme à la réglementation",
+  "en": "Insurance that complies with regulations",
+  "ln": "Assurance oyo ekokani na mibeko",
+  "note": ""
+ },
+ "owners.req.p4": {
+  "fr": "L'acceptation des règles de la plateforme",
+  "en": "Acceptance of the platform rules",
+  "ln": "Kondima mibeko ya plateforme",
+  "note": ""
+ },
+ "owners.req.title": {
+  "fr": "Ce qu'il faut pour commencer",
+  "en": "What you need to start",
+  "ln": "Nini esengeli mpo na kobanda",
+  "note": ""
+ },
+ "owners.why.c1.body": {
+  "fr": "Des demandes de clients correspondant à la catégorie de votre véhicule.",
+  "en": "Customer requests that match your vehicle category.",
+  "ln": "Ba demande ya ba client oyo ekokani na motuka na yo.",
+  "note": ""
+ },
+ "owners.why.c1.title": {
+  "fr": "De nouvelles demandes",
+  "en": "New requests",
+  "ln": "Ba demande ya sika",
+  "note": ""
+ },
+ "owners.why.c2.body": {
+  "fr": "Vous indiquez les disponibilités de votre véhicule.",
+  "en": "You set your vehicle's availability.",
+  "ln": "Yo moko olakisaka ntango motuka na yo ezali.",
+  "note": ""
+ },
+ "owners.why.c2.title": {
+  "fr": "Votre organisation",
+  "en": "Your schedule",
+  "ln": "Ebongiseli na yo",
+  "note": ""
+ },
+ "owners.why.c3.body": {
+  "fr": "Les conditions du partenariat vous sont présentées par écrit avant tout engagement.",
+  "en": "Partnership terms are given to you in writing before any commitment.",
+  "ln": "Mibeko ya boyokani epesamaka na yo na makomi liboso ya kondima.",
+  "note": ""
+ },
+ "owners.why.c3.title": {
+  "fr": "Un partenariat clair",
+  "en": "A clear partnership",
+  "ln": "Boyokani ya polele",
+  "note": ""
+ },
+ "owners.why.eyebrow": {
+  "fr": "Pourquoi nous rejoindre",
+  "en": "Why join us",
+  "ln": "Mpo na nini koya",
+  "note": ""
+ },
+ "owners.why.lead": {
+  "fr": "Vous restez propriétaire et responsable de votre véhicule ; SMART MOVE vous apporte des clients, des règles claires et des outils.",
+  "en": "You remain the owner and are responsible for your vehicle; SMART MOVE brings you customers, clear rules and tools.",
+  "ln": "Otikali nkolo mpe mokumbi ya motuka na yo ; SMART MOVE ememelaka yo ba client, mibeko ya polele mpe bisaleli.",
+  "note": ""
+ },
+ "owners.why.title": {
+  "fr": "Développez votre activité avec un cadre solide",
+  "en": "Grow your business within a solid framework",
+  "ln": "Kolisa mosala na yo na ebongiseli ya makasi",
+  "note": ""
+ },
+ "safety.hero.eyebrow": {
+  "fr": "Sécurité et confiance",
+  "en": "Safety and trust",
+  "ln": "Bokengi mpe elikya",
+  "note": ""
+ },
+ "safety.hero.lead": {
+  "fr": "La sécurité est une responsabilité partagée. Voici ce que SMART MOVE met en place, et ce que chacun peut faire.",
+  "en": "Safety is a shared responsibility. Here is what SMART MOVE puts in place, and what everyone can do.",
+  "ln": "Bokengi ezali mokumba ya bato nyonso. Tala oyo SMART MOVE esalaka, mpe oyo moto nyonso akoki kosala.",
+  "note": ""
+ },
+ "safety.hero.title": {
+  "fr": "Des engagements concrets pour des déplacements plus sereins",
+  "en": "Concrete commitments for more reassuring journeys",
+  "ln": "Bilaka ya solo mpo na kotambola na kimia",
+  "note": ""
+ },
+ "safety.p1.body": {
+  "fr": "Chaque chauffeur et chaque propriétaire partenaire est rencontré par notre équipe. Ses documents sont vérifiés avant toute activité sur la plateforme.",
+  "en": "Every driver and partner owner is met by our team. Their documents are checked before any activity on the platform.",
+  "ln": "Chauffeur moko na moko mpe nkolo moko na moko akutanaka na ekipi na biso. Mikanda na ye etalamaka liboso ya kobanda.",
+  "note": ""
+ },
+ "safety.p1.short": {
+  "fr": "Chauffeurs et propriétaires sont rencontrés et leurs documents vérifiés avant toute activité.",
+  "en": "Drivers and owners are met and their documents checked before any activity.",
+  "ln": "Ba chauffeur mpe bankolo bakutanaka na biso mpe mikanda na bango etalamaka liboso ya mosala.",
+  "note": ""
+ },
+ "safety.p1.title": {
+  "fr": "Des partenaires vérifiés",
+  "en": "Checked partners",
+  "ln": "Ba partenaire batalami",
+  "note": ""
+ },
+ "safety.p2.body": {
+  "fr": "Les véhicules de SMART MOVE FLEET suivent un programme d'entretien. Pour la plateforme, l'état des véhicules partenaires fait partie des vérifications.",
+  "en": "SMART MOVE FLEET vehicles follow a maintenance programme. On the platform, the condition of partner vehicles is part of the checks.",
+  "ln": "Mituka ya SMART MOVE FLEET ebongisamaka na ntango na yango. Mpo na plateforme, ezalela ya mituka ya ba partenaire etalamaka.",
+  "note": ""
+ },
+ "safety.p2.short": {
+  "fr": "Les véhicules de notre flotte suivent un programme d'entretien.",
+  "en": "Our fleet vehicles follow a maintenance programme.",
+  "ln": "Mituka na biso ebongisamaka na ntango na yango.",
+  "note": ""
+ },
+ "safety.p2.title": {
+  "fr": "Des véhicules suivis",
+  "en": "Monitored vehicles",
+  "ln": "Mituka elandami",
+  "note": ""
+ },
+ "safety.p3.body": {
+  "fr": "Les conditions d'une prestation, dont son prix, sont présentées avant sa confirmation. Les règles sont les mêmes pour tous les partenaires.",
+  "en": "The conditions of a service, including its price, are shown before it is confirmed. The rules are the same for every partner.",
+  "ln": "Makambo ya mosala, na ntalo na yango, emonisamaka liboso ya kondima. Mibeko ezali ndenge moko mpo na ba partenaire nyonso.",
+  "note": ""
+ },
+ "safety.p3.short": {
+  "fr": "Les conditions d'une prestation sont connues avant sa confirmation.",
+  "en": "The conditions of a service are known before it is confirmed.",
+  "ln": "Makambo ya mosala eyebanaka liboso ya kondima.",
+  "note": ""
+ },
+ "safety.p3.title": {
+  "fr": "Des règles transparentes",
+  "en": "Transparent rules",
+  "ln": "Mibeko ya polele",
+  "note": ""
+ },
+ "safety.p4.body": {
+  "fr": "Nous limitons les informations collectées à ce qui est utile. Les coordonnées ne sont partagées avec un prestataire qu'une fois la prestation confirmée.",
+  "en": "We limit the information collected to what is useful. Contact details are only shared with a provider once the service is confirmed.",
+  "ln": "Tozwaka kaka basango oyo ezali na ntina. Ba nimero epesamaka na partenaire kaka soki mosala endimami.",
+  "note": ""
+ },
+ "safety.p4.short": {
+  "fr": "Vos coordonnées ne sont partagées que lorsque c'est nécessaire.",
+  "en": "Your contact details are only shared when necessary.",
+  "ln": "Ba nimero na yo epesamaka kaka soki ezali na ntina.",
+  "note": ""
+ },
+ "safety.p4.title": {
+  "fr": "Des données protégées",
+  "en": "Protected data",
+  "ln": "Basango ebatelami",
+  "note": ""
+ },
+ "safety.p5.body": {
+  "fr": "En cas de difficulté, vous pouvez signaler un problème à notre équipe, qui l'examine et donne une suite.",
+  "en": "If something goes wrong, you can report it to our team, who will review it and follow up.",
+  "ln": "Soki likama ezali, okoki koyebisa ekipi na biso, ekotala yango mpe ekozongisa eyano.",
+  "note": ""
+ },
+ "safety.p5.title": {
+  "fr": "Une équipe joignable",
+  "en": "A reachable team",
+  "ln": "Ekipi oyo ekoki kozwama",
+  "note": ""
+ },
+ "safety.p6.body": {
+  "fr": "Le rôle de SMART MOVE, des partenaires et des clients est défini dans des conditions écrites, accessibles avant toute utilisation des services.",
+  "en": "The roles of SMART MOVE, partners and customers are defined in written terms, available before any use of the services.",
+  "ln": "Mokumba ya SMART MOVE, ya ba partenaire mpe ya ba client ekomami na mibeko oyo ezali liboso ya kosalela misala.",
+  "note": ""
+ },
+ "safety.p6.title": {
+  "fr": "Des responsabilités claires",
+  "en": "Clear responsibilities",
+  "ln": "Mikumba ya polele",
+  "note": ""
+ },
+ "safety.principles.eyebrow": {
+  "fr": "Nos engagements",
+  "en": "Our commitments",
+  "ln": "Bilaka na biso",
+  "note": ""
+ },
+ "safety.principles.lead": {
+  "fr": "Aucun service de transport ne peut supprimer tous les risques. Nous travaillons à les réduire.",
+  "en": "No transport service can remove every risk. We work to reduce them.",
+  "ln": "Mosala moko te ya transport ekoki kolongola makama nyonso. Tosalaka mpo na kokitisa yango.",
+  "note": ""
+ },
+ "safety.principles.title": {
+  "fr": "Ce que nous faisons",
+  "en": "What we do",
+  "ln": "Oyo tosalaka",
+  "note": ""
+ },
+ "safety.report": {
+  "fr": "Un problème lors d'une prestation ? Signalez-le à notre équipe via la page",
+  "en": "A problem during a service? Report it to our team via the page",
+  "ln": "Likama na mosala ? Yebisa ekipi na biso na lokasa",
+  "note": ""
+ },
+ "safety.tips.eyebrow": {
+  "fr": "Bons réflexes",
+  "en": "Good habits",
+  "ln": "Mimeseno ya malamu",
+  "note": ""
+ },
+ "safety.tips.lead": {
+  "fr": "Des gestes simples qui contribuent à la sécurité de tous.",
+  "en": "Simple habits that help keep everyone safe.",
+  "ln": "Makambo ya pete oyo esalisaka bokengi ya bato nyonso.",
+  "note": ""
+ },
+ "safety.tips.p1": {
+  "fr": "Vérifiez que le véhicule et le chauffeur correspondent à votre réservation.",
+  "en": "Check that the vehicle and the driver match your booking.",
+  "ln": "Tala soki motuka mpe chauffeur bakokani na esengi na yo.",
+  "note": ""
+ },
+ "safety.tips.p2": {
+  "fr": "Informez un proche de votre trajet.",
+  "en": "Let someone close know about your trip.",
+  "ln": "Yebisa moto ya libota mobembo na yo.",
+  "note": ""
+ },
+ "safety.tips.p3": {
+  "fr": "Ne partagez pas vos codes ou mots de passe.",
+  "en": "Never share your codes or passwords.",
+  "ln": "Kopesa ba code to mot de passe na yo te.",
+  "note": ""
+ },
+ "safety.tips.p4": {
+  "fr": "Signalez tout comportement inapproprié à notre équipe.",
+  "en": "Report any inappropriate behaviour to our team.",
+  "ln": "Yebisa ekipi na biso etamboli nyonso ya mabe.",
+  "note": ""
+ },
+ "safety.tips.title": {
+  "fr": "Quelques conseils pour vos déplacements",
+  "en": "A few tips for your journeys",
+  "ln": "Mateya mpo na mobembo na yo",
+  "note": ""
+ },
+ "services.availability_notice": {
+  "fr": "Les services ouvrent progressivement : leur disponibilité dépend de la zone et des véhicules en service. Consultez la page",
+  "en": "Services are opening gradually: availability depends on the area and the vehicles in service. See the page",
+  "ln": "Misala efungwamaka mokemoke : etali esika mpe mituka oyo ezali kosala. Tala lokasa",
+  "note": ""
+ },
+ "services.dedicated.body": {
+  "fr": "La mise à disposition d'un véhicule avec son chauffeur pour une durée définie : événement, tournée, besoin d'entreprise. Nous ne proposons pas de location de véhicule sans chauffeur.",
+  "en": "A vehicle with its driver for a set period: an event, a round of visits, a business need. We do not offer vehicle rental without a driver.",
+  "ln": "Motuka na chauffeur na yango mpo na ntango oyo eyebani : fête, mobembo, mposa ya entreprise. Topesaka motuka te soki chauffeur azali te.",
+  "note": ""
+ },
+ "services.dedicated.short": {
+  "fr": "Un véhicule et son chauffeur pour une durée définie.",
+  "en": "A vehicle and its driver for a set period.",
+  "ln": "Motuka na chauffeur na yango mpo na ntango oyo eyebani.",
+  "note": ""
+ },
+ "services.dedicated.title": {
+  "fr": "Véhicule avec chauffeur",
+  "en": "Vehicle with driver",
+  "ln": "Motuka na chauffeur",
+  "note": ""
+ },
+ "services.goods.body": {
+  "fr": "Le transport de marchandises et de chargements plus volumineux, avec un véhicule choisi selon le poids et le volume.",
+  "en": "Transport of goods and larger loads, with a vehicle chosen according to weight and volume.",
+  "ln": "Komema biloko mpe mikumba minene, na motuka oyo eponami engebene na kilo mpe bonene.",
+  "note": ""
+ },
+ "services.goods.short": {
+  "fr": "Des volumes plus importants, avec le véhicule adapté.",
+  "en": "Larger loads, with the right vehicle.",
+  "ln": "Biloko mingi, na motuka oyo ebongi.",
+  "note": ""
+ },
+ "services.goods.title": {
+  "fr": "Transport de marchandises",
+  "en": "Goods transport",
+  "ln": "Komema biloko",
+  "note": ""
+ },
+ "services.hero.cta": {
+  "fr": "Être informé du lancement",
+  "en": "Get launch updates",
+  "ln": "Yeba ntango tokobanda",
+  "note": ""
+ },
+ "services.hero.cta2": {
+  "fr": "Besoin professionnel ?",
+  "en": "Business need?",
+  "ln": "Mposa ya entreprise ?",
+  "note": ""
+ },
+ "services.hero.eyebrow": {
+  "fr": "Nos services",
+  "en": "Our services",
+  "ln": "Misala na biso",
+  "note": ""
+ },
+ "services.hero.lead": {
+  "fr": "Personnes, colis, marchandises ou véhicule avec chauffeur : SMART MOVE construit une offre complète, ouverte progressivement.",
+  "en": "People, parcels, goods or a vehicle with driver: SMART MOVE is building a complete offer, opened gradually.",
+  "ln": "Bato, ba colis, biloko to motuka na chauffeur : SMART MOVE ezali kotonga mwa misala mobimba, mokemoke.",
+  "note": ""
+ },
+ "services.hero.title": {
+  "fr": "Des solutions de mobilité pour chaque besoin",
+  "en": "Mobility solutions for every need",
+  "ln": "Mwa misala ya transport mpo na mposa nyonso",
+  "note": ""
+ },
+ "services.how.eyebrow": {
+  "fr": "Deux manières de vous servir",
+  "en": "Two ways to serve you",
+  "ln": "Nzela mibale ya kosalela bino",
+  "note": ""
+ },
+ "services.how.fleet": {
+  "fr": "Un véhicule SMART MOVE, conduit par un chauffeur sélectionné et accompagné par nos équipes.",
+  "en": "A SMART MOVE vehicle, driven by a driver selected and supported by our teams.",
+  "ln": "Motuka ya SMART MOVE, na chauffeur oyo ekipi na biso eponaki.",
+  "note": ""
+ },
+ "services.how.lead": {
+  "fr": "Selon le service et la zone, votre prestation est réalisée par un véhicule de notre flotte ou par un prestataire partenaire.",
+  "en": "Depending on the service and area, your trip is carried out by a vehicle from our fleet or by a partner provider.",
+  "ln": "Engebene na mosala mpe esika, motuka ya biso to ya partenaire ekosala mosala na yo.",
+  "note": ""
+ },
+ "services.how.market": {
+  "fr": "Un prestataire indépendant, propriétaire de son véhicule, vérifié avant de rejoindre la plateforme.",
+  "en": "An independent provider who owns their vehicle, checked before joining the platform.",
+  "ln": "Partenaire oyo azali nkolo ya motuka na ye, atalami liboso ya koya na plateforme.",
+  "note": ""
+ },
+ "services.how.title": {
+  "fr": "Qui réalise votre prestation ?",
+  "en": "Who carries out your service?",
+  "ln": "Nani akosala mosala na yo ?",
+  "note": ""
+ },
+ "services.list.eyebrow": {
+  "fr": "Ce que nous proposons",
+  "en": "What we offer",
+  "ln": "Nini topesaka",
+  "note": ""
+ },
+ "services.list.lead": {
+  "fr": "Chaque service est adapté à une catégorie de véhicules et à un type de besoin.",
+  "en": "Each service is matched to a vehicle category and a type of need.",
+  "ln": "Mosala moko na moko ekokani na motindo ya motuka mpe mposa.",
+  "note": ""
+ },
+ "services.list.title": {
+  "fr": "Quatre familles de services",
+  "en": "Four service families",
+  "ln": "Mitindo minei ya misala",
+  "note": ""
+ },
+ "services.parcels.body": {
+  "fr": "L'envoi de documents et de petits colis entre deux adresses, pour les particuliers comme pour les commerçants.",
+  "en": "Sending documents and small parcels between two addresses, for individuals and traders alike.",
+  "ln": "Kotinda mikanda mpe ba colis ya mike na kati ya bisika mibale, mpo na bato mpe bateki.",
+  "note": ""
+ },
+ "services.parcels.short": {
+  "fr": "Des envois d'un point à un autre de la ville.",
+  "en": "Deliveries from one point of the city to another.",
+  "ln": "Kotinda biloko uta esika moko kino esika mosusu.",
+  "note": ""
+ },
+ "services.parcels.title": {
+  "fr": "Livraison de colis",
+  "en": "Parcel delivery",
+  "ln": "Kokabola ba colis",
+  "note": ""
+ },
+ "services.people.body": {
+  "fr": "Des trajets en ville pour vous rendre au travail, au marché ou à un rendez-vous, avec un véhicule adapté au nombre de passagers.",
+  "en": "City trips to get to work, to the market or to an appointment, with a vehicle suited to the number of passengers.",
+  "ln": "Kotambola na engumba mpo na kokende na mosala, na zando to na rendez-vous, na motuka oyo ekokani na motango ya bato.",
+  "note": ""
+ },
+ "services.people.short": {
+  "fr": "Des trajets en ville, seul ou à plusieurs.",
+  "en": "Trips around the city, alone or in a group.",
+  "ln": "Kotambola na engumba, yo moko to na bato mingi.",
+  "note": ""
+ },
+ "services.people.title": {
+  "fr": "Déplacement de personnes",
+  "en": "Passenger trips",
+  "ln": "Komema bato",
+  "note": ""
+ },
+ "services.vehicles.bus": {
+  "fr": "Pour le transport de groupes et du personnel.",
+  "en": "For group and staff transport.",
+  "ln": "Mpo na komema bato mingi mpe ba mosali.",
+  "note": ""
+ },
+ "services.vehicles.car": {
+  "fr": "Pour des déplacements plus confortables, seul ou à plusieurs.",
+  "en": "For more comfortable trips, alone or in a group.",
+  "ln": "Mpo na kotambola malamu, yo moko to na bato mingi.",
+  "note": ""
+ },
+ "services.vehicles.eyebrow": {
+  "fr": "Un écosystème multimodal",
+  "en": "A multimodal ecosystem",
+  "ln": "Mituka ndenge na ndenge",
+  "note": ""
+ },
+ "services.vehicles.lead": {
+  "fr": "Notre plateforme est conçue pour accueillir différentes catégories de véhicules. Elles sont mises en service progressivement.",
+  "en": "Our platform is designed to welcome different vehicle categories. They are brought into service gradually.",
+  "ln": "Plateforme na biso esalemi mpo na koyamba mituka ndenge na ndenge. Ekobanda mokemoke.",
+  "note": ""
+ },
+ "services.vehicles.moto": {
+  "fr": "Pour des courses rapides et les envois de petite taille.",
+  "en": "For quick trips and small deliveries.",
+  "ln": "Mpo na mobembo ya noki mpe biloko ya mike.",
+  "note": ""
+ },
+ "services.vehicles.title": {
+  "fr": "Plusieurs catégories de véhicules",
+  "en": "Several vehicle categories",
+  "ln": "Ba catégorie mingi ya mituka",
+  "note": ""
+ },
+ "services.vehicles.tricycle": {
+  "fr": "Notre premier moyen de développement : agile en ville, adapté aux trajets courts et aux petites charges.",
+  "en": "Our first operational vehicle: agile in the city, suited to short trips and small loads.",
+  "ln": "Nzela na biso ya liboso : pete na engumba, malamu mpo na nzela ya mokuse.",
+  "note": ""
+ },
+ "services.vehicles.truck": {
+  "fr": "Pour les chargements importants.",
+  "en": "For large loads.",
+  "ln": "Mpo na mikumba minene.",
+  "note": ""
+ },
+ "services.vehicles.van": {
+  "fr": "Pour les livraisons et les marchandises de volume moyen.",
+  "en": "For deliveries and medium-sized loads.",
+  "ln": "Mpo na kokabola biloko ya bonene ya katikati.",
+  "note": ""
+ }
+}

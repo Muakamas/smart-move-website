@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">{% t "home.hero.eyebrow" %}</span>
+      <h1>{% t "home.hero.title_a" %} <span>{% t "home.hero.title_b" %}</span> {% t "home.hero.title_c" %} <em>{% t "home.hero.title_d" %}</em></h1>
+      <p class="lead">{% t "home.hero.lead" %}</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="{% url_for 'app' %}">{% t "home.hero.cta_primary" %} {% icon "arrow" %}</a>
+        <a class="btn btn--outline" href="{% url_for 'services' %}">{% t "home.hero.cta_secondary" %}</a>
+      </div>
+      <p class="hero-note">{% icon "pin" %}<span>{% t "home.hero.note" %}</span></p>
+      <div class="vehicle-row" aria-label="{% t 'home.hero.vehicles_label' %}">
+        {% for v in "tricycle moto car van bus truck"|split %}<span>{% icon v %} {% t "choice.vehicle_short."|add:v %}</span>{% endfor %}
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="map-card">
+        <svg class="map" viewBox="0 0 520 440" role="img" aria-label="{% t 'home.hero.visual_label' %}">
+          <rect width="520" height="440" fill="#F3F3F3"/>
+          <path d="M0 330 C120 300 190 360 300 330 S470 280 520 300 V440 H0Z" fill="#E3F0FA"/>
+          <g stroke="#FFFFFF" stroke-width="14" fill="none" stroke-linecap="round">
+            <path d="M-10 90 H530"/><path d="M-10 210 H530"/><path d="M90 -10 V320"/><path d="M250 -10 V320"/><path d="M410 -10 V310"/>
+            <path d="M-10 20 L330 300"/>
+          </g>
+          <g stroke="#DCE2E7" stroke-width="2" fill="none">
+            <path d="M-10 150 H530"/><path d="M170 -10 V310"/><path d="M330 -10 V300"/><path d="M470 -10 V300"/>
+          </g>
+          <g fill="#FFFFFF" stroke="#DCE2E7" stroke-width="1.5">
+            <rect x="110" y="108" width="50" height="34" rx="6"/><rect x="270" y="20" width="56" height="54" rx="6"/>
+            <rect x="350" y="228" width="44" height="44" rx="6"/><rect x="20" y="228" width="54" height="40" rx="6"/>
+            <rect x="430" y="108" width="70" height="34" rx="6"/><rect x="190" y="160" width="44" height="36" rx="6"/>
+          </g>
+          <path d="M120 270 C150 210 170 170 250 150 S360 100 400 70" fill="none" stroke="#0073C6" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
+          <path d="M120 270 C150 210 170 170 250 150" fill="none" stroke="#2BB673" stroke-width="6" stroke-linecap="round"/>
+          <g transform="translate(96 214)"><path d="M24 0C10.7 0 0 10.4 0 23.3 0 40.8 24 60 24 60s24-19.2 24-36.7C48 10.4 37.3 0 24 0z" fill="#2BB673"/><circle cx="24" cy="23" r="10" fill="#FFFFFF"/></g>
+          <g transform="translate(376 12)"><path d="M24 0C10.7 0 0 10.4 0 23.3 0 40.8 24 60 24 60s24-19.2 24-36.7C48 10.4 37.3 0 24 0z" fill="#0073C6"/><circle cx="24" cy="23" r="10" fill="#FFFFFF"/></g>
+          <g fill="#0073C6"><circle cx="250" cy="150" r="7"/><circle cx="410" cy="210" r="5" opacity=".5"/><circle cx="90" cy="150" r="5" opacity=".5"/><circle cx="330" cy="290" r="5" opacity=".5"/></g>
+          <g fill="#2BB673"><circle cx="170" cy="60" r="5" opacity=".6"/><circle cx="470" cy="260" r="5" opacity=".6"/></g>
+          <circle cx="250" cy="150" r="16" fill="none" stroke="#0073C6" stroke-width="2" opacity=".35"/>
+        </svg>
+      </div>
+      <div class="float-chip chip-a"><span class="card-icon">{% icon "car" %}</span><span>SMART MOVE FLEET<small>{% t "home.hero.chip_fleet" %}</small></span></div>
+      <div class="float-chip chip-b"><span class="card-icon card-icon--green">{% icon "network" %}</span><span>SMART MOVE MARKETPLACE<small>{% t "home.hero.chip_market" %}</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">{% t "home.pillars.eyebrow" %}</span>
+      <h2>{% t "home.pillars.title" %}</h2>
+      <p class="lead">{% t "home.pillars.lead" %}</p>
+    </div>
+    <div class="grid grid-2 grid-2--gap">
+      <article class="card pillar">
+        <span class="pillar-tag">{% icon "car" %} SMART MOVE FLEET</span>
+        <h3>{% t "home.fleet.title" %}</h3>
+        <p>{% t "home.fleet.body" %}</p>
+        <ul class="checklist">
+          {% for i in "1 2 3"|split %}<li>{% icon "check" %}<span>{% t "home.fleet.point"|add:i %}</span></li>{% endfor %}
+        </ul>
+        <a class="link-arrow pillar-link" href="{% url_for 'fleet' %}">{% t "home.fleet.link" %} {% icon "arrow" %}</a>
+      </article>
+      <article class="card pillar pillar--green">
+        <span class="pillar-tag">{% icon "network" %} SMART MOVE MARKETPLACE</span>
+        <h3>{% t "home.market.title" %}</h3>
+        <p>{% t "home.market.body" %}</p>
+        <ul class="checklist">
+          {% for i in "1 2 3"|split %}<li>{% icon "check" %}<span>{% t "home.market.point"|add:i %}</span></li>{% endfor %}
+        </ul>
+        <a class="link-arrow pillar-link" href="{% url_for 'marketplace' %}">{% t "home.market.link" %} {% icon "arrow" %}</a>
+      </article>
+    </div>
+    <p class="complement">{% icon "route" %} {% t "home.pillars.complement" %}</p>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{% t "home.aud.eyebrow" %}</span>
+      <h2>{% t "home.aud.title" %}</h2>
+    </div>
+    <div class="grid grid-4">
+      <a class="card card--link" href="{% url_for 'app' %}"><span class="card-icon">{% icon "user" %}</span><h3>{% t "home.aud.clients.title" %}</h3><p>{% t "home.aud.clients.body" %}</p><span class="link-arrow">{% t "home.aud.clients.cta" %} {% icon "arrow" %}</span></a>
+      <a class="card card--link" href="{% url_for 'drivers' %}"><span class="card-icon card-icon--green">{% icon "steering" %}</span><h3>{% t "home.aud.drivers.title" %}</h3><p>{% t "home.aud.drivers.body" %}</p><span class="link-arrow">{% t "home.aud.drivers.cta" %} {% icon "arrow" %}</span></a>
+      <a class="card card--link" href="{% url_for 'owners' %}"><span class="card-icon">{% icon "key" %}</span><h3>{% t "home.aud.owners.title" %}</h3><p>{% t "home.aud.owners.body" %}</p><span class="link-arrow">{% t "home.aud.owners.cta" %} {% icon "arrow" %}</span></a>
+      <a class="card card--link" href="{% url_for 'business' %}"><span class="card-icon card-icon--green">{% icon "building" %}</span><h3>{% t "home.aud.business.title" %}</h3><p>{% t "home.aud.business.body" %}</p><span class="link-arrow">{% t "home.aud.business.cta" %} {% icon "arrow" %}</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">{% t "home.services.eyebrow" %}</span>
+      <h2>{% t "home.services.title" %}</h2>
+      <p class="lead">{% t "home.services.lead" %}</p>
+      <a class="btn btn--outline" href="{% url_for 'services' %}">{% t "home.services.cta" %}</a>
+    </div>
+    <div class="grid grid-2">
+      <div class="card"><span class="card-icon">{% icon "users" %}</span><h3>{% t "services.people.title" %}</h3><p>{% t "services.people.short" %}</p></div>
+      <div class="card"><span class="card-icon card-icon--green">{% icon "box" %}</span><h3>{% t "services.parcels.title" %}</h3><p>{% t "services.parcels.short" %}</p></div>
+      <div class="card"><span class="card-icon card-icon--green">{% icon "truck" %}</span><h3>{% t "services.goods.title" %}</h3><p>{% t "services.goods.short" %}</p></div>
+      <div class="card"><span class="card-icon">{% icon "calendar" %}</span><h3>{% t "services.dedicated.title" %}</h3><p>{% t "services.dedicated.short" %}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">{% t "home.how.eyebrow" %}</span>
+      <h2>{% t "home.how.title" %}</h2>
+    </div>
+    <div class="steps">
+      {% for i in "1 2 3"|split %}<div class="step"><h3>{% t "how.clients.step"|add:i|add:".title" %}</h3><p>{% t "how.clients.step"|add:i|add:".body" %}</p></div>{% endfor %}
+    </div>
+    <p class="center mt-l"><a class="link-arrow" href="{% url_for 'how' %}">{% t "home.how.link" %} {% icon "arrow" %}</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <span class="eyebrow eyebrow--green">{% t "home.trust.eyebrow" %}</span>
+      <h2>{% t "home.trust.title" %}</h2>
+      <p class="lead">{% t "home.trust.lead" %}</p>
+      <a class="link-arrow" href="{% url_for 'safety' %}">{% t "home.trust.link" %} {% icon "arrow" %}</a>
+    </div>
+    <div class="trust-list">
+      <div class="trust-item"><span class="card-icon">{% icon "shield" %}</span><div><h3>{% t "safety.p1.title" %}</h3><p>{% t "safety.p1.short" %}</p></div></div>
+      <div class="trust-item"><span class="card-icon card-icon--green">{% icon "gear" %}</span><div><h3>{% t "safety.p2.title" %}</h3><p>{% t "safety.p2.short" %}</p></div></div>
+      <div class="trust-item"><span class="card-icon card-icon--green">{% icon "eye" %}</span><div><h3>{% t "safety.p3.title" %}</h3><p>{% t "safety.p3.short" %}</p></div></div>
+      <div class="trust-item"><span class="card-icon">{% icon "lock" %}</span><div><h3>{% t "safety.p4.title" %}</h3><p>{% t "safety.p4.short" %}</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container split split--reverse">
+    <div class="panel panel--blue">
+      <span class="eyebrow">{% icon "pin" %} Kinshasa</span>
+      <h3>{% t "home.kin.panel_title" %}</h3>
+      <ul class="checklist">
+        {% for i in "1 2 3"|split %}<li>{% icon "check" %}<span>{% t "home.kin.point"|add:i %}</span></li>{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <span class="eyebrow">{% t "home.kin.eyebrow" %}</span>
+      <h2>{% t "home.kin.title" %}</h2>
+      <p class="lead">{% t "home.kin.lead" %}</p>
+      <a class="btn btn--outline" href="{% url_for 'coverage' %}">{% t "home.kin.cta" %}</a>
+    </div>
+  </div>
+</section>
+
+{% if news %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">{% t "nav.news" %}</span><h2>{% t "home.news.title" %}</h2></div>
+    <div class="grid grid-3">{% for a in news %}{% include "partials/news_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% include "partials/cta_app.html" %}
+{% endblock %}

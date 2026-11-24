@@ -1,0 +1,165 @@
+{
+ "faq": [
+  {
+   "category": "general",
+   "question_fr": "Qu'est-ce que SMART MOVE ?",
+   "question_en": "What is SMART MOVE?",
+   "question_ln": "SMART MOVE ezali nini ?",
+   "answer_fr": "SMART MOVE est une entreprise technologique congolaise de mobilité. Elle exploite sa propre flotte de véhicules (SMART MOVE FLEET) et développe une plateforme qui met en relation les clients et des prestataires indépendants disposant de véhicules avec chauffeur (SMART MOVE MARKETPLACE).",
+   "answer_en": "SMART MOVE is a Congolese mobility technology company. It operates its own vehicle fleet (SMART MOVE FLEET) and is building a platform that connects customers with independent providers who have vehicles with drivers (SMART MOVE MARKETPLACE).",
+   "answer_ln": "SMART MOVE ezali entreprise ya technologie ya transport ya Congo. Ezali na mituka na yango moko (SMART MOVE FLEET) mpe ezali kotonga plateforme mpo na kokutanisa ba client na ba partenaire (SMART MOVE MARKETPLACE).",
+   "order": 10
+  },
+  {
+   "category": "general",
+   "question_fr": "SMART MOVE transporte-t-il uniquement en tricycle ?",
+   "question_en": "Does SMART MOVE only use tricycles?",
+   "question_ln": "SMART MOVE esalelaka kaka ba tricycle ?",
+   "answer_fr": "Non. Les tricycles sont notre premier moyen de développement, mais notre plateforme est conçue pour plusieurs catégories de véhicules : motos, voitures, utilitaires, minibus et camions. Elles sont ouvertes progressivement.",
+   "answer_en": "No. Tricycles are our first operational vehicle, but our platform is designed for several vehicle categories: motorbikes, cars, vans, minibuses and trucks. They are opened gradually.",
+   "answer_ln": "Te. Ba tricycle ezali nzela na biso ya liboso, kasi plateforme esalemi mpo na mituka ndenge na ndenge. Ekofungwama mokemoke.",
+   "order": 20
+  },
+  {
+   "category": "general",
+   "question_fr": "Dans quelles villes SMART MOVE est-il disponible ?",
+   "question_en": "Which cities is SMART MOVE available in?",
+   "question_ln": "SMART MOVE ezali na bingumba nini ?",
+   "answer_fr": "Kinshasa est notre premier marché. L'état à jour de notre couverture est indiqué sur la page Tarifs et zones.",
+   "answer_en": "Kinshasa is our first market. The up-to-date status of our coverage is shown on the Pricing and coverage page.",
+   "answer_ln": "Kinshasa ezali zando na biso ya liboso. Tala lokasa Ntalo mpe bisika.",
+   "order": 30
+  },
+  {
+   "category": "clients",
+   "question_fr": "Comment utiliser les services SMART MOVE ?",
+   "question_en": "How can I use SMART MOVE services?",
+   "question_ln": "Ndenge nini nakoki kosalela SMART MOVE ?",
+   "answer_fr": "L'application SMART MOVE n'est pas encore ouverte au public. Inscrivez-vous sur la liste d'attente pour être informé de son lancement dans votre zone. Les entreprises peuvent déjà nous présenter leurs besoins.",
+   "answer_en": "The SMART MOVE app is not yet open to the public. Join the waiting list to be told when it launches in your area. Businesses can already tell us about their needs.",
+   "answer_ln": "Application efungwami naino te. Komikoma na liste ya kozela. Ba entreprise bakoki kolobela biso bamposa na bango sik'oyo.",
+   "order": 40
+  },
+  {
+   "category": "clients",
+   "question_fr": "Comment le prix est-il fixé ?",
+   "question_en": "How is the price set?",
+   "question_ln": "Ntalo esalemaka ndenge nini ?",
+   "answer_fr": "Le prix dépend notamment du service, du type de véhicule et du trajet. Il vous est présenté avant que vous confirmiez la prestation.",
+   "answer_en": "The price depends in particular on the service, the vehicle type and the route. It is shown to you before you confirm the service.",
+   "answer_ln": "Ntalo etali mosala, motindo ya motuka mpe nzela. Emonisamaka liboso ya kondima.",
+   "order": 50
+  },
+  {
+   "category": "drivers",
+   "question_fr": "Faut-il posséder un véhicule pour devenir chauffeur ?",
+   "question_en": "Do I need my own vehicle to become a driver?",
+   "question_ln": "Esengeli kozala na motuka mpo na kokoma chauffeur ?",
+   "answer_fr": "Non. Vous pouvez postuler pour conduire les véhicules de SMART MOVE FLEET. Si vous possédez un véhicule avec chauffeur, consultez plutôt la page dédiée aux propriétaires.",
+   "answer_en": "No. You can apply to drive SMART MOVE FLEET vehicles. If you own a vehicle with a driver, see the page for vehicle owners instead.",
+   "answer_ln": "Te. Okoki kosenga kotambwisa mituka ya SMART MOVE FLEET. Soki ozali na motuka, tala lokasa ya bankolo ya mituka.",
+   "order": 60
+  },
+  {
+   "category": "drivers",
+   "question_fr": "Combien de temps faut-il pour avoir une réponse ?",
+   "question_en": "How long does it take to get an answer?",
+   "question_ln": "Ntango boni mpo na kozwa eyano ?",
+   "answer_fr": "Chaque candidature est examinée par notre équipe. Si votre profil correspond à nos besoins actuels, nous vous contactons pour un entretien.",
+   "answer_en": "Every application is reviewed by our team. If your profile matches our current needs, we will contact you for an interview.",
+   "answer_ln": "Ekipi na biso etalaka esengi nyonso. Soki profil na yo ekokani, tokobenga yo.",
+   "order": 70
+  },
+  {
+   "category": "owners",
+   "question_fr": "Puis-je louer mon véhicule sans chauffeur ?",
+   "question_en": "Can I rent out my vehicle without a driver?",
+   "question_ln": "Nakoki kopesa motuka na ngai soki chauffeur azali te ?",
+   "answer_fr": "Non. SMART MOVE MARKETPLACE accepte uniquement des véhicules proposés avec leur chauffeur.",
+   "answer_en": "No. SMART MOVE MARKETPLACE only accepts vehicles offered with their driver.",
+   "answer_ln": "Te. SMART MOVE MARKETPLACE endimaka kaka mituka na chauffeur na yango.",
+   "order": 80
+  },
+  {
+   "category": "owners",
+   "question_fr": "Quelles sont les conditions financières du partenariat ?",
+   "question_en": "What are the financial terms of the partnership?",
+   "question_ln": "Makambo ya mbongo ya boyokani ezali ndenge nini ?",
+   "answer_fr": "Les conditions du partenariat vous sont présentées par écrit lors de l'étude de votre dossier, avant tout engagement.",
+   "answer_en": "Partnership terms are given to you in writing while your file is reviewed, before any commitment.",
+   "answer_ln": "Mibeko ya boyokani epesamaka na yo na makomi liboso ya kondima.",
+   "order": 90
+  },
+  {
+   "category": "business",
+   "question_fr": "Proposez-vous des contrats pour les entreprises ?",
+   "question_en": "Do you offer business contracts?",
+   "question_ln": "Bozali na ba contrat mpo na ba entreprise ?",
+   "answer_fr": "Nous étudions chaque besoin d'entreprise et adressons une proposition écrite adaptée. Décrivez votre besoin sur la page Solutions pour entreprises.",
+   "answer_en": "We study each business need and send a tailored written proposal. Describe your need on the Business solutions page.",
+   "answer_ln": "Totalaka mposa ya entreprise moko na moko mpe totindaka likanisi na makomi.",
+   "order": 100
+  },
+  {
+   "category": "safety",
+   "question_fr": "Comment signaler un problème ?",
+   "question_en": "How do I report a problem?",
+   "question_ln": "Ndenge nini koyebisa likama ?",
+   "answer_fr": "Utilisez le formulaire de contact en choisissant le sujet le plus proche. Notre équipe examine chaque signalement.",
+   "answer_en": "Use the contact form and choose the closest subject. Our team reviews every report.",
+   "answer_ln": "Salela formulaire ya contact. Ekipi na biso etalaka likambo nyonso.",
+   "order": 110
+  },
+  {
+   "category": "safety",
+   "question_fr": "Que faites-vous de mes données personnelles ?",
+   "question_en": "What do you do with my personal data?",
+   "question_ln": "Bosalelaka basango na ngai ndenge nini ?",
+   "answer_fr": "Nous utilisons vos informations uniquement pour traiter votre demande. Les documents envoyés avec une candidature sont stockés de manière protégée et consultés seulement par les personnes habilitées. Voir notre politique de confidentialité.",
+   "answer_en": "We only use your information to process your request. Documents sent with an application are stored securely and only viewed by authorised staff. See our privacy policy.",
+   "answer_ln": "Tosalelaka basango na yo kaka mpo na esengi na yo. Mikanda ebatelamaka malamu.",
+   "order": 120
+  }
+ ],
+ "legal": [
+  {
+   "key": "mentions",
+   "title_fr": "Mentions légales",
+   "title_en": "Legal notice",
+   "body_fr": "## Éditeur du site\nDénomination sociale : **[À COMPLÉTER PAR SMART MOVE]**\nForme juridique : **[À COMPLÉTER PAR SMART MOVE]**\nRCCM : **[À COMPLÉTER PAR SMART MOVE]**\nIdentification nationale : **[À COMPLÉTER PAR SMART MOVE]**\nSiège : **[À COMPLÉTER PAR SMART MOVE]**, Kinshasa, République démocratique du Congo\n\n## Directeur de la publication\n**[À COMPLÉTER PAR SMART MOVE]**\n\n## Hébergement\nHébergeur : **[À COMPLÉTER PAR SMART MOVE]**\n\n## Propriété intellectuelle\nLa marque SMART MOVE, son logo et sa signature MOBILITY MADE SMART, ainsi que les contenus de ce site, sont protégés. Toute reproduction sans autorisation écrite est interdite.\n\n## Contact\nPour toute question, utilisez la page Contact.",
+   "body_en": "## Publisher\nCompany name: **[À COMPLÉTER PAR SMART MOVE]**\nLegal form: **[À COMPLÉTER PAR SMART MOVE]**\nTrade register (RCCM): **[À COMPLÉTER PAR SMART MOVE]**\nNational ID: **[À COMPLÉTER PAR SMART MOVE]**\nRegistered office: **[À COMPLÉTER PAR SMART MOVE]**, Kinshasa, Democratic Republic of the Congo\n\n## Publication director\n**[À COMPLÉTER PAR SMART MOVE]**\n\n## Hosting\nHosting provider: **[À COMPLÉTER PAR SMART MOVE]**\n\n## Intellectual property\nThe SMART MOVE brand, logo and MOBILITY MADE SMART signature, and the content of this website, are protected. Any reproduction without written permission is prohibited.\n\n## Contact\nFor any question, please use the Contact page."
+  },
+  {
+   "key": "privacy",
+   "title_fr": "Politique de confidentialité",
+   "title_en": "Privacy policy",
+   "body_fr": "## Données collectées\nCe site collecte uniquement les informations que vous saisissez dans nos formulaires (nom, téléphone, e-mail, informations liées à votre demande) et, le cas échéant, les documents que vous choisissez de joindre.\n\n## Utilisation\nCes informations servent uniquement à traiter votre demande et à vous recontacter. Elles ne sont ni vendues ni cédées.\n\n## Protection\n- Les documents joints sont stockés hors de l'espace public du site et ne sont accessibles qu'aux membres habilités de l'équipe.\n- Les adresses IP ne sont pas conservées en clair : seule une empreinte non réversible est utilisée pour lutter contre les abus.\n- Les images envoyées sont nettoyées de leurs métadonnées (dont la position GPS du téléphone).\n\n## Durée de conservation\n**[À COMPLÉTER PAR SMART MOVE]** (durée à fixer par SMART MOVE, avec avis juridique).\n\n## Vos droits\nVous pouvez demander l'accès, la rectification ou la suppression de vos informations via la page Contact. Responsable du traitement : **[À COMPLÉTER PAR SMART MOVE]**.",
+   "body_en": "## Data collected\nThis website only collects the information you enter in our forms (name, phone, email, details of your request) and any documents you choose to attach.\n\n## Use\nThis information is only used to process your request and contact you. It is never sold or transferred.\n\n## Protection\n- Attached documents are stored outside the public area of the website and only accessible to authorised team members.\n- IP addresses are not stored in clear: only a non-reversible fingerprint is used to prevent abuse.\n- Uploaded images are stripped of their metadata (including phone GPS location).\n\n## Retention\n**[À COMPLÉTER PAR SMART MOVE]** (period to be set by SMART MOVE, with legal advice).\n\n## Your rights\nYou can ask to access, correct or delete your information via the Contact page. Data controller: **[À COMPLÉTER PAR SMART MOVE]**."
+  },
+  {
+   "key": "cookies",
+   "title_fr": "Cookies",
+   "title_en": "Cookies",
+   "body_fr": "## Cookies utilisés\nCe site utilise uniquement des cookies techniques nécessaires à son fonctionnement :\n- **sm_lang** : mémorise la langue choisie (1 an) ;\n- **csrftoken** : protège les formulaires contre les envois frauduleux.\n\nAucun cookie publicitaire ni de mesure d'audience n'est utilisé à ce jour. Si un outil de mesure d'audience est ajouté, cette page sera mise à jour et votre accord sera demandé lorsque la réglementation l'exige.",
+   "body_en": "## Cookies used\nThis website only uses technical cookies required for it to work:\n- **sm_lang**: remembers your chosen language (1 year);\n- **csrftoken**: protects forms against fraudulent submissions.\n\nNo advertising or audience measurement cookies are used at this time. If an analytics tool is added, this page will be updated and your consent requested where required by law."
+  },
+  {
+   "key": "terms",
+   "title_fr": "Conditions d'utilisation du site",
+   "title_en": "Website terms of use",
+   "body_fr": "## Objet\nCe site présente SMART MOVE, ses activités et ses services, et permet d'adresser des demandes à l'entreprise.\n\n## Informations publiées\nSMART MOVE veille à l'exactitude des informations publiées. Les services, zones et fonctionnalités évoluent progressivement : leur disponibilité effective est indiquée sur la page Tarifs et zones.\n\n## Formulaires\nL'envoi d'un formulaire ne vaut ni contrat de travail, ni contrat de partenariat, ni commande de prestation.\n\n## Services de transport\nLes conditions d'utilisation des services de transport (application) font l'objet de conditions distinctes, présentées avant toute utilisation.\n\n## Droit applicable\nDroit de la République démocratique du Congo. **[À COMPLÉTER PAR SMART MOVE]**",
+   "body_en": "## Purpose\nThis website presents SMART MOVE, its activities and services, and lets visitors send requests to the company.\n\n## Published information\nSMART MOVE takes care to ensure published information is accurate. Services, areas and features are rolled out gradually: their actual availability is shown on the Pricing and coverage page.\n\n## Forms\nSubmitting a form does not constitute an employment contract, a partnership agreement or an order for a service.\n\n## Transport services\nTerms for using the transport services (app) are set out separately and presented before any use.\n\n## Governing law\nLaw of the Democratic Republic of the Congo. **[À COMPLÉTER PAR SMART MOVE]**"
+  }
+ ],
+ "zones": [
+  {
+   "name": "Kinshasa",
+   "status": "launching",
+   "order": 1,
+   "is_published": true,
+   "note_fr": "Déploiement progressif : les services ouvrent commune par commune.",
+   "note_en": "Gradual roll-out: services are opening municipality by municipality.",
+   "note_ln": "Ebandeli mokemoke : misala efungwamaka commune na commune."
+  }
+ ]
+}

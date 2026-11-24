@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+{% include "partials/page_hero.html" with p="legal.hero" %}
+<section class="section"><div class="container"><div class="grid grid-2">
+{% for lp in legal_pages %}<a class="card card--link" href="{% url_for 'legal' lp.key %}"><span class="card-icon">{% icon "doc" %}</span><h3>{% field lp "title" %}</h3><span class="link-arrow">{% t "legal.read" %} {% icon "arrow" %}</span></a>{% endfor %}
+</div></div></section>
+{% endblock %}
