@@ -8,15 +8,17 @@ Site institutionnel et commercial de SMART MOVE — **MOBILITY MADE SMART**.
 
 ## Démarrer
 
+Guide pas à pas : [docs/08_TESTER_EN_LOCAL.md](docs/08_TESTER_EN_LOCAL.md). En bref :
+
 ```bash
 cd website
-pip install -r requirements.txt
-echo SM_DEBUG=1 > .env
-python manage.py migrate && python manage.py load_site_content && python manage.py setup_roles
-python manage.py createsuperuser
-python manage.py runserver        # site : http://127.0.0.1:8000  ·  administration : /gestion/
-python manage.py test tests       # 32 tests
+./scripts/demarrer.sh --demo        # macOS / Linux
+.\scripts\demarrer.ps1 -Demo         # Windows PowerShell
 ```
+
+Le script installe ce qu'il faut, prépare la base, demande la création du compte administrateur, puis lance le site : http://127.0.0.1:8000 (administration : `/gestion/`). L'option démo ajoute des données fictives marquées [DÉMO].
+
+Tests : `python manage.py test tests` (34 tests).
 
 ## Documentation
 
@@ -29,6 +31,7 @@ python manage.py test tests       # 32 tests
 | [docs/05_DECISIONS_EN_ATTENTE.md](docs/05_DECISIONS_EN_ATTENTE.md) | Décisions qui attendent le fondateur |
 | [docs/06_EXPLOITATION.md](docs/06_EXPLOITATION.md) | Installation, mise en ligne, sauvegardes, guide de l'équipe |
 | [docs/07_RESEAUX_SOCIAUX.md](docs/07_RESEAUX_SOCIAUX.md) | Guide des réseaux sociaux : comptes, rôles, ligne éditoriale, liens suivis, réponses types, crise |
+| [docs/08_TESTER_EN_LOCAL.md](docs/08_TESTER_EN_LOCAL.md) | Installer et tester le site sur votre ordinateur, parcours de test |
 | [docs/SUIVI.md](docs/SUIVI.md) | Comptes rendus d'étape |
 | [ci/website.yml](ci/website.yml) | Intégration continue proposée (à activer dans le dépôt dédié) |
 
@@ -41,4 +44,5 @@ python manage.py test tests       # 32 tests
 | `import_texts fichier.csv` | Importe des traductions relues (format de l'export de l'administration) |
 | `texts_status` | Avancement des traductions par langue |
 | `setup_roles` | Crée les rôles Éditeur du site, Recrutement et Commercial |
+| `load_demo_data [--remove]` | Données de démonstration [DÉMO] (développement uniquement) |
 | `generate_share_images` | Régénère les images de partage des réseaux sociaux (après une modification des titres) |

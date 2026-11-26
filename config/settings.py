@@ -15,7 +15,13 @@ def _load_dotenv(path):
     """Lit un fichier .env simple (CLE=valeur) sans dépendance supplémentaire."""
     if not path.exists():
         return
-    for line in path.read_text(encoding="utf-8").splitlines():
+    raw = path.read_bytes()
+    # Windows PowerShell 5 écrit « echo X > .env » en UTF-16 : on accepte les deux.
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        text = raw.decode("utf-16")
+    else:
+        text = raw.decode("utf-8-sig", errors="replace")
+    for line in text.splitlines():
         line = line.strip()
         if line and not line.startswith("#") and "=" in line:
             key, value = line.split("=", 1)

@@ -350,3 +350,25 @@ class SocialAndOriginTests(Base):
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, "/ln/devenir-chauffeur/?utm_source=tiktok&amp;utm_medium=paid&amp;utm_campaign=chauffeurs-dec")
         self.assertNotContains(r, "Candidatures chauffeurs :")  # le rôle Commercial ne voit pas le recrutement
+
+
+class LocalSetupTests(TestCase):
+    """Démarrage local : fichier .env écrit par Windows PowerShell, données de démonstration."""
+
+    def test_env_file_in_utf16_is_read(self):
+        import os
+
+        from config.settings import _load_dotenv
+
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / ".env"
+            path.write_bytes("SM_TEST_UTF16=oui\r\n".encode("utf-16"))  # ce que fait « echo … > .env » sous PowerShell 5
+            os.environ.pop("SM_TEST_UTF16", None)
+            _load_dotenv(path)
+            self.assertEqual(os.environ.pop("SM_TEST_UTF16"), "oui")
+
+    def test_demo_data_refused_outside_development(self):
+        from django.core.management.base import CommandError
+
+        with self.assertRaises(CommandError):  # les tests tournent avec DEBUG=False
+            call_command("load_demo_data", stdout=io.StringIO())
