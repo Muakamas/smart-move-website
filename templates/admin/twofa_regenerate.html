@@ -1,0 +1,7 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<div id="content-main" class="sm-2fa">
+  <p>Vos anciens codes de secours seront annulés et remplacés par 10 nouveaux codes.</p>
+  <form method="post">{% csrf_token %}<p><input type="submit" class="default" value="Générer de nouveaux codes"></p></form>
+</div>
+{% endblock %}

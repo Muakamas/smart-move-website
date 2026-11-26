@@ -5,7 +5,7 @@ from django.views.static import serve
 
 from candidatures.stats import origin_view
 from candidatures.views import download_document
-from vitrine import views
+from vitrine import twofa, views
 from vitrine.i18n import LANGUAGES, ROUTES
 
 handler404 = "vitrine.views.not_found"
@@ -19,6 +19,8 @@ urlpatterns = [
     path("robots.txt", views.robots),
     path("sitemap.xml", views.sitemap),
     path(f"{settings.ADMIN_PATH}documents/<int:pk>/", download_document, name="private-document"),
+    path(f"{settings.ADMIN_PATH}double-authentification/", twofa.two_factor_view, name="admin-2fa"),
+    path(f"{settings.ADMIN_PATH}codes-de-secours/", twofa.backup_codes_view, name="admin-backup-codes"),
     path(f"{settings.ADMIN_PATH}origine-des-demandes/", admin.site.admin_view(origin_view), name="admin-origin"),
     path(settings.ADMIN_PATH, admin.site.urls),
 ]

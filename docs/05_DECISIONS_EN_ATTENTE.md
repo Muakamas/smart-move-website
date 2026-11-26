@@ -25,14 +25,14 @@ Le site fonctionne **sans** ces décisions : chaque point est remplacé par un t
 | D-12 | Adresses des pages en lingala (aujourd'hui identiques au français) | Les garder : plus simples à partager |
 | D-13 | **Relecture du lingala** par des locuteurs de Kinshasa (599 textes, tous marqués « à relire ») et de l'anglais | Export CSV depuis l'administration, relecture d'environ 3 heures à deux, puis import |
 | D-14 | Mesure d'audience | Outil sans cookie et respectueux de la vie privée (Plausible, Umami auto-hébergé) |
-| D-15 | Hébergement (voir 02 §6) | Petit serveur virtuel, environ 5 à 10 USD par mois |
+| D-15 | Hébergement (voir 02 §6) | Petit serveur virtuel Ubuntu 24.04, environ 5 à 10 USD par mois ; kit d'installation prêt ([09](09_MISE_EN_LIGNE.md)) |
 | D-16 | Réseaux sociaux : plateformes, noms, organisation, budget | Voir les décisions RS-01 à RS-09 de [07_RESEAUX_SOCIAUX.md](07_RESEAUX_SOCIAUX.md#12-décisions-du-fondateur) |
 
 ## C. Sécurité et exploitation
 
 | # | Décision | Suggestion |
 |---|---|---|
-| D-17 | Double authentification pour l'administration | Oui, avant la mise en ligne (ajout de `django-otp`) |
+| D-17 | Double authentification pour l'administration | **Fait** : obligatoire en production (application d'authentification et codes de secours) |
 | D-18 | Personnes ayant accès aux documents des candidats (rôle Recrutement) | Deux personnes au plus |
 | D-19 | Destinataires des avis internes par e-mail et fournisseur d'envoi (SMTP) | Une adresse partagée `recrutement@` et une adresse `commercial@` |
 

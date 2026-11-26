@@ -372,3 +372,94 @@ class LocalSetupTests(TestCase):
 
         with self.assertRaises(CommandError):  # les tests tournent avec DEBUG=False
             call_command("load_demo_data", stdout=io.StringIO())
+
+
+@override_settings(REQUIRE_2FA=True)
+class TwoFactorTests(Base):
+    def setUp(self):
+        super().setUp()
+        self.user = User.objects.create_superuser("chef", "c@example.invalid", "Mot de passe test 1!")
+        self.client.force_login(self.user)
+        self.admin = f"/{settings.ADMIN_PATH}"
+        self.url = f"{self.admin}double-authentification/"
+
+    def current_code(self, device):
+        from django_otp.oath import TOTP
+
+        totp = TOTP(device.bin_key, device.step, device.t0, device.digits, device.drift)
+        totp.time = time.time()
+        return f"{totp.token():06d}"
+
+    def test_admin_requires_second_factor(self):
+        r = self.client.get(self.admin)
+        self.assertEqual(r.status_code, 302)
+        self.assertTrue(r["Location"].startswith(self.url))
+        # Les documents privés sont aussi derrière le second facteur.
+        self.assertEqual(self.client.get(f"{self.admin}documents/1/").status_code, 302)
+        self.assertEqual(self.client.get(f"{self.admin}origine-des-demandes/").status_code, 302)
+
+    def test_enrollment_then_backup_code(self):
+        from django_otp.plugins.otp_totp.models import TOTPDevice
+
+        r = self.client.get(self.url)
+        self.assertContains(r, "<svg")  # QR code
+        device = TOTPDevice.objects.get(user=self.user)
+        self.assertFalse(device.confirmed)
+        r = self.client.post(self.url, {"code": "000000"})
+        self.assertContains(r, "Code incorrect")
+        device.refresh_from_db()
+        self.assertGreater(device.throttling_failure_count, 0)  # anti-essais en série de django-otp
+        device.throttle_reset()
+        r = self.client.post(self.url, {"code": self.current_code(device)})
+        self.assertContains(r, "Vos codes de secours")
+        codes = re.findall(r"<code>(\d{8})</code>", r.content.decode())
+        self.assertEqual(len(codes), 10)
+        self.assertEqual(self.client.get(self.admin).status_code, 200)
+
+        # Nouvelle session : vérification demandée ; un code de secours marche une seule fois.
+        self.client.logout()
+        self.client.force_login(self.user)
+        self.assertContains(self.client.get(self.url), "Code de vérification")
+        r = self.client.post(self.url, {"code": codes[0], "next": self.admin})
+        self.assertRedirects(r, self.admin, fetch_redirect_response=False)
+        self.client.logout()
+        self.client.force_login(self.user)
+        r = self.client.post(self.url, {"code": codes[0]})
+        self.assertContains(r, "Code incorrect")
+
+    def test_next_parameter_cannot_redirect_elsewhere(self):
+        from django_otp.plugins.otp_totp.models import TOTPDevice
+
+        self.client.get(self.url)
+        device = TOTPDevice.objects.get(user=self.user)
+        r = self.client.post(self.url, {"code": self.current_code(device), "next": "https://pirate.example/"})
+        self.assertNotContains(r, "pirate.example")
+
+    def test_reset_command(self):
+        from django_otp.plugins.otp_totp.models import TOTPDevice
+
+        self.client.get(self.url)
+        call_command("reset_2fa", "chef", stdout=io.StringIO())
+        self.assertFalse(TOTPDevice.objects.filter(user=self.user).exists())
+
+    def test_public_site_unaffected(self):
+        self.assertEqual(self.client.get("/fr/").status_code, 200)
+
+
+@override_settings(PREVIEW_PASSWORD="motdepasse-preprod")
+class PreviewTests(Base):
+    def auth(self, user, pwd):
+        import base64
+
+        return {"HTTP_AUTHORIZATION": "Basic " + base64.b64encode(f"{user}:{pwd}".encode()).decode()}
+
+    def test_site_is_locked_and_not_indexed(self):
+        r = self.client.get("/fr/")
+        self.assertEqual(r.status_code, 401)
+        self.assertIn("Basic", r["WWW-Authenticate"])
+        self.assertEqual(self.client.get("/fr/", **self.auth("smartmove", "faux")).status_code, 401)
+        r = self.client.get("/fr/", **self.auth("smartmove", "motdepasse-preprod"))
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r["X-Robots-Tag"], "noindex, nofollow")
+        robots = self.client.get("/robots.txt").content.decode()
+        self.assertIn("Disallow: /\n", robots)

@@ -1,0 +1,10 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content %}
+<div id="content-main" class="sm-2fa">
+  <p class="errornote">Notez ou imprimez ces codes <strong>maintenant</strong> et rangez-les en lieu sûr : ils ne seront plus jamais affichés. Chacun permet une connexion si votre téléphone n'est pas disponible.</p>
+  <ul class="sm-codes">{% for c in codes %}<li><code>{{ c }}</code></li>{% endfor %}</ul>
+  <p><a class="button default" href="{{ next }}">J'ai noté mes codes, continuer</a></p>
+</div>
+{% endblock %}

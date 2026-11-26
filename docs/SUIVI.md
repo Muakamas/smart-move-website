@@ -42,3 +42,21 @@ Décisions RS-01 à RS-09. Création et sécurisation des comptes. Modèles Canv
 
 ### Point d'attention
 La base locale de développement a été mise à jour. Sur une base déjà en service, les pages Cookies et Confidentialité devraient être mises à jour à la main dans l'administration, car le contenu de départ n'écrase jamais les modifications. Aucune base n'est encore en service.
+
+## Étape 3 — 26 novembre 2026 : préparation de la mise en ligne
+
+### Réalisé
+- **Double authentification** obligatoire pour l'administration en production : enrôlement par QR code, 10 codes de secours, protection contre les essais en série, commande `reset_2fa` réservée au serveur. Elle protège aussi les documents des candidats et la page Origine des demandes.
+- **Mode préproduction** : tout le site derrière un mot de passe, interdit d'indexation (en-tête `X-Robots-Tag` et `robots.txt`). Il se coupe d'une commande au moment de l'ouverture au public.
+- **Kit serveur** (`deploy/`) pour Ubuntu 24.04 : installation complète (pare-feu, mises à jour de sécurité automatiques, utilisateur dédié, Gunicorn, Caddy avec HTTPS automatique, sauvegardes quotidiennes), mise à jour, changement de domaine, préproduction marche/arrêt. Seul le dossier `website` est copié sur le serveur.
+- **Démarrage local** : script en une commande, données de démonstration, lecture du fichier `.env` écrit par Windows PowerShell.
+- Guides : [08_TESTER_EN_LOCAL.md](08_TESTER_EN_LOCAL.md), [09_MISE_EN_LIGNE.md](09_MISE_EN_LIGNE.md). 40 tests automatisés.
+
+### Vérifié
+Configuration de production sous Gunicorn : redirection HTTPS, refus d'un domaine inconnu, préproduction, cookies sécurisés, HSTS, fichiers statiques empreintés, `check --deploy` sans erreur. Double authentification complète testée dans un navigateur.
+
+### Non vérifié
+Les scripts serveur n'ont pas été exécutés sur un vrai VPS (pas de serveur ni de Caddy disponibles ici) : seulement relus et contrôlés en syntaxe. Première installation de préférence avec mon appui.
+
+### Décisions
+Hébergeur et commande du VPS (D-15). Domaine (D-05). Mentions légales en cours (D-02, D-03) : le site reste en préproduction tant qu'elles ne sont pas finalisées.

@@ -1,0 +1,15 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content %}
+<div id="content-main" class="sm-2fa">
+  <p>Saisissez le code à six chiffres affiché dans votre application d'authentification.</p>
+  {% if error %}<p class="errornote">{{ error }}</p>{% endif %}
+  <form method="post">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <p><input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="8" required autofocus class="sm-code"></p>
+    <p><input type="submit" class="default" value="Valider"></p>
+  </form>
+  <p class="help">Téléphone perdu ou indisponible ? Saisissez l'un de vos <strong>codes de secours</strong> à huit chiffres (chacun ne fonctionne qu'une fois). Sans code de secours, demandez au fondateur de réinitialiser votre double authentification.</p>
+</div>
+{% endblock %}

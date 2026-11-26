@@ -18,7 +18,7 @@ cd website
 
 Le script installe ce qu'il faut, prépare la base, demande la création du compte administrateur, puis lance le site : http://127.0.0.1:8000 (administration : `/gestion/`). L'option démo ajoute des données fictives marquées [DÉMO].
 
-Tests : `python manage.py test tests` (34 tests).
+Tests : `python manage.py test tests` (40 tests).
 
 ## Documentation
 
@@ -32,6 +32,7 @@ Tests : `python manage.py test tests` (34 tests).
 | [docs/06_EXPLOITATION.md](docs/06_EXPLOITATION.md) | Installation, mise en ligne, sauvegardes, guide de l'équipe |
 | [docs/07_RESEAUX_SOCIAUX.md](docs/07_RESEAUX_SOCIAUX.md) | Guide des réseaux sociaux : comptes, rôles, ligne éditoriale, liens suivis, réponses types, crise |
 | [docs/08_TESTER_EN_LOCAL.md](docs/08_TESTER_EN_LOCAL.md) | Installer et tester le site sur votre ordinateur, parcours de test |
+| [docs/09_MISE_EN_LIGNE.md](docs/09_MISE_EN_LIGNE.md) | Mettre le site en ligne sur un VPS : préproduction, domaine, ouverture au public |
 | [docs/SUIVI.md](docs/SUIVI.md) | Comptes rendus d'étape |
 | [ci/website.yml](ci/website.yml) | Intégration continue proposée (à activer dans le dépôt dédié) |
 
@@ -45,4 +46,9 @@ Tests : `python manage.py test tests` (34 tests).
 | `texts_status` | Avancement des traductions par langue |
 | `setup_roles` | Crée les rôles Éditeur du site, Recrutement et Commercial |
 | `load_demo_data [--remove]` | Données de démonstration [DÉMO] (développement uniquement) |
+| `reset_2fa IDENTIFIANT` | Réinitialise la double authentification d'un membre (téléphone et codes perdus) |
 | `generate_share_images` | Régénère les images de partage des réseaux sociaux (après une modification des titres) |
+
+## Mise en ligne
+
+Scripts serveur dans [deploy/](deploy/) (Ubuntu 24.04) : `installer-serveur.sh`, `mettre-a-jour.sh`, `changer-domaine.sh`, `preproduction.sh on|off`. Guide : [docs/09_MISE_EN_LIGNE.md](docs/09_MISE_EN_LIGNE.md).

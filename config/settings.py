@@ -69,6 +69,13 @@ IP_SALT = _env("IP_SALT") or SECRET_KEY
 ALLOWED_HOSTS = _env_list("ALLOWED_HOSTS", "localhost,127.0.0.1" if DEBUG else "")
 CSRF_TRUSTED_ORIGINS = _env_list("CSRF_TRUSTED_ORIGINS")
 
+# Préproduction : tout le site derrière un mot de passe, non indexé (vide = site public).
+PREVIEW_PASSWORD = _env("PREVIEW_PASSWORD", "")
+
+# Double authentification obligatoire pour l'administration (activée par défaut hors développement).
+REQUIRE_2FA = _env_bool("REQUIRE_2FA", not DEBUG)
+OTP_TOTP_ISSUER = "SMART MOVE"
+
 # Adresse de l'administration : non devinable, configurable par serveur.
 ADMIN_PATH = _env("ADMIN_PATH", "gestion/").strip("/") + "/"
 
@@ -80,6 +87,9 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.sitemaps",
+    "django_otp",
+    "django_otp.plugins.otp_totp",
+    "django_otp.plugins.otp_static",
     "vitrine.apps.VitrineConfig",
     "candidatures.apps.CandidaturesConfig",
 ]
@@ -87,10 +97,13 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "vitrine.middleware.SecurityHeadersMiddleware",
+    "vitrine.preview.PreviewGateMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django_otp.middleware.OTPMiddleware",
+    "vitrine.twofa.RequireTwoFactorMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "vitrine.middleware.SiteLanguageMiddleware",
@@ -167,7 +180,7 @@ STORAGES = {
 
 # Médias publics (images des actualités) : servis par le serveur web.
 MEDIA_URL = "/media/"
-MEDIA_ROOT = DATA_DIR / "media"
+MEDIA_ROOT = Path(_env("MEDIA_ROOT", str(DATA_DIR / "media")))
 # Documents des candidats : JAMAIS servis directement. Lecture uniquement par
 # l'administration, après contrôle des droits (candidatures/views.py).
 PRIVATE_MEDIA_ROOT = DATA_DIR / "private"

@@ -96,7 +96,7 @@ Depuis le dossier `website`, en remplaçant `PY` par `.venv\Scripts\python` (Win
 
 | Besoin | Commande |
 |---|---|
-| Lancer les tests automatiques (34) | `PY manage.py test tests` |
+| Lancer les tests automatiques (40) | `PY manage.py test tests` |
 | Retirer les données de démonstration | `PY manage.py load_demo_data --remove` |
 | Avancement des traductions | `PY manage.py texts_status` |
 | Créer un autre administrateur | `PY manage.py createsuperuser` |
