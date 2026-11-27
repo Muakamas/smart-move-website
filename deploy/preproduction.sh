@@ -4,6 +4,7 @@
 #   sudo bash preproduction.sh off   # site ouvert au public
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
+# shellcheck source=lib.sh
 . "$HERE/lib.sh"
 need_root
 case ${1:-} in

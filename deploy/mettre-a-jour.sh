@@ -3,6 +3,7 @@
 #   sudo bash mettre-a-jour.sh
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
+# shellcheck source=lib.sh
 . "$HERE/lib.sh"
 need_root
 info "Sauvegarde avant mise à jour"; /etc/cron.daily/$APP-sauvegarde

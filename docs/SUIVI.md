@@ -60,3 +60,14 @@ Les scripts serveur n'ont pas été exécutés sur un vrai VPS (pas de serveur n
 
 ### Décisions
 Hébergeur et commande du VPS (D-15). Domaine (D-05). Mentions légales en cours (D-02, D-03) : le site reste en préproduction tant qu'elles ne sont pas finalisées.
+
+## Étape 4 — 27 novembre 2026 : dépôt dédié
+
+### Réalisé
+- Le site a son **propre dépôt** (`smart-move-website`), avec tout son historique de création. Il ne dépend plus en rien du dépôt de la plateforme et peut être hébergé ailleurs que l'application.
+- Scripts serveur adaptés : clé de déploiement propre au dépôt du site, **migration automatique** d'un serveur installé depuis l'ancien dépôt (rien n'est perdu), domaine conservé lors d'une réinstallation.
+- **Intégration continue** active : tests, migrations, ShellCheck sur les scripts serveur, recherche de secrets.
+- Charte graphique copiée dans `docs/CHARTE_GRAPHIQUE.md` ; guides 08 et 09 mis à jour.
+
+### Reste à faire
+Retirer le dossier `website/` de la branche de travail du dépôt de la plateforme, une fois le nouveau dépôt vérifié par le fondateur.

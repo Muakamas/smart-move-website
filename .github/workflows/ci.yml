@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    env:
+      SM_DEBUG: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"   # version d'Ubuntu 24.04, celle du serveur
+      - run: pip install -r requirements.txt
+      - name: Migrations à jour
+        run: python manage.py makemigrations --check --dry-run
+      - name: Tests du site
+        run: python manage.py test tests
+      - name: Scripts serveur (ShellCheck)
+        run: shellcheck -x -P SCRIPTDIR -S warning deploy/*.sh scripts/demarrer.sh
+      - name: Aucun secret dans le dépôt
+        run: |
+          if grep -rEn --exclude-dir=.git -e 'AKIA[0-9A-Z]{16}' -e '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----' \
+            -e '(api[_-]?key|secret|password|token)[[:space:]]*[:=][[:space:]]*["'"'"'][A-Za-z0-9/+_-]{16,}' . ; then
+            echo "Secret probable détecté."; exit 1
+          fi

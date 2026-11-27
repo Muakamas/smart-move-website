@@ -11,44 +11,42 @@ Durée : environ 10 minutes la première fois, puis quelques secondes. Le site t
 
 Ce sont les mêmes prérequis que pour la plateforme. Si vous l'avez déjà installée sur votre ordinateur, vous avez tout ce qu'il faut.
 
-## 2. Récupérer le code
+## 2. Récupérer le code (une seule fois)
 
-Si vous avez déjà le dépôt `smart-move-platform` sur votre ordinateur, placez-vous dedans et lancez :
+Ouvrez PowerShell **normalement** (pas en administrateur), puis tapez une commande à la fois :
 
 ```
-git fetch origin
-git checkout claude/pensive-shannon-7w1kb9
+cd $HOME\Documents
+git clone https://github.com/Muakamas/smart-move-website.git
+cd smart-move-website
+```
+
+Le dépôt est privé : GitHub peut vous demander de vous connecter.
+
+**Les fois suivantes**, pour récupérer la dernière version :
+```
+cd $HOME\Documents\smart-move-website
 git pull
-```
-
-Sinon, clonez-le d'abord :
-
-```
-git clone https://github.com/Muakamas/smart-move-platform.git
-cd smart-move-platform
-git checkout claude/pensive-shannon-7w1kb9
 ```
 
 ## 3. Lancer le site (une commande)
 
-Depuis le dossier `smart-move-platform` :
+Depuis le dossier `smart-move-website` :
 
 **Windows (PowerShell)**
 ```
-cd website
 .\scripts\demarrer.ps1 -Demo
 ```
 Si Windows refuse d'exécuter le script (« l'exécution de scripts est désactivée »), lancez une seule fois `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, puis recommencez.
 
 **macOS / Linux**
 ```
-cd website
 ./scripts/demarrer.sh --demo
 ```
 
 Le script installe ce qu'il faut (la première fois seulement), prépare la base et le contenu, puis **vous demande de créer votre compte administrateur** : un identifiant, un e-mail et un mot de passe d'**au moins 12 caractères**. Le mot de passe ne s'affiche pas pendant la saisie, c'est normal. Il lance ensuite le site.
 
-L'option `-Demo` (ou `--demo`) ajoute des données fictives, toutes marquées **[DÉMO]** : 30 demandes avec leurs origines, une actualité et une offre d'emploi. Elle permet de voir l'administration remplie. Pour les retirer : `python manage.py load_demo_data --remove`, depuis le dossier `website`, avec l'environnement `.venv` (voir §6).
+L'option `-Demo` (ou `--demo`) ajoute des données fictives, toutes marquées **[DÉMO]** : 30 demandes avec leurs origines, une actualité et une offre d'emploi. Pour les retirer : `.venv\Scripts\python manage.py load_demo_data --remove` (Windows) ou `.venv/bin/python manage.py load_demo_data --remove` (macOS / Linux).
 
 Quand la console affiche les adresses du site, ouvrez dans votre navigateur :
 - **Site** : http://127.0.0.1:8000/
@@ -56,17 +54,19 @@ Quand la console affiche les adresses du site, ouvrez dans votre navigateur :
 
 Pour **arrêter** : `Ctrl+C` dans la fenêtre de commande. Pour **relancer** plus tard : la même commande, sans `-Demo`. Vos données sont conservées.
 
+> **Ancienne copie** : le site se trouvait auparavant dans le dossier `website` du dépôt `smart-move-platform`. Cette copie n'est plus mise à jour ; utilisez désormais `smart-move-website`. Vos données de test locales ne sont pas reprises : relancez simplement le script avec `-Demo`.
+
 ## 4. Tester sur votre téléphone (facultatif)
 
 Le téléphone et l'ordinateur doivent être sur le **même réseau Wi-Fi**.
 
 1. Trouvez l'adresse de l'ordinateur sur le réseau. Windows : `ipconfig`, ligne « Adresse IPv4 », par exemple `192.168.1.20`. macOS : Réglages → Wi-Fi → Détails.
-2. Créez le fichier `website/.env` avec ces deux lignes (remplacez l'adresse) :
+2. Créez le fichier `.env` à la racine du dossier avec ces deux lignes (remplacez l'adresse) :
    ```
    SM_DEBUG=1
    SM_ALLOWED_HOSTS=localhost,127.0.0.1,192.168.1.20
    ```
-3. Lancez le serveur ouvert au réseau local, depuis `website` : `.venv\Scripts\python manage.py runserver 0.0.0.0:8000` (Windows) ou `.venv/bin/python manage.py runserver 0.0.0.0:8000` (macOS / Linux).
+3. Lancez le serveur ouvert au réseau local, depuis le dossier du site : `.venv\Scripts\python manage.py runserver 0.0.0.0:8000` (Windows) ou `.venv/bin/python manage.py runserver 0.0.0.0:8000` (macOS / Linux).
 4. Sur le téléphone, ouvrez `http://192.168.1.20:8000/`. Windows peut demander d'autoriser Python dans le pare-feu : acceptez pour les **réseaux privés** uniquement.
 
 ## 5. Parcours de test conseillés (environ 30 minutes)
@@ -92,7 +92,7 @@ Cochez au fur et à mesure et notez vos remarques (page, langue, capture d'écra
 
 ## 6. Commandes utiles
 
-Depuis le dossier `website`, en remplaçant `PY` par `.venv\Scripts\python` (Windows) ou `.venv/bin/python` (macOS / Linux) :
+Depuis le dossier `smart-move-website`, en remplaçant `PY` par `.venv\Scripts\python` (Windows) ou `.venv/bin/python` (macOS / Linux) :
 
 | Besoin | Commande |
 |---|---|
@@ -100,7 +100,7 @@ Depuis le dossier `website`, en remplaçant `PY` par `.venv\Scripts\python` (Win
 | Retirer les données de démonstration | `PY manage.py load_demo_data --remove` |
 | Avancement des traductions | `PY manage.py texts_status` |
 | Créer un autre administrateur | `PY manage.py createsuperuser` |
-| Repartir de zéro | Arrêter le site, supprimer le dossier `website/data`, relancer le script |
+| Repartir de zéro | Arrêter le site, supprimer le dossier `data`, relancer le script |
 
 ## 7. Problèmes fréquents
 

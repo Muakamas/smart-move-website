@@ -6,7 +6,7 @@ Le site fonctionne **sans** ces décisions : chaque point est remplacé par un t
 
 | # | Décision | Où cela apparaît | Suggestion |
 |---|---|---|---|
-| D-01 | **Dépôt dédié au site** : créer `smart-move-website` (je ne peux pas créer de dépôt depuis cette session) | Organisation du code | Créer le dépôt, puis `git subtree split --prefix=website` pour conserver l'historique |
+| D-01 | Dépôt dédié au site | Organisation du code | **Fait** : dépôt `smart-move-website`, historique conservé |
 | D-02 | Mentions légales : raison sociale, forme, RCCM, identification nationale, siège, directeur de publication, hébergeur | Pages légales (marquées `[À COMPLÉTER PAR SMART MOVE]`) | À fournir, puis faire valider par le juriste |
 | D-03 | Politique de confidentialité : responsable du traitement, **durée de conservation** des candidatures et des documents | Page Confidentialité | Par exemple : 12 mois pour les candidatures non retenues, 3 ans pour les demandes entreprises. À valider par le juriste |
 | D-04 | Coordonnées publiques : téléphone, e-mail, WhatsApp, adresse, horaires | Contact, pied de page (masqués tant qu'ils sont vides) | Une adresse `contact@` et un numéro dédié |

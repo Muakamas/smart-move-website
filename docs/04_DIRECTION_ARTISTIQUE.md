@@ -1,6 +1,6 @@
 # 04 — Direction artistique
 
-Source : charte de la plateforme (`docs/BRAND_GUIDELINES.md` à la racine du dépôt) et planche d'identité d'origine. **Aucune identité différente n'est introduite.**
+Source : [charte graphique SMART MOVE](CHARTE_GRAPHIQUE.md) et planche d'identité d'origine. **Aucune identité différente n'est introduite.**
 
 ## Intention
 

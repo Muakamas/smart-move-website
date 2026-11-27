@@ -1,9 +1,10 @@
+# shellcheck shell=bash disable=SC2034  # variables utilisées par les scripts qui incluent ce fichier
 # Fonctions communes aux scripts de serveur SMART MOVE (à inclure, pas à lancer).
 APP=smartmove-site
 APP_USER=smartmove
 ROOT=/srv/$APP
 REPO=$ROOT/repo
-SITE=$REPO/website
+SITE=$REPO
 VENV=$ROOT/venv
 DATA=/var/lib/$APP
 MEDIA=$ROOT/media
@@ -11,6 +12,9 @@ STATIC=$ROOT/static
 BACKUPS=/var/backups/$APP
 ENVFILE=$SITE/.env
 CADDYFILE=/etc/caddy/Caddyfile
+# Clé d'accès en lecture au dépôt du site (clé de déploiement GitHub propre à ce dépôt).
+DEPLOY_KEY=/home/$APP_USER/.ssh/site_deploy
+GIT_HOST_ALIAS=github-smartmove-site
 
 info() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 fail() { printf '\n\033[1;31mERREUR : %s\033[0m\n' "$*" >&2; exit 1; }

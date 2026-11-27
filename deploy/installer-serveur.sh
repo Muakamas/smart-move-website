@@ -4,22 +4,23 @@
 #   sudo bash installer-serveur.sh                       # préproduction sur https://<ip>.sslip.io
 #   sudo bash installer-serveur.sh --domaine smartmove.cd  # avec votre domaine (DNS déjà pointé)
 #
-# Options : --domaine D   --branche B   --depot URL   --public (sans mot de passe de préproduction)
-# Le script peut être relancé sans danger : il ne détruit aucune donnée.
+# Options : --domaine D   --branche B   --depot proprietaire/depot   --public (sans mot de passe de préproduction)
+# Le script peut être relancé sans danger : il ne détruit aucune donnée. Il migre aussi
+# automatiquement une ancienne installation faite depuis le dépôt de la plateforme.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-# shellcheck source=deploy/lib.sh
+# shellcheck source=lib.sh
 . "$HERE/lib.sh"
 
 DOMAIN=""
-BRANCH="claude/pensive-shannon-7w1kb9"
-REPO_URL="git@github.com:Muakamas/smart-move-platform.git"
+BRANCH="main"
+REPO_PATH="Muakamas/smart-move-website"   # dépôt GitHub dédié au site
 PUBLIC=0
 while [ $# -gt 0 ]; do
   case $1 in
     --domaine) DOMAIN=$2; shift 2 ;;
     --branche) BRANCH=$2; shift 2 ;;
-    --depot) REPO_URL=$2; shift 2 ;;
+    --depot) REPO_PATH=$2; shift 2 ;;   # forme « propriétaire/depot »
     --public) PUBLIC=1; shift ;;
     *) fail "option inconnue : $1" ;;
   esac
@@ -28,13 +29,6 @@ done
 need_root
 . /etc/os-release
 [ "${ID:-}" = "ubuntu" ] || fail "ce script est prévu pour Ubuntu (24.04 recommandé)."
-
-if [ -z "$DOMAIN" ]; then
-  IP=$(ip -4 route get 1.1.1.1 | awk '{for(i=1;i<=NF;i++) if ($i=="src") print $(i+1)}')
-  [ -n "$IP" ] || fail "adresse IP introuvable ; utilisez --domaine."
-  DOMAIN="$(echo "$IP" | tr . -).sslip.io"
-  info "Pas de domaine : adresse provisoire https://$DOMAIN"
-fi
 
 info "1/9 Mises à jour et logiciels du système"
 export DEBIAN_FRONTEND=noninteractive
@@ -58,26 +52,53 @@ chmod 750 "$MEDIA"                # images publiques : lues par Caddy (membre du
 usermod -aG "$APP_USER" caddy
 
 info "4/9 Récupération du code"
+OLD_ENV=""
+if [ -d "$REPO/website" ]; then
+  # Ancienne installation depuis le dépôt de la plateforme : on la met de côté (rien n'est supprimé).
+  OLD="$ROOT/ancien-depot-plateforme-$(date +%Y%m%d-%H%M%S)"
+  info "Ancienne installation détectée : migration vers le dépôt dédié (copie conservée dans $OLD)"
+  systemctl stop $APP 2>/dev/null || true
+  mv "$REPO" "$OLD"
+  OLD_ENV="$OLD/website/.env"
+fi
+SSH_DIR=/home/$APP_USER/.ssh
+as_app mkdir -p "$SSH_DIR"
+chmod 700 "$SSH_DIR"
+[ -f "$DEPLOY_KEY" ] || as_app ssh-keygen -q -t ed25519 -N "" -C "$APP@$(hostname)" -f "$DEPLOY_KEY"
+if ! grep -q "Host $GIT_HOST_ALIAS" "$SSH_DIR/config" 2>/dev/null; then
+  as_app sh -c "printf 'Host %s\n  HostName github.com\n  User git\n  IdentityFile %s\n  IdentitiesOnly yes\n' $GIT_HOST_ALIAS $DEPLOY_KEY >> $SSH_DIR/config"
+  chmod 600 "$SSH_DIR/config"
+fi
+grep -q "^github.com" "$SSH_DIR/known_hosts" 2>/dev/null || as_app sh -c "ssh-keyscan -t ed25519 github.com >> $SSH_DIR/known_hosts 2>/dev/null"
+REPO_URL="git@$GIT_HOST_ALIAS:$REPO_PATH.git"
 if [ ! -d "$REPO/.git" ]; then
-  KEY=/home/$APP_USER/.ssh/id_ed25519
-  if [ ! -f "$KEY" ]; then
-    as_app mkdir -p /home/$APP_USER/.ssh
-    as_app ssh-keygen -q -t ed25519 -N "" -C "$APP@$(hostname)" -f "$KEY"
-  fi
-  as_app sh -c "ssh-keyscan -t ed25519 github.com >> /home/$APP_USER/.ssh/known_hosts 2>/dev/null"
-  echo
-  echo "Le dépôt est privé : autorisez ce serveur à le LIRE."
-  echo "GitHub > dépôt > Settings > Deploy keys > Add deploy key"
-  echo "  Title : serveur site SMART MOVE      (NE PAS cocher « Allow write access »)"
-  echo "  Key   :"
-  cat "$KEY.pub"
-  echo
-  read -r -p "Appuyez sur Entrée quand la clé est ajoutée sur GitHub… " _
-  as_app git clone --quiet --filter=blob:none --sparse --branch "$BRANCH" "$REPO_URL" "$REPO" \
-    || fail "clonage impossible : vérifiez la clé de déploiement et le nom de la branche."
-  (cd "$REPO" && as_app git sparse-checkout set website)   # seul le site est copié sur le serveur
+  until as_app git ls-remote --heads "$REPO_URL" >/dev/null 2>&1; do
+    echo
+    echo "Autorisez ce serveur à LIRE le dépôt $REPO_PATH :"
+    echo "GitHub > dépôt $REPO_PATH > Settings > Deploy keys > Add deploy key"
+    echo "  Title : serveur site SMART MOVE      (NE PAS cocher « Allow write access »)"
+    echo "  Key   :"
+    cat "$DEPLOY_KEY.pub"
+    echo
+    read -r -p "Appuyez sur Entrée quand la clé est ajoutée sur GitHub (Ctrl+C pour abandonner)… " _
+  done
+  as_app git clone --quiet --branch "$BRANCH" "$REPO_URL" "$REPO" || fail "clonage impossible : vérifiez le nom de la branche « $BRANCH »."
 else
   (cd "$REPO" && as_app git pull --ff-only --quiet)
+fi
+if [ -n "$OLD_ENV" ] && [ -f "$OLD_ENV" ] && [ ! -f "$ENVFILE" ]; then
+  install -m 600 -o "$APP_USER" -g "$APP_USER" "$OLD_ENV" "$ENVFILE"
+  echo "Réglages, secrets et mot de passe de préproduction repris de l'ancienne installation."
+fi
+
+if [ -z "$DOMAIN" ] && [ -f "$ENVFILE" ]; then
+  DOMAIN=$(get_env SM_ALLOWED_HOSTS | cut -d, -f1)   # réinstallation : on garde le domaine en place
+fi
+if [ -z "$DOMAIN" ]; then
+  IP=$(ip -4 route get 1.1.1.1 | awk '{for(i=1;i<=NF;i++) if ($i=="src") print $(i+1)}')
+  [ -n "$IP" ] || fail "adresse IP introuvable ; utilisez --domaine."
+  DOMAIN="$(echo "$IP" | tr . -).sslip.io"
+  info "Pas de domaine : adresse provisoire https://$DOMAIN"
 fi
 
 info "5/9 Environnement Python"
@@ -102,8 +123,11 @@ SM_REQUIRE_2FA=1
 SM_PREVIEW_PASSWORD=$( [ "$PUBLIC" = 1 ] && echo "" || rand 12 )
 ENV
 fi
-set_env SM_ALLOWED_HOSTS "$DOMAIN"
-set_env SM_CSRF_TRUSTED_ORIGINS "https://$DOMAIN"
+if [ -z "$(get_env SM_ALLOWED_HOSTS)" ] || [ "$(get_env SM_ALLOWED_HOSTS | cut -d, -f1)" != "$DOMAIN" ]; then
+  set_env SM_ALLOWED_HOSTS "$DOMAIN"
+  set_env SM_CSRF_TRUSTED_ORIGINS "https://$DOMAIN"
+fi
+CADDY_HOSTS=$(get_env SM_ALLOWED_HOSTS | sed 's/,/, /g')
 
 info "7/9 Base de données, contenu et fichiers statiques"
 [ -f "$DATA/site.sqlite3" ] && /etc/cron.daily/$APP-sauvegarde 2>/dev/null || true
@@ -137,7 +161,7 @@ UNIT
 systemctl daemon-reload
 systemctl enable --now $APP >/dev/null
 systemctl restart $APP
-write_caddyfile "$DOMAIN"
+write_caddyfile "$CADDY_HOSTS"
 systemctl restart caddy   # redémarrage complet : prise en compte du groupe (lecture des images)
 
 cat > /etc/cron.daily/$APP-sauvegarde <<CRON
@@ -167,7 +191,7 @@ echo "   Site            : https://$DOMAIN/"
 echo "   Administration  : https://$DOMAIN/$ADMIN    (gardez cette adresse confidentielle)"
 if [ -n "$PREVIEW" ]; then
 echo "   PRÉPRODUCTION   : identifiant « smartmove », mot de passe : $PREVIEW"
-echo "                     (ouvrir au public : sudo bash $HERE/preproduction.sh off)"
+echo "                     (ouvrir au public : sudo bash $SITE/deploy/preproduction.sh off)"
 fi
 echo "   Sauvegardes     : $BACKUPS (chaque jour, 30 jours)"
 echo " Le certificat HTTPS peut prendre une minute à être obtenu."

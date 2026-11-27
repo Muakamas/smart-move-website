@@ -2,7 +2,7 @@
 
 Site institutionnel et commercial de SMART MOVE — **MOBILITY MADE SMART**.
 
-> **Chantier indépendant** de la plateforme opérationnelle : aucun fichier de la plateforme n'est modifié, aucun code n'est partagé (ni base, ni comptes, ni secrets). Ce dossier est conçu pour être déplacé tel quel dans son propre dépôt (décision D-01).
+> **Dépôt indépendant** de la plateforme opérationnelle SMART MOVE : aucun code, aucune base, aucun compte ni secret partagé. Le site peut être hébergé n'importe où, séparément de l'application. Son historique de création est conservé (il a été extrait du dépôt de la plateforme le 27/11/2026).
 
 **Pile** : Django 5.2 LTS · SQLite · gabarits HTML rendus côté serveur · CSS et JavaScript natifs, sans compilation · trois langues (FR, EN, LN) administrables.
 
@@ -11,14 +11,13 @@ Site institutionnel et commercial de SMART MOVE — **MOBILITY MADE SMART**.
 Guide pas à pas : [docs/08_TESTER_EN_LOCAL.md](docs/08_TESTER_EN_LOCAL.md). En bref :
 
 ```bash
-cd website
 ./scripts/demarrer.sh --demo        # macOS / Linux
 .\scripts\demarrer.ps1 -Demo         # Windows PowerShell
 ```
 
 Le script installe ce qu'il faut, prépare la base, demande la création du compte administrateur, puis lance le site : http://127.0.0.1:8000 (administration : `/gestion/`). L'option démo ajoute des données fictives marquées [DÉMO].
 
-Tests : `python manage.py test tests` (40 tests).
+Tests : `python manage.py test tests` (40 tests), lancés automatiquement par GitHub à chaque modification (`.github/workflows/ci.yml`).
 
 ## Documentation
 
@@ -34,7 +33,7 @@ Tests : `python manage.py test tests` (40 tests).
 | [docs/08_TESTER_EN_LOCAL.md](docs/08_TESTER_EN_LOCAL.md) | Installer et tester le site sur votre ordinateur, parcours de test |
 | [docs/09_MISE_EN_LIGNE.md](docs/09_MISE_EN_LIGNE.md) | Mettre le site en ligne sur un VPS : préproduction, domaine, ouverture au public |
 | [docs/SUIVI.md](docs/SUIVI.md) | Comptes rendus d'étape |
-| [ci/website.yml](ci/website.yml) | Intégration continue proposée (à activer dans le dépôt dédié) |
+| [docs/CHARTE_GRAPHIQUE.md](docs/CHARTE_GRAPHIQUE.md) | Charte graphique SMART MOVE (copie de référence) |
 
 ## Commandes utiles
 

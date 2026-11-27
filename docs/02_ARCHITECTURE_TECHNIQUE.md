@@ -38,7 +38,7 @@ Besoins déterminants : (a) un **back-office sûr** avec comptes, droits et tra�
 - **Dépendances** : Django, Pillow (nettoyage des images) et Gunicorn. Mise à jour : `pip install -U -r requirements.txt`, puis les tests. Django 5.2 reçoit des correctifs de sécurité jusqu'en **avril 2028**. La migration vers la LTS suivante (6.2) est à planifier en 2027.
 - **Aucune étape de compilation** : CSS et JavaScript sont écrits directement. Modifier une couleur, c'est modifier une variable dans `static/css/site.css`.
 - **Contenu ≠ code** : les textes, actualités, FAQ, zones et offres se modifient dans l'administration, sans développeur.
-- **Indépendance** : aucun import ni appel vers la plateforme. Le dossier `website/` peut être déplacé tel quel dans son propre dépôt (`git subtree split --prefix=website`).
+- **Indépendance** : dépôt GitHub dédié, aucun import ni appel vers la plateforme. Le site peut être hébergé chez un autre prestataire que l'application.
 
 ## 4. Organisation du code
 

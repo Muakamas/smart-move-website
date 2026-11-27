@@ -3,6 +3,7 @@
 #   sudo bash changer-domaine.sh smartmove.cd [www.smartmove.cd]
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
+# shellcheck source=lib.sh
 . "$HERE/lib.sh"
 need_root
 [ $# -ge 1 ] || fail "usage : changer-domaine.sh domaine [autre-domaine]"
