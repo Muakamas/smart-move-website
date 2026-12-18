@@ -1,6 +1,6 @@
 # Site web SMART MOVE — dépendances volontairement minimales (voir docs/02_ARCHITECTURE_TECHNIQUE.md).
 # Django 5.2 est une version LTS : correctifs de sécurité jusqu'en avril 2028.
-Django>=5.2,<5.3
+Django>=6.1.4,<6.2
 # Ré-encodage des images envoyées (suppression des métadonnées) et images des actualités.
 Pillow>=11
 # Double authentification de l'administration (codes à usage unique) et QR code d'enrôlement.
