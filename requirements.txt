@@ -2,7 +2,7 @@
 # Django 5.2 est une version LTS : correctifs de sécurité jusqu'en avril 2028.
 Django>=5.2,<5.3
 # Ré-encodage des images envoyées (suppression des métadonnées) et images des actualités.
-Pillow>=11
+Pillow>=13.0.0
 # Double authentification de l'administration (codes à usage unique) et QR code d'enrôlement.
 django-otp>=1.5,<2
 segno>=1.6
