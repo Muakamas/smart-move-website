@@ -85,7 +85,10 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         ("Coordonnées publiques", {"fields": ["contact_email", "contact_phone", "whatsapp", "address",
                                               "opening_hours_fr", "opening_hours_en", "opening_hours_ln"]}),
         ("Réseaux sociaux", {"fields": ["facebook_url", "instagram_url", "linkedin_url", "tiktok_url"]}),
-        ("Application", {"fields": ["app_status", "android_url", "ios_url", "web_app_url"]}),
+        ("Application", {"fields": ["app_status", "web_app_url", "android_url", "ios_url"],
+                         "description": "L'application SMART MOVE est une application web installable : son adresse suffit. "
+                                        "Les liens des magasins d'applications sont facultatifs."}),
+        ("Référencement", {"fields": ["google_site_verification", "bing_site_verification"]}),
         ("Contenus sensibles", {"fields": ["show_indicative_prices"]}),
         ("Avis internes", {"fields": ["notify_emails"]}),
     ]

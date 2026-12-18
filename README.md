@@ -17,7 +17,7 @@ Guide pas à pas : [docs/08_TESTER_EN_LOCAL.md](docs/08_TESTER_EN_LOCAL.md). En 
 
 Le script installe ce qu'il faut, prépare la base, demande la création du compte administrateur, puis lance le site : http://127.0.0.1:8000 (administration : `/gestion/`). L'option démo ajoute des données fictives marquées [DÉMO].
 
-Tests : `python manage.py test tests` (40 tests), lancés automatiquement par GitHub à chaque modification (`.github/workflows/ci.yml`).
+Tests : `python manage.py test tests` (54 tests), lancés automatiquement par GitHub à chaque modification (`.github/workflows/ci.yml`).
 
 ## Documentation
 
@@ -32,6 +32,7 @@ Tests : `python manage.py test tests` (40 tests), lancés automatiquement par Gi
 | [docs/07_RESEAUX_SOCIAUX.md](docs/07_RESEAUX_SOCIAUX.md) | Guide des réseaux sociaux : comptes, rôles, ligne éditoriale, liens suivis, réponses types, crise |
 | [docs/08_TESTER_EN_LOCAL.md](docs/08_TESTER_EN_LOCAL.md) | Installer et tester le site sur votre ordinateur, parcours de test |
 | [docs/09_MISE_EN_LIGNE.md](docs/09_MISE_EN_LIGNE.md) | Mettre le site en ligne sur un VPS : préproduction, domaine, ouverture au public |
+| [docs/10_REFERENCEMENT.md](docs/10_REFERENCEMENT.md) | Référencement Google : Search Console, fiche d'établissement, cohérence, objectifs réalistes |
 | [docs/SUIVI.md](docs/SUIVI.md) | Comptes rendus d'étape |
 | [docs/CHARTE_GRAPHIQUE.md](docs/CHARTE_GRAPHIQUE.md) | Charte graphique SMART MOVE (copie de référence) |
 
@@ -50,4 +51,4 @@ Tests : `python manage.py test tests` (40 tests), lancés automatiquement par Gi
 
 ## Mise en ligne
 
-Scripts serveur dans [deploy/](deploy/) (Ubuntu 24.04) : `installer-serveur.sh`, `mettre-a-jour.sh`, `changer-domaine.sh`, `preproduction.sh on|off`. Guide : [docs/09_MISE_EN_LIGNE.md](docs/09_MISE_EN_LIGNE.md).
+Site public : **https://smartmovecongo.com** · application : **https://app.smartmovecongo.com**. Scripts serveur dans [deploy/](deploy/) (Ubuntu, serveur partagé avec la plateforme) : `diagnostic-serveur.sh` (lecture seule, à lancer en premier), `installer-serveur.sh`, `mettre-a-jour.sh`, `changer-domaine.sh`, `preproduction.sh on|off`. Guide : [docs/09_MISE_EN_LIGNE.md](docs/09_MISE_EN_LIGNE.md).

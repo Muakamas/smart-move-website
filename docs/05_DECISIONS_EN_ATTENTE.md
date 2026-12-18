@@ -10,8 +10,12 @@ Le site fonctionne **sans** ces décisions : chaque point est remplacé par un t
 | D-02 | Mentions légales : raison sociale, forme, RCCM, identification nationale, siège, directeur de publication, hébergeur | Pages légales (marquées `[À COMPLÉTER PAR SMART MOVE]`) | À fournir, puis faire valider par le juriste |
 | D-03 | Politique de confidentialité : responsable du traitement, **durée de conservation** des candidatures et des documents | Page Confidentialité | Par exemple : 12 mois pour les candidatures non retenues, 3 ans pour les demandes entreprises. À valider par le juriste |
 | D-04 | Coordonnées publiques : téléphone, e-mail, WhatsApp, adresse, horaires | Contact, pied de page (masqués tant qu'ils sont vides) | Une adresse `contact@` et un numéro dédié |
-| D-05 | Nom de domaine | Configuration | — |
+| D-05 | Nom de domaine | Configuration | **Fait** : `smartmovecongo.com` (site), `app.smartmovecongo.com` (application) |
 | D-06 | Validation des **engagements de confiance** : vérification des partenaires avant activation, entretien des véhicules, prix présenté avant confirmation, coordonnées partagées après confirmation | Sécurité, Comment ça marche, Tarifs | Les confirmer tels quels ou les corriger. Ils découlent des règles V1.0 (DEC-114, DEC-118) |
+
+| D-20 | Phrase publique sur le paiement : « Le paiement se fait directement auprès du chauffeur, à la fin de la course, au prix estimé affiché ; le paiement dans l'application n'est pas encore disponible » (FAQ) | FAQ | Confirmer qu'elle correspond à la pratique réelle (règle Q-056 de la plateforme) |
+| D-21 | Adresse de l'application à ouvrir au public : `app.smartmovecongo.com` (l'adresse de test n'est jamais affichée sur le site) | Réglages du site | Activer « Ouverte au public » quand l'application y est en service |
+| D-22 | Lien de l'application vers le site (écran de connexion ou « À propos ») et lien direct vers l'écran d'inscription | Plateforme | À prévoir dans la plateforme : aide au référencement et au parcours des nouveaux clients |
 
 ## B. Contenu et image
 
@@ -25,7 +29,7 @@ Le site fonctionne **sans** ces décisions : chaque point est remplacé par un t
 | D-12 | Adresses des pages en lingala (aujourd'hui identiques au français) | Les garder : plus simples à partager |
 | D-13 | **Relecture du lingala** par des locuteurs de Kinshasa (599 textes, tous marqués « à relire ») et de l'anglais | Export CSV depuis l'administration, relecture d'environ 3 heures à deux, puis import |
 | D-14 | Mesure d'audience | Outil sans cookie et respectueux de la vie privée (Plausible, Umami auto-hébergé) |
-| D-15 | Hébergement (voir 02 §6) | Petit serveur virtuel Ubuntu 24.04, environ 5 à 10 USD par mois ; kit d'installation prêt ([09](09_MISE_EN_LIGNE.md)) |
+| D-15 | Hébergement | **Décidé** : le serveur de la plateforme ; installation côte à côte ([09](09_MISE_EN_LIGNE.md)) |
 | D-16 | Réseaux sociaux : plateformes, noms, organisation, budget | Voir les décisions RS-01 à RS-09 de [07_RESEAUX_SOCIAUX.md](07_RESEAUX_SOCIAUX.md#12-décisions-du-fondateur) |
 
 ## C. Sécurité et exploitation

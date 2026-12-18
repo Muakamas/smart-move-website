@@ -1,7 +1,7 @@
 from django.conf import settings
 from django.contrib.auth.signals import user_login_failed
 from django.dispatch import receiver
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpResponsePermanentRedirect
 
 from . import attribution, security
 from .i18n import LANGUAGES
@@ -17,6 +17,21 @@ ADMIN_CSP = (
 )
 
 
+class CanonicalHostMiddleware:
+    """Redirige www.<domaine> (et toute autre adresse autorisée) vers l'adresse officielle."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        canonical = settings.CANONICAL_HOST
+        if canonical:
+            host = request.get_host().split(":")[0].lower()   # valide l'en-tête Host au passage
+            if host != canonical:
+                return HttpResponsePermanentRedirect(f"https://{canonical}{request.get_full_path()}")
+        return self.get_response(request)
+
+
 class SecurityHeadersMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response
@@ -26,7 +41,9 @@ class SecurityHeadersMiddleware:
         response = self.get_response(request)
         is_admin = request.path.startswith(self.admin_prefix)
         response.headers.setdefault("Content-Security-Policy", ADMIN_CSP if is_admin else PUBLIC_CSP)
-        response.headers.setdefault("Permissions-Policy", "geolocation=(), camera=(), microphone=(), payment=()")
+        response.headers.setdefault("Permissions-Policy", "geolocation=(), camera=(), microphone=(), payment=(), usb=(), interest-cohort=()")
+        response.headers.setdefault("Cross-Origin-Resource-Policy", "same-origin")
+        response.headers.setdefault("X-Permitted-Cross-Domain-Policies", "none")
         if is_admin:
             response.headers["Cache-Control"] = "no-store"
             response.headers["X-Robots-Tag"] = "noindex, nofollow"
@@ -60,6 +77,31 @@ class SiteLanguageMiddleware:
             from django.utils import translation
 
             translation.activate("en" if lang == "en" else "fr")
+
+
+class AdminIPAllowlistMiddleware:
+    """Si SM_ADMIN_ALLOWED_IPS est défini, l'administration n'existe pas (404) pour les autres adresses."""
+
+    def __init__(self, get_response):
+        import ipaddress
+
+        self.get_response = get_response
+        self.prefix = "/" + settings.ADMIN_PATH
+        self.networks = [ipaddress.ip_network(n, strict=False) for n in settings.ADMIN_ALLOWED_IPS]
+
+    def __call__(self, request):
+        if self.networks and request.path.startswith(self.prefix):
+            import ipaddress
+
+            from django.http import Http404
+
+            try:
+                ip = ipaddress.ip_address(security.client_ip(request))
+            except ValueError:
+                raise Http404
+            if not any(ip in n for n in self.networks):
+                raise Http404
+        return self.get_response(request)
 
 
 class AdminLoginThrottleMiddleware:

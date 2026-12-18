@@ -71,3 +71,18 @@ Hébergeur et commande du VPS (D-15). Domaine (D-05). Mentions légales en cours
 
 ### Reste à faire
 Retirer le dossier `website/` de la branche de travail du dépôt de la plateforme, une fois le nouveau dépôt vérifié par le fondateur.
+
+## Étape 5 — 18 décembre 2026 : alignement sur la plateforme 0.7.4, domaine, référencement, protection
+
+### Réalisé
+- **Mise en ligne sur le serveur de la plateforme** : scripts réécrits pour s'ajouter à côté sans rien remplacer (Caddy ou nginx détectés, port interne libre, utilisateur dédié, sauvegarde et retour arrière automatiques), plus un **diagnostic en lecture seule** à lancer d'abord.
+- **Domaine** : adresse officielle `smartmovecongo.com`, `www` redirigé, hôte canonique.
+- **Lien vers l'application** `app.smartmovecongo.com` : tous les boutons deviennent « Ouvrir l'application » dès son ouverture (réglage dans l'administration ; adresses de test refusées). La page Application explique l'installation sur Android et iPhone et la création du compte.
+- **Contenus alignés sur la version 0.7.4** : compte par téléphone et code personnel, trajet confirmé sur la carte, prix estimé avant confirmation, compte partenaire par véhicule, commande par téléphone, suivi partageable, véhicules occupés ; 6 nouvelles questions de FAQ ; trois langues.
+- **Mises à jour de contenu sûres** : les textes modifiés dans le dépôt s'appliquent au serveur, sauf ceux que l'équipe a retouchés ; une question de FAQ supprimée n'est jamais recréée.
+- **Référencement** : données structurées (entreprise et variantes du nom, FAQ, offres d'emploi, articles, fil d'Ariane), balises de vérification Google et Bing, titres, logo allégé (42 Ko → 8 Ko), guide [10_REFERENCEMENT.md](10_REFERENCEMENT.md).
+- **Protection** : `security.txt`, en-têtes supplémentaires, restriction facultative de l'administration par adresse IP, session d'administration fermée avec le navigateur, fichiers privés lisibles par le seul site, fail2ban, recherche des failles connues des dépendances dans l'intégration continue, mises à jour de sécurité proposées automatiquement (Dependabot). Limite d'envois relevée pour ne pas bloquer les abonnés mobiles qui partagent une même adresse IP.
+- 54 tests automatisés.
+
+### À décider
+D-20 (phrase sur le paiement), D-21 (ouverture de l'application sur `app.`), D-22 (liens depuis l'application), et les décisions précédentes (mentions légales, coordonnées, lingala).

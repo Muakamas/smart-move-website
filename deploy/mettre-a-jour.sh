@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Met à jour le site sur le serveur : sauvegarde, code, dépendances, base, fichiers statiques, redémarrage.
+# Met à jour le site : sauvegarde, code, dépendances, base, fichiers statiques, redémarrage.
+# Ne touche ni à la plateforme ni à la configuration du serveur web.
 #   sudo bash mettre-a-jour.sh
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -15,5 +16,7 @@ manage load_site_content
 manage setup_roles
 manage collectstatic --noinput -v 0
 manage check --deploy --fail-level ERROR
-info "Redémarrage"; systemctl restart $APP
-sleep 2; systemctl is-active --quiet $APP && echo "Site mis à jour et en marche." || fail "le site ne redémarre pas : journalctl -u $APP -n 50"
+info "Redémarrage du site"; systemctl restart $APP
+sleep 2
+systemctl is-active --quiet $APP || fail "le site ne redémarre pas : journalctl -u $APP -n 50"
+echo "Site mis à jour et en marche."

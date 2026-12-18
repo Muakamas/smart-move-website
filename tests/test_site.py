@@ -235,7 +235,8 @@ class SecurityTests(Base):
         for route in ROUTES:
             body = self.client.get(path_for(route, "fr")).content.decode()
             self.assertNotIn(' style="', body, route)
-            self.assertIsNone(re.search(r"<script(?![^>]*\bsrc=)", body), route)
+            # Seuls les blocs de données JSON-LD (jamais exécutés) sont admis en ligne.
+            self.assertIsNone(re.search(r'<script(?![^>]*\bsrc=)(?![^>]*type="application/ld\+json")', body), route)
 
     def test_admin_login_is_throttled(self):
         url = f"/{settings.ADMIN_PATH}login/"
@@ -463,3 +464,169 @@ class PreviewTests(Base):
         self.assertEqual(r["X-Robots-Tag"], "noindex, nofollow")
         robots = self.client.get("/robots.txt").content.decode()
         self.assertIn("Disallow: /\n", robots)
+
+
+class FilePermissionTests(Base):
+    def test_private_documents_are_owner_only(self):
+        import stat
+
+        upload = SimpleUploadedFile("permis.png", png_bytes(), content_type="image/png")
+        self.client.post("/fr/devenir-chauffeur/", FormTests.driver_data(self, doc_license=upload))
+        path = Path(PrivateDocument.objects.get().file.path)
+        self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
+        self.assertEqual(stat.S_IMODE(path.parent.stat().st_mode), 0o700)
+
+
+class DomainAndAppLinkTests(Base):
+    """Domaine officiel unique et boutons vers l'application (app.smartmovecongo.com)."""
+
+    APP = "https://app.smartmovecongo.com"
+
+    @override_settings(CANONICAL_HOST="smartmovecongo.com", ALLOWED_HOSTS=["smartmovecongo.com", "www.smartmovecongo.com"])
+    def test_www_redirects_to_official_address(self):
+        r = self.client.get("/fr/contact/?x=1", HTTP_HOST="www.smartmovecongo.com")
+        self.assertEqual(r.status_code, 301)
+        self.assertEqual(r["Location"], "https://smartmovecongo.com/fr/contact/?x=1")
+        self.assertEqual(self.client.get("/fr/", HTTP_HOST="smartmovecongo.com").status_code, 200)
+        self.assertEqual(self.client.get("/fr/", HTTP_HOST="pirate.example").status_code, 400)
+
+    def open_app(self):
+        from vitrine.models import SiteSettings
+
+        s = SiteSettings.load()
+        s.web_app_url, s.app_status = self.APP, SiteSettings.APP_AVAILABLE
+        s.full_clean()
+        s.save()
+
+    def test_buttons_lead_to_waitlist_until_app_is_open(self):
+        body = self.client.get("/fr/").content.decode()
+        self.assertNotIn(self.APP, body)
+        self.assertIn("Rejoindre la liste d&#x27;attente", body)
+        self.open_app()
+        body = self.client.get("/fr/").content.decode()
+        self.assertIn(f'href="{self.APP}"', body)
+        self.assertIn("Ouvrir l&#x27;application", body)
+        self.assertNotIn("Être informé du lancement", body)
+        app_page = self.client.get("/fr/application/").content.decode()
+        self.assertIn("Sur l&#x27;écran d&#x27;accueil", app_page)
+        self.assertNotIn('name="form" value="waitlist"', app_page)
+        self.assertIn(self.APP, self.client.get("/en/vehicle-owners/").content.decode())
+
+    def test_test_or_insecure_app_address_is_refused(self):
+        from django.core.exceptions import ValidationError
+
+        from vitrine.models import SiteSettings
+
+        s = SiteSettings.load()
+        for bad in ("https://test.smartmovecongo.com", "http://app.smartmovecongo.com"):
+            s.web_app_url = bad
+            with self.assertRaises(ValidationError):
+                s.full_clean()
+        s.web_app_url, s.app_status = "", SiteSettings.APP_AVAILABLE
+        with self.assertRaises(ValidationError):
+            s.full_clean()
+
+
+class ContentUpdateTests(Base):
+    """Les textes mis à jour dans le dépôt s'appliquent, sauf ceux modifiés par l'équipe."""
+
+    def test_repo_updates_apply_only_to_untouched_texts(self):
+        import json as _json
+        from unittest import mock
+
+        untouched, edited = Text.objects.get(key="nav.help"), Text.objects.get(key="nav.news")
+        edited.fr = "Nos nouvelles"
+        edited.save()
+        content = _json.loads((Path(settings.BASE_DIR) / "content" / "texts.json").read_text(encoding="utf-8"))
+        content["nav.help"]["fr"] = "Aide (nouvelle version)"
+        content["nav.news"]["fr"] = "Actualités (nouvelle version)"
+        real_read = Path.read_text
+
+        def fake_read(self, *a, **k):
+            return _json.dumps(content) if self.name == "texts.json" else real_read(self, *a, **k)
+
+        with mock.patch.object(Path, "read_text", fake_read):
+            call_command("load_site_content", stdout=io.StringIO())
+        untouched.refresh_from_db()
+        edited.refresh_from_db()
+        self.assertEqual(untouched.fr, "Aide (nouvelle version)")
+        self.assertEqual(edited.fr, "Nos nouvelles")
+
+    def test_deleted_faq_question_is_not_recreated(self):
+        from vitrine.models import FAQItem
+
+        FAQItem.objects.filter(question_fr__startswith="Comment payer").delete()
+        call_command("load_site_content", stdout=io.StringIO())
+        self.assertFalse(FAQItem.objects.filter(question_fr__startswith="Comment payer").exists())
+
+
+class SeoTests(Base):
+    """Référencement : identité structurée, FAQ, offres d'emploi, vérification des moteurs."""
+
+    def jsonld(self, path):
+        body = self.client.get(path).content.decode()
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', body, re.S)
+        self.assertEqual(len(blocks), 1, path)
+        return json.loads(blocks[0])["@graph"], body
+
+    def test_organization_identity_on_every_page(self):
+        for lang in LANGUAGES:
+            for route in ROUTES:
+                graph, _ = self.jsonld(path_for(route, lang))
+                org = next(n for n in graph if n["@type"] == "Organization")
+                self.assertEqual(org["name"], "SMART MOVE")
+                self.assertIn("SmartMove", org["alternateName"])
+                self.assertEqual(org["address"]["addressCountry"], "CD")
+
+    def test_faq_and_breadcrumb(self):
+        graph, _ = self.jsonld("/fr/aide/")
+        faq = next(n for n in graph if n["@type"] == "FAQPage")
+        self.assertGreaterEqual(len(faq["mainEntity"]), 10)
+        crumbs = next(n for n in graph if n["@type"] == "BreadcrumbList")
+        self.assertEqual(crumbs["itemListElement"][-1]["name"], "Aide et FAQ")
+
+    def test_job_posting_for_google_jobs(self):
+        from vitrine.models import JobOffer
+
+        JobOffer.objects.create(slug="chef-operations", title_fr="Chef des opérations", description_fr="Mission",
+                                contract="cdi", is_published=True)
+        graph, _ = self.jsonld("/fr/carrieres/chef-operations/")
+        job = next(n for n in graph if n["@type"] == "JobPosting")
+        self.assertEqual(job["employmentType"], "FULL_TIME")
+        self.assertEqual(job["jobLocation"]["address"]["addressCountry"], "CD")
+
+    def test_structured_data_cannot_break_out_of_script(self):
+        Article.objects.create(slug="x", title_fr="</script><script>alert(1)</script>", summary_fr="s", body_fr="b", is_published=True)
+        _, body = self.jsonld("/fr/actualites/x/")
+        self.assertNotIn("<script>alert(1)", body)
+
+    def test_search_engine_verification_tags(self):
+        from vitrine.models import SiteSettings
+
+        s = SiteSettings.load()
+        s.google_site_verification, s.bing_site_verification = "abc123", "B1N6"
+        s.save()
+        body = self.client.get("/fr/").content.decode()
+        self.assertIn('<meta name="google-site-verification" content="abc123">', body)
+        self.assertIn('<meta name="msvalidate.01" content="B1N6">', body)
+
+
+class HardeningTests(Base):
+    def test_security_txt(self):
+        r = self.client.get("/.well-known/security.txt")
+        self.assertEqual(r.status_code, 200)
+        body = r.content.decode()
+        self.assertIn("Contact: ", body)
+        self.assertIn("Expires: ", body)
+
+    def test_extra_security_headers(self):
+        r = self.client.get("/fr/")
+        self.assertEqual(r["Cross-Origin-Resource-Policy"], "same-origin")
+        self.assertEqual(r["X-Permitted-Cross-Domain-Policies"], "none")
+
+    @override_settings(ADMIN_ALLOWED_IPS=["10.0.0.0/8"])
+    def test_admin_hidden_outside_allowed_ips(self):
+        admin = f"/{settings.ADMIN_PATH}login/"
+        self.assertEqual(self.client.get(admin, REMOTE_ADDR="203.0.113.9").status_code, 404)
+        self.assertEqual(self.client.get(admin, REMOTE_ADDR="10.1.2.3").status_code, 200)
+        self.assertEqual(self.client.get("/fr/", REMOTE_ADDR="203.0.113.9").status_code, 200)

@@ -66,6 +66,10 @@ def _secret_key():
 SECRET_KEY = _secret_key()
 IP_SALT = _env("IP_SALT") or SECRET_KEY
 
+# Adresse officielle du site (ex. smartmovecongo.com) : toute autre adresse autorisée (www…)
+# y est redirigée de façon permanente, pour que Google n'indexe qu'une seule adresse.
+CANONICAL_HOST = _env("CANONICAL_HOST", "").strip().lower()
+
 ALLOWED_HOSTS = _env_list("ALLOWED_HOSTS", "localhost,127.0.0.1" if DEBUG else "")
 CSRF_TRUSTED_ORIGINS = _env_list("CSRF_TRUSTED_ORIGINS")
 
@@ -75,6 +79,12 @@ PREVIEW_PASSWORD = _env("PREVIEW_PASSWORD", "")
 # Double authentification obligatoire pour l'administration (activée par défaut hors développement).
 REQUIRE_2FA = _env_bool("REQUIRE_2FA", not DEBUG)
 OTP_TOTP_ISSUER = "SMART MOVE"
+
+# Adresses IP autorisées à ouvrir l'administration (facultatif ; ex. « 41.243.0.0/16,102.1.2.3 »).
+# Vide = toutes, avec mot de passe + double authentification.
+ADMIN_ALLOWED_IPS = _env_list("ADMIN_ALLOWED_IPS")
+# Contact sécurité publié dans /.well-known/security.txt (sinon l'e-mail public des réglages, sinon la page Contact).
+SECURITY_CONTACT = _env("SECURITY_CONTACT", "")
 
 # Adresse de l'administration : non devinable, configurable par serveur.
 ADMIN_PATH = _env("ADMIN_PATH", "gestion/").strip("/") + "/"
@@ -97,6 +107,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "vitrine.middleware.SecurityHeadersMiddleware",
+    "vitrine.middleware.CanonicalHostMiddleware",
     "vitrine.preview.PreviewGateMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -107,6 +118,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "vitrine.middleware.SiteLanguageMiddleware",
+    "vitrine.middleware.AdminIPAllowlistMiddleware",
     "vitrine.middleware.AdminLoginThrottleMiddleware",
 ]
 
@@ -170,7 +182,11 @@ STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = Path(_env("STATIC_ROOT", str(BASE_DIR / "staticfiles")))
 STORAGES = {
-    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    # Images publiques (actualités) : lisibles par le serveur web (Caddy ou nginx).
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "OPTIONS": {"file_permissions_mode": 0o644, "directory_permissions_mode": 0o755},
+    },
     "staticfiles": {
         "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"
         if DEBUG
@@ -190,13 +206,13 @@ UPLOAD_MAX_BYTES = 5 * 1024 * 1024
 DATA_UPLOAD_MAX_MEMORY_SIZE = 3 * 1024 * 1024
 FILE_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024
 DATA_UPLOAD_MAX_NUMBER_FIELDS = 200
-FILE_UPLOAD_PERMISSIONS = 0o640
-FILE_UPLOAD_DIRECTORY_PERMISSIONS = 0o750
 
 # Anti-abus des formulaires.
 FORM_MIN_SECONDS = 3
 FORM_MAX_SECONDS = 4 * 3600
-FORM_RATE_PER_HOUR = 5
+# Par formulaire et par adresse IP. Volontairement large : à Kinshasa, de nombreux abonnés mobiles
+# partagent la même adresse IP publique. Les vraies barrières sont le champ piège et le délai minimum.
+FORM_RATE_PER_HOUR = 20
 ADMIN_LOGIN_MAX_ATTEMPTS = 10
 ADMIN_LOGIN_WINDOW_SECONDS = 15 * 60
 
@@ -204,6 +220,8 @@ ADMIN_LOGIN_WINDOW_SECONDS = 15 * 60
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_AGE = 8 * 3600
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True   # sessions = administration uniquement : fermées avec le navigateur
+SESSION_COOKIE_NAME = "sm_session"
 CSRF_COOKIE_SAMESITE = "Lax"
 X_FRAME_OPTIONS = "DENY"
 SECURE_CONTENT_TYPE_NOSNIFF = True

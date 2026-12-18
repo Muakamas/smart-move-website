@@ -33,6 +33,9 @@ class Text(models.Model):
     en_review = models.BooleanField("anglais à relire", default=True)
     ln_review = models.BooleanField("lingala à relire", default=True)
     note = models.CharField("contexte pour le traducteur", max_length=300, blank=True)
+    # Empreinte du texte de départ chargé en dernier : permet de mettre à jour les textes
+    # que l'équipe n'a pas modifiés, sans jamais écraser ceux qu'elle a modifiés.
+    seed_hash = models.CharField(max_length=64, blank=True, editable=False)
     updated_at = models.DateTimeField("modifié le", auto_now=True)
 
     class Meta:
@@ -47,13 +50,18 @@ class Text(models.Model):
     def __str__(self):
         return self.key
 
+    def content_hash(self):
+        import hashlib
+
+        return hashlib.sha256("\x1f".join([self.fr, self.en, self.ln]).encode()).hexdigest()
+
 
 class SiteSettings(models.Model):
     """Coordonnées et interrupteurs du site (un seul enregistrement)."""
 
     APP_WAITLIST = "waitlist"
     APP_AVAILABLE = "available"
-    APP_STATUS = [(APP_WAITLIST, "Pas encore publique : liste d'attente"), (APP_AVAILABLE, "Disponible : afficher les liens")]
+    APP_STATUS = [(APP_WAITLIST, "Pas encore publique : liste d'attente"), (APP_AVAILABLE, "Ouverte au public : boutons « Ouvrir l'application »")]
 
     contact_email = models.EmailField("e-mail public", blank=True)
     contact_phone = models.CharField("téléphone public", max_length=30, blank=True)
@@ -69,7 +77,18 @@ class SiteSettings(models.Model):
     app_status = models.CharField("état de l'application", max_length=20, choices=APP_STATUS, default=APP_WAITLIST)
     android_url = models.URLField("lien Google Play", blank=True)
     ios_url = models.URLField("lien App Store", blank=True)
-    web_app_url = models.URLField("lien de l'application web", blank=True)
+    web_app_url = models.URLField(
+        "adresse de l'application", blank=True,
+        help_text="Ex. https://app.smartmovecongo.com — jamais l'adresse de test.",
+    )
+    google_site_verification = models.CharField(
+        "code de vérification Google Search Console", max_length=100, blank=True,
+        help_text="Seulement le code (contenu de la balise meta google-site-verification).",
+    )
+    bing_site_verification = models.CharField(
+        "code de vérification Bing Webmaster Tools", max_length=100, blank=True,
+        help_text="Seulement le code (contenu de la balise meta msvalidate.01).",
+    )
     show_indicative_prices = models.BooleanField(
         "afficher des tarifs indicatifs", default=False,
         help_text="À n'activer qu'après validation des tarifs par le fondateur.",
@@ -86,6 +105,23 @@ class SiteSettings(models.Model):
 
     def __str__(self):
         return "Réglages du site"
+
+    def clean(self):
+        from urllib.parse import urlparse
+
+        if self.web_app_url:
+            parsed = urlparse(self.web_app_url)
+            if parsed.scheme != "https":
+                raise ValidationError({"web_app_url": "L'adresse de l'application doit commencer par https://"})
+            if (parsed.hostname or "").startswith(("test.", "staging.", "recette.", "demo.")):
+                raise ValidationError({"web_app_url": "Adresse de test : le site public doit renvoyer vers l'application officielle."})
+        if self.app_status == self.APP_AVAILABLE and not self.web_app_url:
+            raise ValidationError({"app_status": "Renseignez d'abord l'adresse de l'application."})
+
+    @property
+    def app_open(self):
+        """L'application est ouverte au public : les boutons du site y mènent directement."""
+        return self.app_status == self.APP_AVAILABLE and bool(self.web_app_url)
 
     def save(self, *args, **kwargs):
         self.pk = 1
@@ -273,3 +309,16 @@ class JobOffer(models.Model):
     @property
     def is_open(self):
         return self.is_published and (self.closes_on is None or self.closes_on >= timezone.localdate())
+
+
+class SeedLog(models.Model):
+    """Contenus de départ déjà livrés une fois : une question supprimée par l'équipe n'est jamais recréée."""
+
+    kind = models.CharField(max_length=20)
+    key = models.CharField(max_length=300)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = [("kind", "key")]
+        verbose_name = "contenu de départ livré"
+        verbose_name_plural = "contenus de départ livrés"

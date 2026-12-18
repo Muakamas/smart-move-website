@@ -23,7 +23,7 @@
           <li><a href="{% url_for 'drivers' %}">{% t "nav.drivers" %}</a></li>
           <li><a href="{% url_for 'owners' %}">{% t "nav.owners" %}</a></li>
           <li><a href="{% url_for 'careers' %}">{% t "nav.careers" %}</a></li>
-          <li><a href="{% url_for 'app' %}">{% t "nav.cta_app" %}</a></li>
+          <li><a href="{% if settings_site.app_open %}{{ settings_site.web_app_url }}{% else %}{% url_for 'app' %}{% endif %}">{% t "footer.app" %}</a></li>
         </ul>
       </div>
       <div>

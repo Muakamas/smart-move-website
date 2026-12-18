@@ -1,26 +1,43 @@
 {% extends "base.html" %}
 {% block content %}
 {% include "partials/page_hero.html" with p="app.hero" %}
+{% if settings_site.app_open %}
 <section class="section">
   <div class="container split split--top">
     <div>
-      {% if settings_site.app_status == "available" %}
-      <h2>{% t "app.available.title" %}</h2>
-      <p class="lead">{% t "app.available.lead" %}</p>
+      <span class="eyebrow">{% t "app.open.eyebrow" %}</span>
+      <h2>{% t "app.open.title" %}</h2>
+      <p class="lead">{% t "app.open.lead" %}</p>
       <div class="actions">
-        {% if settings_site.android_url %}<a class="btn btn--primary" href="{{ settings_site.android_url }}" rel="noopener">{% icon "download" %} Google Play</a>{% endif %}
-        {% if settings_site.ios_url %}<a class="btn btn--primary" href="{{ settings_site.ios_url }}" rel="noopener">{% icon "download" %} App Store</a>{% endif %}
-        {% if settings_site.web_app_url %}<a class="btn btn--outline" href="{{ settings_site.web_app_url }}" rel="noopener">{% icon "globe" %} {% t "app.available.web" %}</a>{% endif %}
+        <a class="btn btn--primary" href="{{ settings_site.web_app_url }}" rel="noopener">{% icon "phone" %} {% t "nav.cta_open_app" %}</a>
+        {% if settings_site.android_url %}<a class="btn btn--outline" href="{{ settings_site.android_url }}" rel="noopener">{% icon "download" %} Google Play</a>{% endif %}
+        {% if settings_site.ios_url %}<a class="btn btn--outline" href="{{ settings_site.ios_url }}" rel="noopener">{% icon "download" %} App Store</a>{% endif %}
       </div>
-      {% else %}
+      <p class="small muted mt-l">{% t "app.open.address" %} <strong>{{ settings_site.web_app_url }}</strong></p>
+      {% if settings_site.contact_phone %}<div class="notice">{% icon "call" %}<p>{% t "app.open.phone" %} <a href="tel:{{ settings_site.contact_phone|cut:' ' }}">{{ settings_site.contact_phone }}</a></p></div>{% endif %}
+    </div>
+    <div class="grid">
+      <div class="card"><span class="card-icon">{% icon "download" %}</span><h3>{% t "app.install.title" %}</h3>
+        <p><strong>Android</strong> — {% t "app.install.android" %}</p>
+        <p><strong>iPhone</strong> — {% t "app.install.iphone" %}</p></div>
+      <div class="card"><span class="card-icon card-icon--green">{% icon "user" %}</span><h3>{% t "app.account.title" %}</h3>
+        <ul class="checklist">{% for i in "1 2 3"|split %}<li>{% icon "check" %}<span>{% t "app.account.p"|add:i %}</span></li>{% endfor %}</ul>
+        <p class="small">{% t "app.account.partner" %}</p></div>
+    </div>
+  </div>
+</section>
+{% else %}
+<section class="section">
+  <div class="container split split--top">
+    <div>
       <span class="eyebrow">{% t "app.waitlist.eyebrow" %}</span>
       <h2>{% t "app.waitlist.title" %}</h2>
       <p class="lead">{% t "app.waitlist.lead" %}</p>
-      {% endif %}
       <ul class="checklist mt-l">{% for i in "1 2 3"|split %}<li>{% icon "check" %}<span>{% t "app.features.p"|add:i %}</span></li>{% endfor %}</ul>
       <p class="small muted">{% t "app.features.note" %}</p>
     </div>
     <div>{% include "partials/form.html" with title_key="app.form.title" intro_key="app.form.intro" submit_key="app.form.submit" %}</div>
   </div>
 </section>
+{% endif %}
 {% endblock %}

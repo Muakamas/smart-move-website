@@ -4,16 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% with title_key="meta."|add:route|add:".title" desc_key="meta."|add:route|add:".description" %}
-<title>{% block title %}{% if route == "home" %}SMART MOVE — {% t "common.signature_text" %}{% else %}{% t title_key %} | SMART MOVE{% endif %}{% endblock %}</title>
+<title>{% block title %}{% if route == "home" %}{% t "meta.home.title" %} | Mobility made smart{% else %}{% t title_key %} | SMART MOVE{% endif %}{% endblock %}</title>
 <meta name="description" content="{% block description %}{% t desc_key %}{% endblock %}">
 {% endwith %}
 <meta name="theme-color" content="#0073C6">
+{% if settings_site.google_site_verification %}<meta name="google-site-verification" content="{{ settings_site.google_site_verification }}">
+{% endif %}{% if settings_site.bing_site_verification %}<meta name="msvalidate.01" content="{{ settings_site.bing_site_verification }}">
+{% endif %}
 {% for alt in alternates %}<link rel="alternate" hreflang="{{ alt.info.html }}" href="{{ request.scheme }}://{{ request.get_host }}{{ alt.path }}">
 {% endfor %}{% for alt in alternates %}{% if alt.code == "fr" %}<link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}{{ alt.path }}">{% endif %}{% endfor %}
 <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
 <meta property="og:site_name" content="SMART MOVE">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{{ lang_info.og }}">
+{% for code, info in languages.items %}{% if code != lang %}<meta property="og:locale:alternate" content="{{ info.og }}">
+{% endif %}{% endfor %}
 {% with title_key="meta."|add:route|add:".title" desc_key="meta."|add:route|add:".description" %}
 <meta property="og:title" content="{% block og_title %}{% if route == "home" %}SMART MOVE — MOBILITY MADE SMART{% else %}{% t title_key %} | SMART MOVE{% endif %}{% endblock %}">
 <meta property="og:description" content="{% block og_description %}{% t desc_key %}{% endblock %}">
@@ -29,6 +34,7 @@
 <link rel="icon" href="{% static 'img/favicon.png' %}" type="image/png">
 <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
 <script src="{% static 'js/site.js' %}" defer></script>
+{% block structured_data %}{% structured_data %}{% endblock %}
 </head>
 <body>
 <a class="skip" href="#contenu">{% t "common.skip" %}</a>

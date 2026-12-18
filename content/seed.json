@@ -35,9 +35,9 @@
    "question_fr": "Comment utiliser les services SMART MOVE ?",
    "question_en": "How can I use SMART MOVE services?",
    "question_ln": "Ndenge nini nakoki kosalela SMART MOVE ?",
-   "answer_fr": "L'application SMART MOVE n'est pas encore ouverte au public. Inscrivez-vous sur la liste d'attente pour être informé de son lancement dans votre zone. Les entreprises peuvent déjà nous présenter leurs besoins.",
-   "answer_en": "The SMART MOVE app is not yet open to the public. Join the waiting list to be told when it launches in your area. Businesses can already tell us about their needs.",
-   "answer_ln": "Application efungwami naino te. Komikoma na liste ya kozela. Ba entreprise bakoki kolobela biso bamposa na bango sik'oyo.",
+   "answer_fr": "Depuis l'application SMART MOVE (bouton en haut du site), ou par téléphone auprès de notre service client. Si l'application n'est pas encore ouverte dans votre zone, inscrivez-vous sur la liste d'attente pour être prévenu. Les entreprises peuvent aussi nous présenter leurs besoins sur la page dédiée.",
+   "answer_en": "Through the SMART MOVE app (button at the top of the website), or by phone with our customer service. If the app is not yet open in your area, join the waiting list to be notified. Businesses can also tell us about their needs on the dedicated page.",
+   "answer_ln": "Na application ya SMART MOVE (bouton na likolo ya site), to na telefone epai ya service client na biso. Soki application efungwami naino te na esika na yo, komikoma na liste ya kozela.",
    "order": 40
   },
   {
@@ -45,9 +45,9 @@
    "question_fr": "Comment le prix est-il fixé ?",
    "question_en": "How is the price set?",
    "question_ln": "Ntalo esalemaka ndenge nini ?",
-   "answer_fr": "Le prix dépend notamment du service, du type de véhicule et du trajet. Il vous est présenté avant que vous confirmiez la prestation.",
-   "answer_en": "The price depends in particular on the service, the vehicle type and the route. It is shown to you before you confirm the service.",
-   "answer_ln": "Ntalo etali mosala, motindo ya motuka mpe nzela. Emonisamaka liboso ya kondima.",
+   "answer_fr": "Le prix est estimé selon le tarif publié par SMART MOVE, en fonction notamment du service, du type de véhicule et du trajet. Il s'affiche dans l'application avant que vous confirmiez la course.",
+   "answer_en": "The price is estimated from the rates published by SMART MOVE, depending in particular on the service, the vehicle type and the route. It is shown in the app before you confirm the trip.",
+   "answer_ln": "Ntalo ekanisamaka engebene na tarif ya SMART MOVE, na kotala mosala, motuka mpe nzela. Emonanaka na application liboso ya kondima.",
    "order": 50
   },
   {
@@ -119,6 +119,66 @@
    "answer_en": "We only use your information to process your request. Documents sent with an application are stored securely and only viewed by authorised staff. See our privacy policy.",
    "answer_ln": "Tosalelaka basango na yo kaka mpo na esengi na yo. Mikanda ebatelamaka malamu.",
    "order": 120
+  },
+  {
+   "category": "clients",
+   "question_fr": "Faut-il télécharger une application ?",
+   "question_en": "Do I need to download an app?",
+   "question_ln": "Esengeli kokitisa application ?",
+   "answer_fr": "Non. L'application SMART MOVE s'ouvre dans le navigateur de votre téléphone. Vous pouvez l'ajouter à l'écran d'accueil pour la retrouver comme une application classique : la page « Application » du site explique comment faire.",
+   "answer_en": "No. The SMART MOVE app opens in your phone's browser. You can add it to your home screen to use it like a regular app: the “App” page of the website explains how.",
+   "answer_ln": "Te. Application ya SMART MOVE efungwamaka na navigateur ya telefone na yo. Okoki kotia yango na écran ya liboso : lokasa « Application » elimboli ndenge nini.",
+   "order": 130
+  },
+  {
+   "category": "clients",
+   "question_fr": "Comment créer mon compte ?",
+   "question_en": "How do I create my account?",
+   "question_ln": "Ndenge nini kosala compte na ngai ?",
+   "answer_fr": "Dans l'application, touchez « Créer un compte client ou partenaire », puis indiquez votre nom, votre numéro de téléphone et un code personnel à 4 chiffres. Gardez ce code pour vous : il protège votre compte.",
+   "answer_en": "In the app, tap “Create a customer or partner account”, then enter your name, phone number and a personal 4-digit code. Keep this code to yourself: it protects your account.",
+   "answer_ln": "Na application, finá « Créer un compte client ou partenaire », sima koma kombo, nimero ya telefone mpe code ya chiffres 4. Batela code yango : ebatelaka compte na yo.",
+   "order": 140
+  },
+  {
+   "category": "clients",
+   "question_fr": "Puis-je commander par téléphone ?",
+   "question_en": "Can I book by phone?",
+   "question_ln": "Nakoki kosenga na telefone ?",
+   "answer_fr": "Oui. Notre service client peut enregistrer votre demande par téléphone. Le numéro est indiqué sur la page Contact.",
+   "answer_en": "Yes. Our customer service can take your request by phone. The number is shown on the Contact page.",
+   "answer_ln": "Iyo. Service client na biso ekoki kokoma esengi na yo na telefone. Nimero ezali na lokasa Contact.",
+   "order": 150
+  },
+  {
+   "category": "clients",
+   "question_fr": "Que se passe-t-il si aucun véhicule n'est disponible ?",
+   "question_en": "What happens if no vehicle is available?",
+   "question_ln": "Soki motuka moko te ezali, nini esalemaka ?",
+   "answer_fr": "L'application peut vous montrer des véhicules actuellement occupés, avec un délai estimé. Vous pouvez indiquer votre intérêt et attendre : le chauffeur confirme après sa course en cours.",
+   "answer_en": "The app can show vehicles that are currently busy, with an estimated wait. You can register your interest and wait: the driver confirms after finishing the current trip.",
+   "answer_ln": "Application ekoki kolakisa yo mituka oyo ezali na mosala, na ntango ekanisami. Okoki kolakisa mposa na yo mpe kozela : chauffeur akondima sima ya mobembo na ye.",
+   "order": 160
+  },
+  {
+   "category": "clients",
+   "question_fr": "Comment payer ma course ?",
+   "question_en": "How do I pay for my trip?",
+   "question_ln": "Ndenge nini kofuta mobembo ?",
+   "answer_fr": "Le paiement se fait directement auprès du chauffeur, à la fin de la course, au prix estimé affiché avant votre confirmation. Le paiement dans l'application n'est pas encore disponible.",
+   "answer_en": "Payment is made directly to the driver at the end of the trip, at the estimated price shown before you confirmed. In-app payment is not available yet.",
+   "answer_ln": "Ofutaka chauffeur mbala moko na suka ya mobembo, na ntalo oyo emonisamaki liboso ya kondima. Kofuta na application ezali naino te.",
+   "order": 170
+  },
+  {
+   "category": "safety",
+   "question_fr": "Puis-je partager ma course avec un proche ?",
+   "question_en": "Can I share my trip with someone close?",
+   "question_ln": "Nakoki kokabola mobembo na ngai na moto ya libota ?",
+   "answer_fr": "Oui. Depuis l'application, vous pouvez envoyer à un proche un lien privé qui lui permet de suivre les étapes de votre course, sans créer de compte.",
+   "answer_en": "Yes. From the app, you can send someone close a private link that lets them follow the steps of your trip, without creating an account.",
+   "answer_ln": "Iyo. Na application, okoki kotindela moto ya libota lien ya sekele mpo alanda ba étape ya mobembo na yo, kozanga kosala compte.",
+   "order": 180
   }
  ],
  "legal": [

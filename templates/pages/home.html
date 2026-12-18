@@ -7,7 +7,7 @@
       <h1>{% t "home.hero.title_a" %} <span>{% t "home.hero.title_b" %}</span> {% t "home.hero.title_c" %} <em>{% t "home.hero.title_d" %}</em></h1>
       <p class="lead">{% t "home.hero.lead" %}</p>
       <div class="actions">
-        <a class="btn btn--primary" href="{% url_for 'app' %}">{% t "home.hero.cta_primary" %} {% icon "arrow" %}</a>
+        {% if settings_site.app_open %}<a class="btn btn--primary" href="{{ settings_site.web_app_url }}" rel="noopener">{% t "home.hero.cta_open" %} {% icon "arrow" %}</a>{% else %}<a class="btn btn--primary" href="{% url_for 'app' %}">{% t "home.hero.cta_primary" %} {% icon "arrow" %}</a>{% endif %}
         <a class="btn btn--outline" href="{% url_for 'services' %}">{% t "home.hero.cta_secondary" %}</a>
       </div>
       <p class="hero-note">{% icon "pin" %}<span>{% t "home.hero.note" %}</span></p>
@@ -85,7 +85,7 @@
       <h2>{% t "home.aud.title" %}</h2>
     </div>
     <div class="grid grid-4">
-      <a class="card card--link" href="{% url_for 'app' %}"><span class="card-icon">{% icon "user" %}</span><h3>{% t "home.aud.clients.title" %}</h3><p>{% t "home.aud.clients.body" %}</p><span class="link-arrow">{% t "home.aud.clients.cta" %} {% icon "arrow" %}</span></a>
+      <a class="card card--link" href="{% url_for 'app' %}"><span class="card-icon">{% icon "user" %}</span><h3>{% t "home.aud.clients.title" %}</h3><p>{% t "home.aud.clients.body" %}</p><span class="link-arrow">{% if settings_site.app_open %}{% t "home.aud.clients.cta_open" %}{% else %}{% t "home.aud.clients.cta" %}{% endif %} {% icon "arrow" %}</span></a>
       <a class="card card--link" href="{% url_for 'drivers' %}"><span class="card-icon card-icon--green">{% icon "steering" %}</span><h3>{% t "home.aud.drivers.title" %}</h3><p>{% t "home.aud.drivers.body" %}</p><span class="link-arrow">{% t "home.aud.drivers.cta" %} {% icon "arrow" %}</span></a>
       <a class="card card--link" href="{% url_for 'owners' %}"><span class="card-icon">{% icon "key" %}</span><h3>{% t "home.aud.owners.title" %}</h3><p>{% t "home.aud.owners.body" %}</p><span class="link-arrow">{% t "home.aud.owners.cta" %} {% icon "arrow" %}</span></a>
       <a class="card card--link" href="{% url_for 'business' %}"><span class="card-icon card-icon--green">{% icon "building" %}</span><h3>{% t "home.aud.business.title" %}</h3><p>{% t "home.aud.business.body" %}</p><span class="link-arrow">{% t "home.aud.business.cta" %} {% icon "arrow" %}</span></a>

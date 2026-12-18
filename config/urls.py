@@ -18,6 +18,7 @@ urlpatterns = [
     path("", views.root, name="root"),
     path("robots.txt", views.robots),
     path("sitemap.xml", views.sitemap),
+    path(".well-known/security.txt", views.security_txt),
     path(f"{settings.ADMIN_PATH}documents/<int:pk>/", download_document, name="private-document"),
     path(f"{settings.ADMIN_PATH}double-authentification/", twofa.two_factor_view, name="admin-2fa"),
     path(f"{settings.ADMIN_PATH}codes-de-secours/", twofa.backup_codes_view, name="admin-backup-codes"),

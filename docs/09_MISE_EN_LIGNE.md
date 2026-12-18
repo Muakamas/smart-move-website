@@ -1,157 +1,122 @@
-# 09 — Mettre le site en ligne
+# 09 — Mettre le site en ligne sur smartmovecongo.com
 
-**Objectif** : le site tourne sur un serveur réel, d'abord en **préproduction privée** (mot de passe, invisible pour Google), puis **ouvert au public** quand le domaine et les mentions légales sont prêts. Le site est indépendant de l'application : il peut vivre seul en attendant son lancement.
+**Situation** : le site s'installe sur **le serveur qui héberge déjà la plateforme SMART MOVE**. Le site public est servi sur **https://smartmovecongo.com** ; `www.smartmovecongo.com` y est redirigé. L'application est servie sur **https://app.smartmovecongo.com** et gérée séparément.
 
-**Durée** : environ 1 heure la première fois. **Coût** : un petit serveur virtuel (VPS) coûte environ 5 à 10 USD par mois. Ces prix sont à vérifier chez l'hébergeur au moment de la commande.
+**Garanties des scripts** : le site s'ajoute **à côté** de la plateforme.
+- La configuration existante du serveur web n'est jamais remplacée : le site a son propre fichier.
+- Chaque fichier modifié est sauvegardé et validé avant d'être rechargé. En cas d'erreur, tout est remis en l'état.
+- Le rechargement se fait à chaud : la plateforme n'est pas interrompue.
+- Les autres services ne sont pas mis à jour, et le pare-feu n'est pas activé d'office.
+- Le site a son propre utilisateur (`smartmove-site`), ses propres dossiers, son propre port interne et ses propres sauvegardes.
 
-## 1. Choisir et commander le serveur
+> Faites la première installation **avec une personne qui connaît le serveur de la plateforme**, ou avec mon appui en direct.
 
-Tout VPS sous **Ubuntu 24.04** convient. Hébergeurs connus, à comparer au moment de commander (prix, moyens de paiement acceptés, facturation) :
+## Étape 0 — DNS chez le fournisseur du domaine
 
-| Hébergeur | Offre d'entrée à regarder | Remarque |
+Dans la zone DNS de `smartmovecongo.com`, créez ou vérifiez ces enregistrements **A**, tous vers l'adresse IP du serveur :
+
+| Nom | Type | Valeur |
 |---|---|---|
-| Hetzner Cloud | Petite instance partagée (2 vCPU, 4 Go) | Très bon rapport qualité/prix, centres en Allemagne et Finlande |
-| OVHcloud | VPS d'entrée de gamme | Interface en français, centres en France |
-| DigitalOcean | Droplet de base (1 Go) | Interface simple, paiement par carte |
-| Contabo | VPS S | Prix bas, support plus lent |
+| `@` (smartmovecongo.com) | A | IP du serveur |
+| `www` | A | IP du serveur |
+| `app` | A | IP du serveur (pour l'application) |
 
-**Configuration à choisir à la commande**
-- Système : **Ubuntu 24.04 LTS**.
-- Taille : **1 à 2 Go de mémoire** suffisent largement pour le site.
-- Centre de données : **Europe**. La latence depuis Kinshasa y est acceptable pour un site vitrine.
-- **Activer l'option de sauvegarde ou d'instantanés** de l'hébergeur (environ 20 % du prix). C'est la copie **hors du serveur**, en plus des sauvegardes quotidiennes faites par le site lui-même.
-- Accès : si l'hébergeur propose une **clé SSH** et que vous savez l'utiliser, choisissez-la. Sinon, il vous envoie un **mot de passe root** par e-mail.
+**Attention** : si `smartmovecongo.com` est **déjà utilisé par la plateforme** (par exemple comme adresse de l'application), il faut d'abord déplacer l'application sur `app.smartmovecongo.com`. C'est une opération sur la plateforme, à faire séparément. Le script le détecte et s'arrête sans rien casser.
 
-Notez l'**adresse IP** du serveur (par exemple `203.0.113.5`).
+## Étape 1 — Se connecter au serveur
 
-## 2. Se connecter au serveur depuis Windows
-
-Ouvrez **PowerShell** (normalement, pas en administrateur) :
-
+Depuis PowerShell sur votre ordinateur :
 ```
-ssh root@203.0.113.5
+ssh root@IP-DU-SERVEUR
 ```
+Remplacez par l'adresse du serveur. Ne collez **jamais** cette adresse ni de mot de passe dans un message public.
 
-Remplacez par votre adresse IP. À la première connexion, tapez `yes` pour accepter l'empreinte du serveur, puis le mot de passe root. Le mot de passe ne s'affiche pas pendant la saisie. Vous êtes connecté quand l'invite devient `root@…:~#`.
+## Étape 2 — Envoyer les scripts
 
-## 3. Envoyer le kit d'installation sur le serveur
-
-Dans une **seconde** fenêtre PowerShell, sur votre ordinateur, depuis le dossier du site (voir [08](08_TESTER_EN_LOCAL.md) pour le récupérer) :
-
+Dans une **seconde** fenêtre PowerShell, sur votre ordinateur :
 ```
 cd $HOME\Documents\smart-move-website
 git pull
-scp -r deploy root@203.0.113.5:/root/deploy
+scp -r deploy root@IP-DU-SERVEUR:/root/deploy-site
 ```
 
-## 4. Lancer l'installation
+## Étape 3 — Diagnostic (lecture seule, ne modifie rien)
 
-Dans la fenêtre connectée au serveur :
+Sur le serveur :
+```
+bash /root/deploy-site/diagnostic-serveur.sh
+```
+Il affiche :
+- le serveur web en place (Caddy, nginx, Docker…) ;
+- les adresses déjà servies ;
+- les ports occupés ;
+- l'état du DNS de `smartmovecongo.com`.
+
+Il n'affiche **aucun secret**. **Envoyez-moi le résultat complet avant d'aller plus loin** : je confirme que l'installation automatique convient à ce serveur.
+
+| Serveur web détecté | Ce que fait l'installation |
+|---|---|
+| **Caddy** | Ajoute le fichier `/etc/caddy/smartmove-site.caddy` et une ligne `import` dans le Caddyfile, valide, puis recharge à chaud |
+| **nginx** | Ajoute `/etc/nginx/sites-available/smartmove-site.conf`, valide (`nginx -t`), recharge, puis obtient le certificat HTTPS (certbot) |
+| **Aucun** | Installe Caddy, avec HTTPS automatique |
+| Apache ou Docker sur les ports web | **S'arrête sans rien modifier** : intégration à faire à la main, avec moi |
+
+## Étape 4 — Installation
 
 ```
-bash /root/deploy/installer-serveur.sh
+bash /root/deploy-site/installer-serveur.sh
 ```
 
-Le script fait tout, en 9 étapes affichées à l'écran :
-- mises à jour du système et mises à jour de sécurité automatiques ;
-- pare-feu ;
-- utilisateur dédié ;
-- installation du site ;
-- HTTPS automatique (Caddy) ;
-- sauvegarde quotidienne (30 jours conservés).
+Deux moments vous demandent une action :
 
-**Deux moments vous demandent une action :**
+1. **Clé d'accès au dépôt** (lecture seule).
+    1. Le script affiche une clé `ssh-ed25519 …`.
+    2. Sur GitHub, ouvrez le dépôt **smart-move-website**, puis **Settings → Deploy keys → Add deploy key**. Title : `serveur site SMART MOVE`. Collez la clé, **sans cocher** « Allow write access ».
+    3. Revenez dans le terminal et appuyez sur **Entrée**.
+2. **Compte administrateur du fondateur** : un identifiant, un e-mail et un mot de passe d'au moins 12 caractères.
 
-1. **Autoriser le serveur à lire le dépôt GitHub** (il est privé). Le script affiche une clé commençant par `ssh-ed25519 …`.
-    1. Sur GitHub, ouvrez le dépôt `smart-move-website`, puis **Settings → Deploy keys → Add deploy key**.
-    2. Title : `serveur site SMART MOVE`. Collez la clé. **Ne cochez pas** « Allow write access ».
-    3. Cliquez sur **Add key**, puis revenez dans PowerShell et appuyez sur **Entrée**.
+Avec nginx, le script demande aussi un e-mail pour les alertes du certificat HTTPS.
 
-    Le serveur n'a accès qu'au dépôt du site, en lecture seule. Il n'a aucun accès à la plateforme. Si la clé n'est pas encore active, le script la réaffiche et attend.
-2. **Créer le compte administrateur du fondateur** : un identifiant, un e-mail et un mot de passe d'au moins 12 caractères.
+À la fin, **copiez le récapitulatif dans un endroit sûr** : adresse de l'administration et mot de passe de préproduction.
 
-À la fin, le script affiche un récapitulatif. **Copiez-le dans un endroit sûr** :
+## Étape 5 — Vérifications
 
-```
-Site            : https://203-0-113-5.sslip.io/
-Administration  : https://203-0-113-5.sslip.io/gestion-xxxxxxxxxx/   (adresse confidentielle)
-PRÉPRODUCTION   : identifiant « smartmove », mot de passe : xxxxxxxx
-```
+1. https://smartmovecongo.com demande l'identifiant `smartmove` et le mot de passe de préproduction.
+2. https://www.smartmovecongo.com redirige vers https://smartmovecongo.com.
+3. **L'application fonctionne toujours** sur son adresse habituelle.
+4. Administration : à la première connexion, activez la **double authentification** (QR code, puis 10 codes de secours à noter).
+5. **Réglages du site** :
+   - coordonnées publiques, réseaux sociaux ;
+   - **adresse de l'application** `https://app.smartmovecongo.com`. Les adresses de test sont refusées.
+   - Quand l'application est ouverte au public sur cette adresse : **État de l'application = « Ouverte au public »**. Tous les boutons du site deviennent alors « Ouvrir l'application ».
 
-Sans nom de domaine, le site reçoit une **adresse provisoire** en `…sslip.io`, déjà en **HTTPS**. Elle sert à travailler en attendant le vrai domaine.
+## Étape 6 — Ouverture au public
 
-## 5. Premières vérifications
+Quand la liste suivante est complète :
+- [ ] mentions légales et confidentialité complétées, puis case « validé par un juriste » cochée ;
+- [ ] coordonnées publiques renseignées ;
+- [ ] engagements de confiance et phrase sur le paiement validés (voir [05](05_DECISIONS_EN_ATTENTE.md)) ;
+- [ ] lingala relu.
 
-1. Ouvrez l'adresse du site. Le navigateur demande l'identifiant `smartmove` et le mot de passe de préproduction.
-2. Ouvrez l'adresse de l'administration et connectez-vous. **À la première connexion**, la double authentification s'active :
-    1. Installez **Google Authenticator** ou **Microsoft Authenticator** sur votre téléphone.
-    2. Scannez le QR code, puis saisissez le code à six chiffres.
-    3. **Notez les 10 codes de secours** affichés. Ils ne seront plus jamais montrés, et ce sont eux qui vous dépanneront si vous perdez votre téléphone.
-3. Dans l'administration, allez dans **Réglages du site** et saisissez les coordonnées publiques dont vous disposez.
-
-Pour chaque membre de l'équipe : créez son compte (Utilisateurs → Ajouter, « Statut équipe », groupe Éditeur, Recrutement ou Commercial). Il activera sa double authentification à sa première connexion.
-
-## 6. Quand le domaine est acheté
-
-1. Chez le vendeur du domaine, dans la **zone DNS**, créez deux enregistrements **A** :
-    - `@` (le domaine nu) vers l'adresse IP du serveur ;
-    - `www` vers l'adresse IP du serveur.
-2. Attendez que le DNS se propage, de quelques minutes à quelques heures.
-3. Sur le serveur :
-   ```
-   bash /srv/smartmove-site/repo/deploy/changer-domaine.sh smartmove.cd www.smartmove.cd
-   ```
-   Remplacez par votre domaine. Le certificat HTTPS est obtenu automatiquement.
-
-## 7. Ouvrir le site au public
-
-À faire **seulement** quand cette liste est complète :
-
-- [ ] Mentions légales et politique de confidentialité complétées, puis case « validé par un juriste » cochée dans l'administration (D-02, D-03)
-- [ ] Coordonnées publiques renseignées (D-04)
-- [ ] Engagements de confiance validés (D-06)
-- [ ] Lingala relu par un locuteur (D-13)
-- [ ] Domaine définitif en place (§6)
-- [ ] Données de démonstration absentes (elles ne sont jamais chargées sur le serveur)
-
-Puis, sur le serveur :
 ```
 bash /srv/smartmove-site/repo/deploy/preproduction.sh off
 ```
-Pour refermer le site en cas de besoin : la même commande avec `on`, qui affiche un nouveau mot de passe.
+Faites ensuite les démarches du guide [10_REFERENCEMENT.md](10_REFERENCEMENT.md) (Search Console, fiche Google).
 
-## 8. Mettre à jour le site plus tard
+## Plus tard
 
-Quand une nouvelle version est prête sur la branche :
-```
-bash /srv/smartmove-site/repo/deploy/mettre-a-jour.sh
-```
-Le script fait une sauvegarde, récupère le code, met à jour la base, puis redémarre le site. Vos contenus et vos demandes sont conservés.
-
-## 9. En cas de problème
-
-| Situation | Que faire |
+| Besoin | Commande (sur le serveur) |
 |---|---|
-| Le site affiche une erreur après une mise à jour | `journalctl -u smartmove-site -n 50` puis m'envoyer le résultat |
-| Le certificat HTTPS n'arrive pas | Vérifier que le DNS pointe bien vers l'IP (§6) ; `journalctl -u caddy -n 50` |
-| Un membre de l'équipe a perdu son téléphone et ses codes de secours | `cd /srv/smartmove-site/repo && sudo -u smartmove /srv/smartmove-site/venv/bin/python manage.py reset_2fa IDENTIFIANT`. Il réactivera la double authentification à sa connexion suivante |
-| Restaurer une sauvegarde | Fichiers datés dans `/var/backups/smartmove-site/` (base `site-AAAA-MM-JJ.sqlite3`, documents `fichiers-AAAA-MM-JJ.tar.gz`) : me contacter avant de restaurer |
-| Mot de passe de préproduction perdu | `bash /srv/smartmove-site/repo/deploy/preproduction.sh on` (nouveau mot de passe) |
+| Mettre à jour le site | `bash /srv/smartmove-site/repo/deploy/mettre-a-jour.sh` |
+| Changer ou ajouter un domaine | `bash /srv/smartmove-site/repo/deploy/changer-domaine.sh smartmovecongo.com www.smartmovecongo.com` |
+| Refermer le site (nouveau mot de passe) | `bash /srv/smartmove-site/repo/deploy/preproduction.sh on` |
+| Membre de l'équipe sans téléphone ni codes de secours | `cd /srv/smartmove-site/repo && sudo -u smartmove-site /srv/smartmove-site/venv/bin/python manage.py reset_2fa IDENTIFIANT` |
+| Voir les erreurs du site | `journalctl -u smartmove-site -n 50` |
+| Restreindre l'administration à certaines adresses IP | Ajouter `SM_ADMIN_ALLOWED_IPS=…` dans `/srv/smartmove-site/repo/.env`, puis `systemctl restart smartmove-site` |
 
-## 10. Serveur déjà installé depuis l'ancien dépôt (plateforme)
+Sauvegardes : chaque jour dans `/var/backups/smartmove-site/` (30 jours). Ajoutez une copie **hors du serveur** (option de sauvegarde de l'hébergeur).
 
-Si le site a été installé **avant** la création du dépôt dédié (depuis `smart-move-platform`), la migration est automatique et **ne perd rien** : base, documents des candidats, images, comptes, double authentification, mot de passe de préproduction et domaine sont conservés.
+## Ce qui a été vérifié, et ce qui ne l'a pas été
 
-1. Sur votre ordinateur : `cd $HOME\Documents\smart-move-website`, puis `scp -r deploy root@IP:/root/deploy-site`.
-2. Sur le serveur : `bash /root/deploy-site/installer-serveur.sh`.
-3. Ajoutez la **nouvelle** clé affichée dans les « Deploy keys » du dépôt `smart-move-website`. Une clé de déploiement GitHub ne sert qu'à un seul dépôt.
-4. Une fois le site vérifié, retirez l'ancienne clé des « Deploy keys » de `smart-move-platform`.
-
-L'ancienne copie du code est mise de côté dans `/srv/smartmove-site/ancien-depot-plateforme-…`. Vous pourrez la supprimer après quelques jours.
-
-## 11. Limites connues
-
-- Les scripts serveur ont été **relus et vérifiés en syntaxe**, mais pas encore exécutés sur un vrai VPS : la première installation se fera de préférence avec moi en appui. La configuration de production du site, elle, a été testée : HTTPS, préproduction, double authentification et fichiers statiques.
-- L'adresse provisoire `sslip.io` dépend d'un service externe gratuit. Elle est faite pour la préproduction, pas pour le site public.
-- Les e-mails d'avis internes ne sont pas encore configurés : il faut un fournisseur d'envoi (D-19). Les demandes restent consultables dans l'administration.
-- Pour installer depuis un autre dépôt ou une autre branche : options `--depot proprietaire/depot` et `--branche nom` du script d'installation.
+- **Vérifié** : la configuration Caddy générée a été validée et exécutée avec un vrai Caddy. Le site, les fichiers statiques et les images fonctionnent, et les documents des candidats sont inaccessibles, y compris par contournement de chemin. L'ajout à une configuration existante, la relance et le retour arrière quand un domaine est déjà pris ont aussi été testés. Les scripts passent ShellCheck.
+- **Non vérifié** : nginx n'était pas disponible pour le test ; sa configuration a seulement été relue. L'installation complète n'a pas été exécutée sur votre serveur. C'est pour cela que le diagnostic de l'étape 3 vient d'abord.

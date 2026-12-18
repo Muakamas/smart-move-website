@@ -35,7 +35,10 @@ class PrivateStorage(LazyObject):
     """Stockage hors du dossier public, sans adresse web possible."""
 
     def _setup(self):
-        self._wrapped = _NoUrlStorage(location=settings.PRIVATE_MEDIA_ROOT)
+        # Lisible uniquement par l'utilisateur du site (jamais par le serveur web).
+        self._wrapped = _NoUrlStorage(
+            location=settings.PRIVATE_MEDIA_ROOT, file_permissions_mode=0o600, directory_permissions_mode=0o700,
+        )
 
 
 private_storage = PrivateStorage()

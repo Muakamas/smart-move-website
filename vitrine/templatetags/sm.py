@@ -75,3 +75,21 @@ def split(value, sep=" "):
 @register.filter
 def widget_type(bound_field):
     return bound_field.field.widget.__class__.__name__.lower()
+
+
+@register.simple_tag(takes_context=True)
+def structured_data(context):
+    """Données structurées de la page (identité de SMART MOVE + éléments propres à la page)."""
+    from django.utils.safestring import mark_safe
+
+    from .. import seo
+
+    request = context.get("request")
+    if request is None:
+        return ""
+    lang, route = _lang(context), context.get("route", "")
+    nodes = [seo.organization(request, lang, context["settings_site"]), seo.website(request, lang)]
+    if route and route != "home":
+        nodes.append(seo.breadcrumb(request, lang, route, getattr(request, "sm_title", None), getattr(request, "sm_extra", ())))
+    nodes.extend(getattr(request, "sm_jsonld", []))
+    return mark_safe(seo.to_script(nodes))

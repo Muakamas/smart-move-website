@@ -11,6 +11,14 @@
     </div>
   </div>
 </section>
+{% if settings_site.app_open %}
+<section class="section section--tight">
+  <div class="container"><div class="cta-band">
+    <div><h2>{% t "owners.app.title" %}</h2><p>{% t "owners.app.body" %}</p></div>
+    <div class="actions"><a class="btn btn--white" href="{{ settings_site.web_app_url }}" rel="noopener">{% icon "key" %} {% t "owners.app.cta" %}</a></div>
+  </div></div>
+</section>
+{% endif %}
 <section class="section section--tint">
   <div class="container split split--top">
     <div>

@@ -65,6 +65,12 @@
   "ln": "Nini etindaka biso",
   "note": ""
  },
+ "about.name_note": {
+  "fr": "SMART MOVE s'écrit aussi SmartMove ou Smart Move ; l'abréviation officielle est SM.",
+  "en": "SMART MOVE is also written SmartMove or Smart Move; the official abbreviation is SM.",
+  "ln": "SMART MOVE ekomamaka mpe SmartMove to Smart Move ; abréviation ya solo ezali SM.",
+  "note": "Aide les personnes et les moteurs de recherche à reconnaître toutes les écritures du nom."
+ },
  "about.path.eyebrow": {
   "fr": "Notre trajectoire",
   "en": "Our path",
@@ -215,6 +221,36 @@
   "ln": "Bokoli",
   "note": ""
  },
+ "app.account.p1": {
+  "fr": "Touchez « Créer un compte client ou partenaire »",
+  "en": "Tap “Create a customer or partner account”",
+  "ln": "Finá « Créer un compte client ou partenaire »",
+  "note": ""
+ },
+ "app.account.p2": {
+  "fr": "Indiquez votre nom et votre numéro de téléphone",
+  "en": "Enter your name and phone number",
+  "ln": "Koma kombo na yo mpe nimero ya telefone",
+  "note": ""
+ },
+ "app.account.p3": {
+  "fr": "Choisissez un code personnel à 4 chiffres : il protège votre compte",
+  "en": "Choose a personal 4-digit code: it protects your account",
+  "ln": "Pona code na yo ya chiffres 4 : ebatelaka compte na yo",
+  "note": ""
+ },
+ "app.account.partner": {
+  "fr": "Propriétaire d'un véhicule avec chauffeur ? Choisissez « Je suis partenaire » : un compte par véhicule, activé après vérification de votre dossier par SMART MOVE.",
+  "en": "Own a vehicle with a driver? Choose “I am a partner”: one account per vehicle, activated once SMART MOVE has checked your file.",
+  "ln": "Ozali nkolo ya motuka na chauffeur ? Pona « Je suis partenaire » : compte moko mpo na motuka moko, ekofungwama sima SMART MOVE etali dossier na yo.",
+  "note": ""
+ },
+ "app.account.title": {
+  "fr": "Créer votre compte",
+  "en": "Create your account",
+  "ln": "Kosala compte na yo",
+  "note": ""
+ },
  "app.available.lead": {
   "fr": "Disponible pour les zones indiquées sur la page Tarifs et zones.",
   "en": "Available in the areas listed on the Pricing and coverage page.",
@@ -240,21 +276,21 @@
   "note": ""
  },
  "app.features.p1": {
-  "fr": "Exprimer un besoin de transport en quelques étapes",
-  "en": "Request transport in a few steps",
-  "ln": "Kosenga transport na ba étape moke",
+  "fr": "Indiquer le départ et l'arrivée sur la carte",
+  "en": "Set your pick-up and drop-off on the map",
+  "ln": "Lakisa esika ya kobanda mpe ya kokende na carte",
   "note": ""
  },
  "app.features.p2": {
-  "fr": "Connaître les conditions avant de confirmer",
-  "en": "Know the conditions before confirming",
-  "ln": "Koyeba makambo liboso ya kondima",
+  "fr": "Voir le prix estimé avant de confirmer",
+  "en": "See the estimated price before confirming",
+  "ln": "Mona ntalo ekanisami liboso ya kondima",
   "note": ""
  },
  "app.features.p3": {
-  "fr": "Passer du profil client au profil partenaire",
-  "en": "Switch between customer and partner profiles",
-  "ln": "Kobongola kati na profil client mpe partenaire",
+  "fr": "Suivre les étapes de la course et les partager avec un proche",
+  "en": "Follow each step of the trip and share it with someone close",
+  "ln": "Landa ba étape ya mobembo mpe kabola yango na moto ya libota",
   "note": ""
  },
  "app.form.intro": {
@@ -282,15 +318,63 @@
   "note": ""
  },
  "app.hero.lead": {
-  "fr": "Une seule application pour accéder aux solutions de mobilité SMART MOVE, en tant que client ou partenaire.",
-  "en": "One app to access SMART MOVE mobility solutions, as a customer or a partner.",
-  "ln": "Application moko mpo na kozwa mwa misala ya SMART MOVE, lokola client to partenaire.",
+  "fr": "Une seule application pour commander une course, une livraison ou un transport de marchandises, et pour les partenaires qui proposent leur véhicule avec chauffeur.",
+  "en": "One app to book a trip, a delivery or goods transport, and for partners who offer their vehicle with a driver.",
+  "ln": "Application moko mpo na kosenga mobembo, kokabola biloko to komema biloko, mpe mpo na ba partenaire oyo bapesaka motuka na bango na chauffeur.",
   "note": ""
  },
  "app.hero.title": {
   "fr": "L'application SMART MOVE",
   "en": "The SMART MOVE app",
   "ln": "Application ya SMART MOVE",
+  "note": ""
+ },
+ "app.install.android": {
+  "fr": "ouvrez l'application dans Chrome, touchez le menu ⋮ puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
+  "en": "open the app in Chrome, tap the ⋮ menu, then “Install app” or “Add to Home screen”.",
+  "ln": "fungola application na Chrome, finá menu ⋮ sima « Installer l'application » to « Ajouter à l'écran d'accueil ».",
+  "note": ""
+ },
+ "app.install.iphone": {
+  "fr": "ouvrez l'application dans Safari, touchez le bouton Partager puis « Sur l'écran d'accueil ».",
+  "en": "open the app in Safari, tap the Share button, then “Add to Home Screen”.",
+  "ln": "fungola application na Safari, finá bouton Partager sima « Sur l'écran d'accueil ».",
+  "note": ""
+ },
+ "app.install.title": {
+  "fr": "L'installer sur votre téléphone",
+  "en": "Add it to your phone",
+  "ln": "Kotia yango na telefone na yo",
+  "note": ""
+ },
+ "app.open.address": {
+  "fr": "Adresse de l'application :",
+  "en": "App address:",
+  "ln": "Adresse ya application :",
+  "note": ""
+ },
+ "app.open.eyebrow": {
+  "fr": "Disponible",
+  "en": "Available",
+  "ln": "Ezali",
+  "note": ""
+ },
+ "app.open.lead": {
+  "fr": "L'application SMART MOVE s'utilise directement dans le navigateur de votre téléphone ou de votre ordinateur. Vous pouvez l'installer sur l'écran d'accueil en un geste, comme une application classique.",
+  "en": "The SMART MOVE app runs directly in your phone's or computer's browser. You can add it to your home screen in one tap, like a regular app.",
+  "ln": "Application ya SMART MOVE esalaka na navigateur ya telefone to ordinateur na yo. Okoki kotia yango na écran ya liboso, lokola application mosusu.",
+  "note": ""
+ },
+ "app.open.phone": {
+  "fr": "Vous préférez appeler ? Commandez par téléphone auprès de notre service client :",
+  "en": "Prefer to call? Book by phone with our customer service:",
+  "ln": "Olingi kobenga ? Senga na telefone epai ya service client na biso :",
+  "note": ""
+ },
+ "app.open.title": {
+  "fr": "Ouvrez l'application, sans téléchargement",
+  "en": "Open the app, nothing to download",
+  "ln": "Fungola application, kozanga kokitisa",
   "note": ""
  },
  "app.waitlist.eyebrow": {
@@ -1026,9 +1110,9 @@
   "note": ""
  },
  "coverage.prices.body": {
-  "fr": "Le prix d'une prestation dépend notamment du service, du type de véhicule et du trajet. Notre grille tarifaire publique sera publiée après validation.",
-  "en": "The price of a service depends in particular on the service, the vehicle type and the route. Our public price list will be published once validated.",
-  "ln": "Ntalo ya mosala etali mosala, motindo ya motuka mpe nzela. Liste ya ntalo ekolakisama sima ya kondimama.",
+  "fr": "Le prix d'une course est estimé selon le tarif publié par SMART MOVE, en fonction notamment du service, du véhicule et du trajet. Il s'affiche dans l'application avant votre confirmation.",
+  "en": "The price of a trip is estimated from the rates published by SMART MOVE, depending in particular on the service, the vehicle and the route. It is shown in the app before you confirm.",
+  "ln": "Ntalo ya mobembo ekanisamaka engebene na tarif oyo SMART MOVE ebimisi, na kotala mosala, motuka mpe nzela. Emonanaka na application liboso ya kondima.",
   "note": ""
  },
  "coverage.prices.cta": {
@@ -1122,9 +1206,9 @@
   "note": ""
  },
  "cta.app.body_available": {
-  "fr": "Toutes nos solutions de mobilité, dans votre téléphone.",
-  "en": "All our mobility solutions, on your phone.",
-  "ln": "Mwa misala na biso nyonso ya transport, na telefone na yo.",
+  "fr": "Commandez une course, une livraison ou un transport de marchandises depuis votre téléphone, sans téléchargement.",
+  "en": "Book a trip, a delivery or goods transport from your phone, with nothing to download.",
+  "ln": "Senga mobembo, kokabola biloko to komema biloko na telefone na yo, kozanga kokitisa eloko.",
   "note": ""
  },
  "cta.app.button": {
@@ -1134,9 +1218,9 @@
   "note": ""
  },
  "cta.app.button_available": {
-  "fr": "Télécharger l'application",
-  "en": "Download the app",
-  "ln": "Kitisa application",
+  "fr": "Ouvrir l'application",
+  "en": "Open the app",
+  "ln": "Fungola application",
   "note": ""
  },
  "cta.app.title": {
@@ -1146,9 +1230,9 @@
   "note": ""
  },
  "cta.app.title_available": {
-  "fr": "Téléchargez l'application SMART MOVE",
-  "en": "Download the SMART MOVE app",
-  "ln": "Kitisa application ya SMART MOVE",
+  "fr": "L'application SMART MOVE est ouverte",
+  "en": "The SMART MOVE app is open",
+  "ln": "Application ya SMART MOVE efungwami",
   "note": ""
  },
  "cta.contact": {
@@ -1485,6 +1569,12 @@
   "fr": "Ce que cela change",
   "en": "What difference it makes",
   "ln": "Nini ebongwanaka",
+  "note": ""
+ },
+ "footer.app": {
+  "fr": "L'application SMART MOVE",
+  "en": "The SMART MOVE app",
+  "ln": "Application ya SMART MOVE",
   "note": ""
  },
  "footer.company": {
@@ -1913,6 +2003,12 @@
   "ln": "Yeba ntango tokobanda",
   "note": ""
  },
+ "home.aud.clients.cta_open": {
+  "fr": "Commander une course",
+  "en": "Book a trip",
+  "ln": "Senga mobembo",
+  "note": ""
+ },
  "home.aud.clients.title": {
   "fr": "Clients",
   "en": "Customers",
@@ -2013,6 +2109,12 @@
   "fr": "Prestataires partenaires",
   "en": "Partner providers",
   "ln": "Ba partenaire",
+  "note": ""
+ },
+ "home.hero.cta_open": {
+  "fr": "Commander avec l'application",
+  "en": "Book with the app",
+  "ln": "Senga na application",
   "note": ""
  },
  "home.hero.cta_primary": {
@@ -2310,39 +2412,39 @@
   "note": ""
  },
  "how.clients.step1.body": {
-  "fr": "Indiquez le service souhaité, le point de départ et la destination.",
-  "en": "Indicate the service you want, the pick-up point and the destination.",
-  "ln": "Lakisa mosala olingi, esika ya kobanda mpe esika ya kokende.",
+  "fr": "Avec votre nom, votre numéro de téléphone et un code personnel, directement dans l'application.",
+  "en": "With your name, phone number and a personal code, right in the app.",
+  "ln": "Na kombo na yo, nimero ya telefone mpe code na yo, na kati ya application.",
   "note": ""
  },
  "how.clients.step1.title": {
-  "fr": "Exprimez votre besoin",
-  "en": "Tell us what you need",
-  "ln": "Lobá mposa na yo",
+  "fr": "Créez votre compte",
+  "en": "Create your account",
+  "ln": "Sala compte na yo",
   "note": ""
  },
  "how.clients.step2.body": {
-  "fr": "Consultez les conditions de la prestation, dont le prix, avant de confirmer.",
-  "en": "Review the service conditions, including the price, before confirming.",
-  "ln": "Tala makambo ya mosala, na ntalo, liboso ya kondima.",
+  "fr": "Choisissez le service, confirmez le départ et l'arrivée sur la carte : le prix estimé s'affiche avant votre confirmation.",
+  "en": "Choose the service and confirm pick-up and drop-off on the map: the estimated price is shown before you confirm.",
+  "ln": "Pona mosala, ndima esika ya kobanda mpe ya kokende na carte : ntalo ekanisami emonani liboso ya kondima.",
   "note": ""
  },
  "how.clients.step2.title": {
-  "fr": "Validez les conditions",
-  "en": "Confirm the conditions",
-  "ln": "Ndima makambo",
+  "fr": "Indiquez votre trajet",
+  "en": "Set your trip",
+  "ln": "Lakisa nzela na yo",
   "note": ""
  },
  "how.clients.step3.body": {
-  "fr": "Un véhicule SMART MOVE ou un partenaire vérifié réalise la prestation.",
-  "en": "A SMART MOVE vehicle or a checked partner carries out the service.",
-  "ln": "Motuka ya SMART MOVE to partenaire oyo atalami asali mosala.",
+  "fr": "Un véhicule SMART MOVE ou un partenaire vérifié accepte la demande ; vous suivez chaque étape jusqu'à l'arrivée.",
+  "en": "A SMART MOVE vehicle or a checked partner accepts the request; you follow every step to arrival.",
+  "ln": "Motuka ya SMART MOVE to partenaire oyo atalami andimi esengi ; olandaka étape nyonso kino na suka.",
   "note": ""
  },
  "how.clients.step3.title": {
-  "fr": "Déplacez-vous",
-  "en": "Get moving",
-  "ln": "Tambola",
+  "fr": "Suivez votre course",
+  "en": "Follow your trip",
+  "ln": "Landa mobembo na yo",
   "note": ""
  },
  "how.clients.tab": {
@@ -2424,21 +2526,21 @@
   "note": ""
  },
  "how.notice": {
-  "fr": "Les étapes décrites correspondent au fonctionnement prévu. Certaines fonctionnalités de l'application sont encore en cours de déploiement.",
-  "en": "The steps described reflect how the service is designed to work. Some app features are still being rolled out.",
-  "ln": "Makambo oyo elimbolami ezali ndenge mosala ebongisami. Biteni mosusu ya application ezali naino kobongisama.",
+  "fr": "Vous pouvez aussi commander par téléphone auprès de notre service client. Les services ouvrent progressivement selon les zones ; le suivi se fait étape par étape, sans position GPS en direct.",
+  "en": "You can also book by phone with our customer service. Services open gradually by area; tracking is step by step, without live GPS position.",
+  "ln": "Okoki mpe kosenga na telefone epai ya service client na biso. Misala efungwamaka mokemoke na bisika ; kolanda esalemaka étape na étape, kozanga GPS ya ntango wana.",
   "note": ""
  },
  "how.owners.step1.body": {
-  "fr": "Décrivez votre véhicule et votre chauffeur dans le formulaire.",
-  "en": "Describe your vehicle and your driver in the form.",
-  "ln": "Limbola motuka mpe chauffeur na yo na formulaire.",
+  "fr": "Dans l'application, choisissez « Je suis partenaire » : un compte correspond à un véhicule et à son chauffeur.",
+  "en": "In the app, choose “I am a partner”: one account matches one vehicle and its driver.",
+  "ln": "Na application, pona « Je suis partenaire » : compte moko ezali mpo na motuka moko na chauffeur na yango.",
   "note": ""
  },
  "how.owners.step1.title": {
-  "fr": "Présentez votre véhicule",
-  "en": "Present your vehicle",
-  "ln": "Lakisa motuka na yo",
+  "fr": "Créez votre compte partenaire",
+  "en": "Create your partner account",
+  "ln": "Sala compte na yo ya partenaire",
   "note": ""
  },
  "how.owners.step2.body": {
@@ -2454,9 +2556,9 @@
   "note": ""
  },
  "how.owners.step3.body": {
-  "fr": "Une fois activé, votre véhicule peut recevoir des demandes de clients.",
-  "en": "Once activated, your vehicle can receive customer requests.",
-  "ln": "Soki endimami, motuka na yo ekoki kozwa ba demande ya ba client.",
+  "fr": "Une fois votre dossier validé, activez votre disponibilité quand vous êtes prêt et acceptez les demandes qui vous conviennent.",
+  "en": "Once your file is approved, switch on your availability when you are ready and accept the requests that suit you.",
+  "ln": "Soki dossier na yo endimami, fungola disponibilité na yo ntango ozali prêt mpe ndima ba demande oyo ebongi na yo.",
   "note": ""
  },
  "how.owners.step3.title": {
@@ -2790,9 +2892,9 @@
   "note": ""
  },
  "meta.home.title": {
-  "fr": "Accueil",
-  "en": "Home",
-  "ln": "Ebandeli",
+  "fr": "SMART MOVE Kinshasa — Transport, livraison et mobilité",
+  "en": "SMART MOVE Kinshasa — Transport, delivery and mobility",
+  "ln": "SMART MOVE Kinshasa — Transport, kokabola biloko mpe mobembo",
   "note": ""
  },
  "meta.how.description": {
@@ -2949,6 +3051,12 @@
   "fr": "Obtenir l'application",
   "en": "Get the app",
   "ln": "Zwa application",
+  "note": ""
+ },
+ "nav.cta_open_app": {
+  "fr": "Ouvrir l'application",
+  "en": "Open the app",
+  "ln": "Fungola application",
   "note": ""
  },
  "nav.drivers": {
@@ -3143,6 +3251,24 @@
   "ln": "Tanga",
   "note": ""
  },
+ "owners.app.body": {
+  "fr": "Vous pouvez créer votre compte partenaire directement dans l'application. Le formulaire ci-dessous reste disponible si vous préférez d'abord être rappelé.",
+  "en": "You can create your partner account directly in the app. The form below remains available if you would rather be called back first.",
+  "ln": "Okoki kosala compte na yo ya partenaire na kati ya application. Formulaire oyo ezali mpo soki olingi tobenga yo liboso.",
+  "note": ""
+ },
+ "owners.app.cta": {
+  "fr": "Créer mon compte partenaire",
+  "en": "Create my partner account",
+  "ln": "Sala compte na ngai ya partenaire",
+  "note": ""
+ },
+ "owners.app.title": {
+  "fr": "Déjà prêt ? Créez votre compte partenaire",
+  "en": "Ready? Create your partner account",
+  "ln": "Ozali prêt ? Sala compte na yo ya partenaire",
+  "note": ""
+ },
  "owners.form.intro": {
   "fr": "Nous étudions chaque demande et revenons vers vous pour la suite.",
   "en": "We review every request and get back to you about next steps.",
@@ -3246,9 +3372,9 @@
   "note": ""
  },
  "owners.why.c2.body": {
-  "fr": "Vous indiquez les disponibilités de votre véhicule.",
-  "en": "You set your vehicle's availability.",
-  "ln": "Yo moko olakisaka ntango motuka na yo ezali.",
+  "fr": "Vous activez votre disponibilité quand vous êtes prêt : rien n'est automatique.",
+  "en": "You switch on your availability when you are ready: nothing is automatic.",
+  "ln": "Yo moko ofungolaka disponibilité ntango ozali prêt : eloko moko te esalemaka yango moko.",
   "note": ""
  },
  "owners.why.c2.title": {
@@ -3378,9 +3504,9 @@
   "note": ""
  },
  "safety.p5.body": {
-  "fr": "En cas de difficulté, vous pouvez signaler un problème à notre équipe, qui l'examine et donne une suite.",
-  "en": "If something goes wrong, you can report it to our team, who will review it and follow up.",
-  "ln": "Soki likama ezali, okoki koyebisa ekipi na biso, ekotala yango mpe ekozongisa eyano.",
+  "fr": "En cas de difficulté, contactez notre service client par téléphone ou par le site : chaque signalement est enregistré, suivi et traité par l'équipe concernée.",
+  "en": "If something goes wrong, contact our customer service by phone or through the website: every report is logged, followed up and handled by the right team.",
+  "ln": "Soki likama ezali, benga service client na biso na telefone to na site : likambo nyonso ekomamaka, elandamaka mpe ekipi oyo etali yango esalaka yango.",
   "note": ""
  },
  "safety.p5.title": {
@@ -3444,9 +3570,9 @@
   "note": ""
  },
  "safety.tips.p2": {
-  "fr": "Informez un proche de votre trajet.",
-  "en": "Let someone close know about your trip.",
-  "ln": "Yebisa moto ya libota mobembo na yo.",
+  "fr": "Partagez le suivi de votre course avec un proche, depuis l'application.",
+  "en": "Share your trip progress with someone close, from the app.",
+  "ln": "Kabola kolanda mobembo na yo na moto ya libota, na application.",
   "note": ""
  },
  "safety.tips.p3": {

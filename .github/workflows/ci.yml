@@ -16,6 +16,8 @@ jobs:
         with:
           python-version: "3.12"   # version d'Ubuntu 24.04, celle du serveur
       - run: pip install -r requirements.txt
+      - name: Failles connues dans les dépendances (pip-audit)
+        run: pip install pip-audit && pip-audit -r requirements.txt
       - name: Migrations à jour
         run: python manage.py makemigrations --check --dry-run
       - name: Tests du site

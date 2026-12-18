@@ -35,13 +35,13 @@
           </ul>
         </li>
       </ul>
-      <a class="btn btn--primary btn--block nav-mobile-cta" href="{% url_for 'app' %}">{% icon "phone" %} {% t "nav.cta_app" %}</a>
+      {% if settings_site.app_open %}<a class="btn btn--primary btn--block nav-mobile-cta" href="{{ settings_site.web_app_url }}" rel="noopener">{% icon "phone" %} {% t "nav.cta_open_app" %}</a>{% else %}<a class="btn btn--primary btn--block nav-mobile-cta" href="{% url_for 'app' %}">{% icon "phone" %} {% t "nav.cta_app" %}</a>{% endif %}
     </nav>
     <div class="header-tools">
       <div class="lang-switch" role="navigation" aria-label="{% t 'nav.language' %}">
         {% for alt in alternates %}<a href="{{ alt.path }}" hreflang="{{ alt.info.html }}" lang="{{ alt.info.html }}" title="{{ alt.info.name }}"{% if alt.code == lang %} aria-current="true"{% endif %}>{{ alt.info.short }}</a>{% endfor %}
       </div>
-      <a class="btn btn--primary header-cta" href="{% url_for 'app' %}">{% t "nav.cta_app" %}</a>
+      {% if settings_site.app_open %}<a class="btn btn--primary header-cta" href="{{ settings_site.web_app_url }}" rel="noopener">{% t "nav.cta_open_app" %}</a>{% else %}<a class="btn btn--primary header-cta" href="{% url_for 'app' %}">{% t "nav.cta_app" %}</a>{% endif %}
       <button class="menu-toggle" type="button" data-menu-toggle data-sprite="{% static 'img/icons.svg' %}" aria-controls="site-nav" aria-expanded="false" aria-label="{% t 'nav.menu' %}">{% icon "menu" %}</button>
     </div>
   </div>

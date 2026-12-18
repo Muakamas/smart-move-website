@@ -7,7 +7,8 @@ from django.views.decorators.http import require_GET
 from candidatures import services
 
 from .i18n import LANGUAGES, ROUTES, best_lang_from_header, normalize_lang, path_for
-from .models import Article, FAQItem, JobOffer, LegalPage, Zone
+from . import seo
+from .models import Article, FAQItem, JobOffer, LegalPage, Zone, localized
 
 # Pages qui portent un formulaire : route -> clé du formulaire.
 FORM_PAGES = {
@@ -48,6 +49,7 @@ def page(request, lang, route):
         for item in items:
             groups.setdefault(item.category, []).append(item)
         context["faq_groups"] = [(c, groups[c]) for c, _ in FAQItem.CATEGORY if c in groups]
+        request.sm_jsonld = [seo.faq_page(lang, context["faq_groups"])]
     elif route == "coverage":
         context["zones"] = Zone.objects.published().filter(parent__isnull=True).prefetch_related("areas")
     elif route == "news":
@@ -62,6 +64,8 @@ def page(request, lang, route):
 def article(request, lang, route, slug):
     obj = get_object_or_404(Article.objects.published(), slug=slug)
     request.sm_extra = (slug,)
+    request.sm_title = localized(obj, "title", lang)[0]
+    request.sm_jsonld = [seo.article(request, lang, obj)]
     others = Article.objects.published().exclude(pk=obj.pk)[:3]
     return render(request, "pages/article.html", {"article": obj, "others": others})
 
@@ -71,6 +75,8 @@ def job(request, lang, route, slug):
     if not obj.is_open:
         raise Http404
     request.sm_extra = (slug,)
+    request.sm_title = localized(obj, "title", lang)[0]
+    request.sm_jsonld = [seo.job_posting(request, lang, obj)]
     context, redirect = _form_context(request, lang, route, job=obj)
     if redirect:
         return redirect
@@ -81,6 +87,7 @@ def job(request, lang, route, slug):
 def legal(request, lang, route, key):
     obj = get_object_or_404(LegalPage, key=key)
     request.sm_extra = (key,)
+    request.sm_title = localized(obj, "title", lang)[0]
     return render(request, "pages/legal_page.html", {"legal": obj})
 
 
@@ -89,6 +96,25 @@ def robots(request):
     lines = ["User-agent: *", f"Disallow: /{settings.ADMIN_PATH}", "Disallow: /*?envoye=",
              f"Sitemap: {request.build_absolute_uri('/sitemap.xml')}"]
     return HttpResponse("\n".join(lines) + "\n", content_type="text/plain")
+
+
+@require_GET
+def security_txt(request):
+    """RFC 9116 : où signaler une faille de sécurité."""
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    from .models import SiteSettings
+
+    contact = settings.SECURITY_CONTACT or SiteSettings.load().contact_email
+    contact = f"mailto:{contact}" if contact and "@" in contact and not contact.startswith("mailto:") else contact
+    contact = contact or request.build_absolute_uri(path_for("contact", "fr"))
+    expires = (timezone.now() + timedelta(days=365)).strftime("%Y-%m-%dT00:00:00Z")
+    lines = [f"Contact: {contact}", f"Expires: {expires}", "Preferred-Languages: fr, en",
+             f"Canonical: {request.build_absolute_uri('/.well-known/security.txt')}",
+             f"Policy: {request.build_absolute_uri(path_for('legal', 'fr', 'terms'))}"]
+    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
 
 
 @require_GET
