@@ -1,6 +1,5 @@
 // SMART MOVE — comportements légers. Le site reste utilisable sans JavaScript.
 (function () {
-  document.documentElement.classList.remove("no-js");
 
   var toggle = document.querySelector("[data-menu-toggle]");
   var nav = document.getElementById("site-nav");

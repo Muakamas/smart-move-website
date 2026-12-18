@@ -1,5 +1,5 @@
 {% load static %}<!doctype html>
-<html lang="{{ lang_info.html }}" class="no-js">
+<html lang="{{ lang_info.html }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,6 +31,7 @@
 <link rel="preload" href="{% static 'fonts/poppins-regular.woff2' %}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{% static 'fonts/poppins-bold.woff2' %}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{% static 'css/site.css' %}">
+<noscript><link rel="stylesheet" href="{% static 'css/sans-js.css' %}"></noscript>
 <link rel="icon" href="{% static 'img/favicon.png' %}" type="image/png">
 <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
 <script src="{% static 'js/site.js' %}" defer></script>

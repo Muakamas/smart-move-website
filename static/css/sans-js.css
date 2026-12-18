@@ -1,0 +1,7 @@
+/* Chargée uniquement si JavaScript est désactivé (balise <noscript>) : le menu reste
+   accessible, déplié en haut de page. Sans effet pour les autres visiteurs, donc aucun
+   décalage de la page au chargement. */
+@media (max-width: 1260px) {
+  .nav { display: block; position: static; padding: 0 0 16px; }
+  .menu-toggle { display: none; }
+}

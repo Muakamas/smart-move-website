@@ -86,3 +86,7 @@ Retirer le dossier `website/` de la branche de travail du dépôt de la platefor
 
 ### À décider
 D-20 (phrase sur le paiement), D-21 (ouverture de l'application sur `app.`), D-22 (liens depuis l'application), et les décisions précédentes (mentions légales, coordonnées, lingala).
+
+### Audit Lighthouse (outil de mesure de Google), 18 décembre 2026
+Site monté comme en production (Gunicorn derrière Caddy, compression, cache). Mesures sur mobile et ordinateur, accueil en trois langues et pages principales : **100/100 en performance, accessibilité, bonnes pratiques et référencement**, avec un décalage de page de 0.
+Corrigé pendant l'audit : sur mobile, le menu s'affichait déplié un instant avant le chargement du script, ce qui faisait sauter la page (CLS jusqu'à 0,94) ; le logo d'en-tête est désormais à sa taille d'affichage (6,6 Ko).
