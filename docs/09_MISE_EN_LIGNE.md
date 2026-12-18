@@ -40,6 +40,21 @@ git pull
 scp -r deploy root@IP-DU-SERVEUR:/root/deploy-site
 ```
 
+### Variante sans copie de fichiers (Termius, téléphone, tablette)
+Le serveur récupère lui-même les scripts sur GitHub, avec une clé d'accès **temporaire** en lecture seule :
+```
+sudo -i
+apt-get install -y git
+ssh-keygen -t ed25519 -N "" -C "amorcage site SMART MOVE" -f /root/.ssh/site_amorcage
+cat /root/.ssh/site_amorcage.pub
+```
+Ajoutez la clé affichée dans GitHub (dépôt **smart-move-website**, puis **Settings → Deploy keys → Add deploy key**). Title : `amorçage temporaire`. **Ne cochez pas** « Allow write access ». Puis :
+```
+GIT_SSH_COMMAND="ssh -i /root/.ssh/site_amorcage -o StrictHostKeyChecking=accept-new" git clone --depth 1 git@github.com:Muakamas/smart-move-website.git /root/deploy-site-depot
+ln -sfn /root/deploy-site-depot/deploy /root/deploy-site
+```
+Après l'installation (étape 4), supprimez cette clé temporaire **dans GitHub** et sur le serveur : `rm /root/.ssh/site_amorcage*`.
+
 ## Étape 3 — Diagnostic (lecture seule, ne modifie rien)
 
 Sur le serveur :
