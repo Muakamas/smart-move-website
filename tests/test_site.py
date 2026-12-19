@@ -630,3 +630,50 @@ class HardeningTests(Base):
         self.assertEqual(self.client.get(admin, REMOTE_ADDR="203.0.113.9").status_code, 404)
         self.assertEqual(self.client.get(admin, REMOTE_ADDR="10.1.2.3").status_code, 200)
         self.assertEqual(self.client.get("/fr/", REMOTE_ADDR="203.0.113.9").status_code, 200)
+
+
+class SeedSyncCommandTests(Base):
+    """Mise à jour sur un serveur déjà installé : contenus de départ intacts mis à jour, retouches préservées."""
+
+    def test_legal_pages_sync_respects_edits_and_validation(self):
+        from vitrine.models import LegalPage
+
+        baseline = json.loads((Path(settings.BASE_DIR) / "vitrine/management/commands/legal_seed_baseline.json").read_text(encoding="utf-8"))
+        for key, values in baseline.items():
+            LegalPage.objects.filter(key=key).update(**values)   # serveur installé avec le contenu d'origine
+        LegalPage.objects.filter(key="privacy").update(body_fr="Texte retouché par l'équipe")
+        LegalPage.objects.filter(key="terms").update(legal_validated=True)
+        call_command("sync_seeded_legal_pages", stdout=io.StringIO())   # aperçu : rien ne change
+        self.assertIn("À COMPLÉTER", LegalPage.objects.get(key="mentions").body_fr)
+        call_command("sync_seeded_legal_pages", "--apply", stdout=io.StringIO())
+        self.assertNotIn("À COMPLÉTER", LegalPage.objects.get(key="mentions").body_fr)
+        self.assertEqual(LegalPage.objects.get(key="privacy").body_fr, "Texte retouché par l'équipe")
+        self.assertIn("À COMPLÉTER", LegalPage.objects.get(key="terms").body_fr)
+        for page in LegalPage.objects.all():
+            self.assertNotIn("\\n", page.body_fr)
+
+    def test_faq_sync_respects_edits(self):
+        from vitrine.models import FAQItem
+
+        baseline = json.loads((Path(settings.BASE_DIR) / "vitrine/management/commands/faq_seed_baseline.json").read_text(encoding="utf-8"))
+        for question, values in baseline.items():
+            FAQItem.objects.filter(question_fr=question).update(**values)
+        edited = "Comment le prix est-il fixé ?"
+        FAQItem.objects.filter(question_fr=edited).update(answer_ln="Réponse de l'équipe")
+        call_command("sync_seeded_faq", "--apply", stdout=io.StringIO())
+        seed = {x["question_fr"]: x for x in json.loads((Path(settings.BASE_DIR) / "content/seed.json").read_text(encoding="utf-8"))["faq"]}
+        first = "Qu'est-ce que SMART MOVE ?"
+        self.assertEqual(FAQItem.objects.get(question_fr=first).answer_ln, seed[first]["answer_ln"])
+        self.assertEqual(FAQItem.objects.get(question_fr=edited).answer_ln, "Réponse de l'équipe")
+
+    def test_public_settings_command(self):
+        from vitrine.models import SiteSettings
+
+        call_command("configure_public_site_settings", stdout=io.StringIO())
+        s = SiteSettings.load()
+        s.full_clean()
+        self.assertEqual(s.instagram_url, "https://www.instagram.com/smartmove.sm/")
+        self.assertTrue(s.opening_hours_en)
+        body = self.client.get("/en/contact/").content.decode()
+        self.assertIn("Monday–Saturday", body)
+        self.assertIn("https://wa.me/243816873691", body)

@@ -14,8 +14,10 @@ class Command(BaseCommand):
             "whatsapp": "+243 816 873 691",
             "contact_email": "contact@smartmovecongo.com",
             "opening_hours_fr": "Lundi–samedi, 7h–19h",
+            "opening_hours_en": "Monday–Saturday, 7 am–7 pm",
+            "opening_hours_ln": "Lundi–samedi, 7h–19h",
             "address": "Limete, 1ère Rue, n° 5444, Kinshasa, République démocratique du Congo",
-            "instagram_url": "https://www.instagram.com/smartmove.sm?fqnt=d2twNGVtMHJtcjBu&utm_source=qr",
+            "instagram_url": "https://www.instagram.com/smartmove.sm/",
         }
         changed = []
         for field, value in values.items():

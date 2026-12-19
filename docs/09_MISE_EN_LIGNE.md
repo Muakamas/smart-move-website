@@ -122,6 +122,19 @@ sudo -u smartmove-site /srv/smartmove-site/venv/bin/python manage.py sync_seeded
 
 La commande est idempotente : une seconde exécution indique que les pages sont déjà à jour. Faites une sauvegarde de la base avant l'application.
 
+La FAQ de départ se synchronise de la même façon (questions retouchées dans l'administration laissées intactes, questions supprimées non recréées) :
+
+```bash
+sudo -u smartmove-site /srv/smartmove-site/venv/bin/python manage.py sync_seeded_faq
+sudo -u smartmove-site /srv/smartmove-site/venv/bin/python manage.py sync_seeded_faq --apply
+```
+
+Coordonnées publiques confirmées (téléphone, WhatsApp, e-mail, horaires en trois langues, adresse, Instagram) :
+
+```bash
+sudo -u smartmove-site /srv/smartmove-site/venv/bin/python manage.py configure_public_site_settings
+```
+
 ## Étape 6 — Ouverture au public
 
 Quand la liste suivante est complète :
