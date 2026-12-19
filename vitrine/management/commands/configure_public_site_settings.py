@@ -1,4 +1,4 @@
-"""Apply the founder-confirmed public contact settings without touching other fields."""
+"""Apply founder-confirmed public contact and profile settings."""
 from django.core.management.base import BaseCommand
 
 from vitrine.models import SiteSettings
@@ -14,6 +14,8 @@ class Command(BaseCommand):
             "whatsapp": "+243 816 873 691",
             "contact_email": "contact@smartmovecongo.com",
             "opening_hours_fr": "Lundi–samedi, 7h–19h",
+            "address": "Limete, 1ère Rue, n° 5444, Kinshasa, République démocratique du Congo",
+            "instagram_url": "https://www.instagram.com/smartmove.sm?fqnt=d2twNGVtMHJtcjBu&utm_source=qr",
         }
         changed = []
         for field, value in values.items():
@@ -26,5 +28,5 @@ class Command(BaseCommand):
             "Coordonnées publiques configurées : " + ", ".join(values.keys())
         ))
         self.stdout.write(
-            "Adresse et réseaux sociaux inchangés : leurs valeurs exactes restent à confirmer."
+            "Les autres réseaux sociaux, l'adresse de l'hébergeur et les références RCCM/Identification nationale ne sont pas renseignés faute d'informations confirmées."
         )
