@@ -46,9 +46,10 @@ set_env() {
   chmod 600 "$ENVFILE"
 }
 
-get_env() { grep -E "^$1=" "$ENVFILE" 2>/dev/null | head -1 | cut -d= -f2-; }
+# « || true » : un fichier ou une clé absents donnent une valeur vide, jamais un arrêt du script (set -e).
+get_env() { { grep -E "^$1=" "$ENVFILE" 2>/dev/null || true; } | head -1 | cut -d= -f2-; }
 
-conf_get() { grep -E "^$1=" "$CONF" 2>/dev/null | head -1 | cut -d= -f2-; }
+conf_get() { { grep -E "^$1=" "$CONF" 2>/dev/null || true; } | head -1 | cut -d= -f2-; }
 
 conf_set() {
   touch "$CONF"; chmod 644 "$CONF"
@@ -196,9 +197,9 @@ configure_web() {
 check_dns() {
   local hosts=$1 ip h resolved
   ip=$(curl -4 -s --max-time 5 https://api.ipify.org 2>/dev/null || true)
-  [ -n "$ip" ] || ip=$(ip -4 route get 1.1.1.1 | awk '{for(i=1;i<=NF;i++) if ($i=="src") print $(i+1)}')
+  [ -n "$ip" ] || ip=$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if ($i=="src") print $(i+1)}')
   for h in ${hosts//,/ }; do
-    resolved=$(getent ahostsv4 "$h" | awk 'NR==1{print $1}')
+    resolved=$({ getent ahostsv4 "$h" || true; } | awk 'NR==1{print $1}')
     if [ "$resolved" != "$ip" ]; then
       warn "$h pointe vers « ${resolved:-rien} » et non vers ce serveur ($ip). Corrigez l'enregistrement DNS A, puis relancez."
     fi

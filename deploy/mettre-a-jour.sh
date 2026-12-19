@@ -6,6 +6,8 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 # shellcheck source=lib.sh
 . "$HERE/lib.sh"
+set -E
+trap 'fail "arrêt inattendu (ligne $LINENO : $BASH_COMMAND). Rien n'"'"'est perdu : envoyez ce message à l'"'"'équipe technique, corrigez puis relancez."' ERR
 need_root
 info "Sauvegarde avant mise à jour"; /etc/cron.daily/$APP-sauvegarde
 info "Code"; (cd "$REPO" && as_app git pull --ff-only)

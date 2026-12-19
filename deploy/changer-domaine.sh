@@ -6,6 +6,8 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 # shellcheck source=lib.sh
 . "$HERE/lib.sh"
+set -E
+trap 'fail "arrêt inattendu (ligne $LINENO : $BASH_COMMAND). Rien n'"'"'est perdu : envoyez ce message à l'"'"'équipe technique, corrigez puis relancez."' ERR
 need_root
 [ $# -ge 1 ] || fail "usage : changer-domaine.sh domaine-officiel [autres-domaines…]"
 MODE=$(conf_get WEB_MODE); PORT=$(conf_get PORT)
