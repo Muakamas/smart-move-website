@@ -17,6 +17,25 @@ Le site fonctionne **sans** ces décisions : chaque point est remplacé par un t
 | D-21 | Adresse de l'application à ouvrir au public : `app.smartmovecongo.com` (l'adresse de test n'est jamais affichée sur le site) | Réglages du site | Activer « Ouverte au public » quand l'application y est en service |
 | D-22 | Lien de l'application vers le site (écran de connexion ou « À propos ») et lien direct vers l'écran d'inscription | Plateforme | À prévoir dans la plateforme : aide au référencement et au parcours des nouveaux clients |
 
+## Mise à jour des informations communiquées par le fondateur
+
+### Coordonnées publiques confirmées (à saisir dans « Réglages du site »)
+- Téléphone du service client : **+243 816 873 691**
+- WhatsApp : **+243 816 873 691**
+- E-mail public : **contact@smartmovecongo.com**
+- Horaires : **lundi–samedi, 7h–19h**
+- Identifiant social communiqué : **smartmove.sm** ; les URL exactes Facebook, Instagram, LinkedIn et TikTok restent à fournir avant saisie.
+- Adresse publique : non fournie ; ne pas afficher d'adresse tant qu'elle n'est pas confirmée.
+
+### Autres informations reçues
+- Hébergeur communiqué : **Hitech** ; vérifier la dénomination juridique complète et les coordonnées.
+- E-mail pour les demandes relatives aux données personnelles : **privacy@smartmovecongo.com** (adresse à créer/tester avant publication).
+- Forme juridique : à confirmer. RCCM, Id. Nat., NIF et adresse complète du siège non communiqués.
+- Les durées de conservation proposées (12 mois pour candidatures non retenues ; 3 ans pour demandes entreprises/messages) restent à valider par un juriste.
+- Responsable du traitement proposé : Direction générale de SMART MOVE ; désignation formelle à confirmer.
+- Paiement direct au chauffeur à la fin de la course : confirmé dans le brief du fondateur. Les engagements de vérification des partenaires et de partage des coordonnées restent à confirmer.
+- Relecture juridique et relecture du lingala : à confirmer.
+
 ## B. Contenu et image
 
 | # | Décision | Suggestion |
