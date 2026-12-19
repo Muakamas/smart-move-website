@@ -105,6 +105,23 @@ Avec nginx, le script demande aussi un e-mail pour les alertes du certificat HTT
    - **adresse de l'application** `https://app.smartmovecongo.com`. Les adresses de test sont refusées.
    - Quand l'application est ouverte au public sur cette adresse : **État de l'application = « Ouverte au public »**. Tous les boutons du site deviennent alors « Ouvrir l'application ».
 
+## Synchronisation prudente des pages légales déjà installées
+
+Après la mise à jour du dépôt sur le serveur, prévisualisez les changements proposés :
+
+```bash
+cd /srv/smartmove-site/repo
+sudo -u smartmove-site /srv/smartmove-site/venv/bin/python manage.py sync_seeded_legal_pages
+```
+
+La commande ne touche qu'aux pages légales de départ qui correspondent encore exactement à leur contenu initial. Elle ignore toute page modifiée dans l'administration ou déjà marquée « validée par un juriste ». Si l'aperçu est correct, appliquez :
+
+```bash
+sudo -u smartmove-site /srv/smartmove-site/venv/bin/python manage.py sync_seeded_legal_pages --apply
+```
+
+La commande est idempotente : une seconde exécution indique que les pages sont déjà à jour. Faites une sauvegarde de la base avant l'application.
+
 ## Étape 6 — Ouverture au public
 
 Quand la liste suivante est complète :
