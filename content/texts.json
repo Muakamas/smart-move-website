@@ -288,9 +288,9 @@
   "note": ""
  },
  "app.features.p3": {
-  "fr": "Suivre les étapes de la course et les partager avec un proche",
-  "en": "Follow each step of the trip and share it with someone close",
-  "ln": "Landa ba étape ya mobembo mpe kabola yango na moto ya libota",
+  "fr": "Suivre les étapes de votre course",
+  "en": "Follow each step of your trip",
+  "ln": "Landa ba étape ya mobembo na yo",
   "note": ""
  },
  "app.form.intro": {
@@ -3570,9 +3570,9 @@
   "note": ""
  },
  "safety.tips.p2": {
-  "fr": "Partagez le suivi de votre course avec un proche, depuis l'application.",
-  "en": "Share your trip progress with someone close, from the app.",
-  "ln": "Kabola kolanda mobembo na yo na moto ya libota, na application.",
+  "fr": "Informez un proche de votre trajet.",
+  "en": "Let someone close know about your trip.",
+  "ln": "Yebisa moto ya libota mobembo na yo.",
   "note": ""
  },
  "safety.tips.p3": {

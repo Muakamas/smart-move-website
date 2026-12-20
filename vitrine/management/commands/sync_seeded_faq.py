@@ -34,18 +34,11 @@ class Command(BaseCommand):
             if original is None:
                 continue   # question nouvelle : load_site_content s'en charge
             item = FAQItem.objects.filter(question_fr=data["question_fr"]).first()
-            if item is None and data["question_fr"] == "Comment suivre ma course ?":
-                item = FAQItem.objects.filter(question_fr="Puis-je partager ma course avec un proche ?").first()
             if item is None:
                 continue   # supprimée par l'équipe : on la laisse supprimée
             target = {f: data.get(f, "") for f in FIELDS}
             if all(getattr(item, f) == target[f] for f in FIELDS):
-                if apply and not item.is_published:
-                    item.is_published = True
-                    item.save(update_fields=["is_published"])
-                    updated += 1
-                else:
-                    unchanged += 1
+                unchanged += 1   # déjà à jour ; une question masquée par l'équipe reste masquée
                 continue
             if not all(getattr(item, f) == original.get(f, "") for f in FIELDS):
                 skipped += 1
