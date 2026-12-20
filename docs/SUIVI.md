@@ -90,3 +90,9 @@ D-20 (phrase sur le paiement), D-21 (ouverture de l'application sur `app.`), D-2
 ### Audit Lighthouse (outil de mesure de Google), 18 décembre 2026
 Site monté comme en production (Gunicorn derrière Caddy, compression, cache). Mesures sur mobile et ordinateur, accueil en trois langues et pages principales : **100/100 en performance, accessibilité, bonnes pratiques et référencement**, avec un décalage de page de 0.
 Corrigé pendant l'audit : sur mobile, le menu s'affichait déplié un instant avant le chargement du script, ce qui faisait sauter la page (CLS jusqu'à 0,94) ; le logo d'en-tête est désormais à sa taille d'affichage (6,6 Ko).
+
+## Étape 6 — 20 décembre 2026 : ouverture au public
+- Site installé sur le serveur de la plateforme (Caddy, à côté de l'application), HTTPS actif sur **https://smartmovecongo.com**.
+- Pages légales, FAQ et coordonnées publiques synchronisées sur le serveur ; préproduction désactivée : le site est **public** (réponse 200).
+- Messagerie LWS : `contact@` (boîte) et `privacy@` ; SPF, DKIM et DMARC validés par Gmail.
+- Prochaines étapes : Google Search Console et Bing (sitemap), fiche d'établissement Google, liens des réseaux sociaux vers le site, RCCM / Id. Nat. et nom complet de l'hébergeur dans les mentions légales, relecture juridique.
