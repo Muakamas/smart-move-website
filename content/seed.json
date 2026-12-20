@@ -8,7 +8,8 @@
       "answer_fr": "SMART MOVE est une entreprise technologique congolaise de mobilité. Elle exploite sa propre flotte de véhicules (SMART MOVE FLEET) et développe une plateforme qui met en relation les clients et des prestataires indépendants disposant de véhicules avec chauffeur (SMART MOVE MARKETPLACE).",
       "answer_en": "SMART MOVE is a Congolese mobility technology company. It operates its own vehicle fleet (SMART MOVE FLEET) and is building a platform that connects customers with independent providers who have vehicles with drivers (SMART MOVE MARKETPLACE).",
       "answer_ln": "SMART MOVE ezali entreprise ya technologie ya transport na Congo. Ezali na mituka na yango moko (SMART MOVE FLEET), mpe ezali kosala plateforme oyo ekangisaka ba clients na ba partenaires oyo bazali na motuka mpe chauffeur (SMART MOVE MARKETPLACE).",
-      "order": 10
+      "order": 10,
+      "is_published": true
     },
     {
       "category": "general",
@@ -18,7 +19,8 @@
       "answer_fr": "Non. Les tricycles sont notre premier moyen de développement, mais notre plateforme est conçue pour plusieurs catégories de véhicules : motos, voitures, utilitaires, minibus et camions. Elles sont ouvertes progressivement.",
       "answer_en": "No. Tricycles are our first operational vehicle, but our platform is designed for several vehicle categories: motorbikes, cars, vans, minibuses and trucks. They are opened gradually.",
       "answer_ln": "Te. Tobandaki na ba tricycle, kasi plateforme na biso esalemi mpo na kosalela mituka ndenge na ndenge: ba moto, ba voiture, ba camionnette, ba minibus mpe ba camion. Tokobakisa yango mokemoke.",
-      "order": 20
+      "order": 20,
+      "is_published": true
     },
     {
       "category": "general",
@@ -28,7 +30,8 @@
       "answer_fr": "Kinshasa est notre premier marché. L'état à jour de notre couverture est indiqué sur la page Tarifs et zones.",
       "answer_en": "Kinshasa is our first market. The up-to-date status of our coverage is shown on the Pricing and coverage page.",
       "answer_ln": "Kinshasa ezali esika tobandi kosala. Mpo na koyeba bisika oyo service na biso ezali sikoyo, tala page « Ntalo mpe bisika ».",
-      "order": 30
+      "order": 30,
+      "is_published": true
     },
     {
       "category": "clients",
@@ -38,7 +41,8 @@
       "answer_fr": "Depuis l'application SMART MOVE (bouton en haut du site), ou par téléphone auprès de notre service client. Si l'application n'est pas encore ouverte dans votre zone, inscrivez-vous sur la liste d'attente pour être prévenu. Les entreprises peuvent aussi nous présenter leurs besoins sur la page dédiée.",
       "answer_en": "Through the SMART MOVE app (button at the top of the website), or by phone with our customer service. If the app is not yet open in your area, join the waiting list to be notified. Businesses can also tell us about their needs on the dedicated page.",
       "answer_ln": "Okoki kosalela application ya SMART MOVE (finá bouton oyo ezali likoló ya site), to kobenga service client na biso. Soki application ezali naino te na quartier na yo, koma na liste ya bato oyo bazali kozela mpo tóyebisa yo ntango ekofungwama. Ba entreprise mpe ekoki koyebisa biso oyo esengeli na yango na page oyo ebongisami mpo na yango.",
-      "order": 40
+      "order": 40,
+      "is_published": true
     },
     {
       "category": "clients",
@@ -48,7 +52,8 @@
       "answer_fr": "Le prix est estimé selon le tarif publié par SMART MOVE, en fonction notamment du service, du type de véhicule et du trajet. Il s'affiche dans l'application avant que vous confirmiez la course.",
       "answer_en": "The price is estimated from the rates published by SMART MOVE, depending in particular on the service, the vehicle type and the route. It is shown in the app before you confirm the trip.",
       "answer_ln": "Prix etalelaka tarif ya SMART MOVE, service oyo olingi, lolenge ya motuka mpe nzela oyo okosala. Okomona prix na application liboso ya kondima mobembo.",
-      "order": 50
+      "order": 50,
+      "is_published": true
     },
     {
       "category": "drivers",
@@ -58,7 +63,8 @@
       "answer_fr": "Non. Vous pouvez postuler pour conduire les véhicules de SMART MOVE FLEET. Si vous possédez un véhicule avec chauffeur, consultez plutôt la page dédiée aux propriétaires.",
       "answer_en": "No. You can apply to drive SMART MOVE FLEET vehicles. If you own a vehicle with a driver, see the page for vehicle owners instead.",
       "answer_ln": "Te. Okoki kosenga mosala ya kotambwisa mituka ya SMART MOVE FLEET. Soki ozali na motuka mpe chauffeur, tala page oyo ebongisami mpo na bankolo ya mituka.",
-      "order": 60
+      "order": 60,
+      "is_published": true
     },
     {
       "category": "drivers",
@@ -68,7 +74,8 @@
       "answer_fr": "Chaque candidature est examinée par notre équipe. Si votre profil correspond à nos besoins actuels, nous vous contactons pour un entretien.",
       "answer_en": "Every application is reviewed by our team. If your profile matches our current needs, we will contact you for an interview.",
       "answer_ln": "Ekipi na biso etalaka ba candidature nyonso. Soki profil na yo ekokani na bato oyo tozali koluka, tokobenga yo mpo na entretien.",
-      "order": 70
+      "order": 70,
+      "is_published": true
     },
     {
       "category": "owners",
@@ -78,7 +85,8 @@
       "answer_fr": "Non. SMART MOVE MARKETPLACE accepte uniquement des véhicules proposés avec leur chauffeur.",
       "answer_en": "No. SMART MOVE MARKETPLACE only accepts vehicles offered with their driver.",
       "answer_ln": "Te. Na SMART MOVE MARKETPLACE, tondimaka kaka mituka oyo ezali na chauffeur.",
-      "order": 80
+      "order": 80,
+      "is_published": true
     },
     {
       "category": "owners",
@@ -88,7 +96,8 @@
       "answer_fr": "Les conditions du partenariat vous sont présentées par écrit lors de l'étude de votre dossier, avant tout engagement.",
       "answer_en": "Partnership terms are given to you in writing while your file is reviewed, before any commitment.",
       "answer_ln": "Ntango tozali kotala dossier na yo, tokoyebisa yo mibeko mpe makambo ya mbongo na mokanda, liboso ete ondima partenariat.",
-      "order": 90
+      "order": 90,
+      "is_published": true
     },
     {
       "category": "business",
@@ -98,7 +107,8 @@
       "answer_fr": "Nous étudions chaque besoin d'entreprise et adressons une proposition écrite adaptée. Décrivez votre besoin sur la page Solutions pour entreprises.",
       "answer_en": "We study each business need and send a tailored written proposal. Describe your need on the Business solutions page.",
       "answer_ln": "Totunaka entreprise mokomoko mpo na koyeba oyo esengeli na yango, mpe na nsima totindelaka yango proposition na mokanda. Yebisa biso oyo esengeli na yo na page « Solutions pour entreprises ».",
-      "order": 100
+      "order": 100,
+      "is_published": true
     },
     {
       "category": "safety",
@@ -108,7 +118,8 @@
       "answer_fr": "Utilisez le formulaire de contact en choisissant le sujet le plus proche. Notre équipe examine chaque signalement.",
       "answer_en": "Use the contact form and choose the closest subject. Our team reviews every report.",
       "answer_ln": "Salela formulaire ya contact mpe pona sujet oyo ekokani na problème na yo. Ekipi na biso ekotala message nyonso.",
-      "order": 110
+      "order": 110,
+      "is_published": true
     },
     {
       "category": "safety",
@@ -118,7 +129,8 @@
       "answer_fr": "Nous utilisons vos informations uniquement pour traiter votre demande. Les documents envoyés avec une candidature sont stockés de manière protégée et consultés seulement par les personnes habilitées. Voir notre politique de confidentialité.",
       "answer_en": "We only use your information to process your request. Documents sent with an application are stored securely and only viewed by authorised staff. See our privacy policy.",
       "answer_ln": "Tosalelaka ba informations oyo opesi biso kaka mpo na kosala demande na yo. Mikanda oyo otindi na candidature ebatelamaka malamu, mpe kaka bato ya équipe oyo bazali na autorisation nde bakoki kotala yango. Tala politique na biso ya confidentialité.",
-      "order": 120
+      "order": 120,
+      "is_published": true
     },
     {
       "category": "clients",
@@ -128,7 +140,8 @@
       "answer_fr": "Non. L'application SMART MOVE s'ouvre dans le navigateur de votre téléphone. Vous pouvez l'ajouter à l'écran d'accueil pour la retrouver comme une application classique : la page « Application » du site explique comment faire.",
       "answer_en": "No. The SMART MOVE app opens in your phone's browser. You can add it to your home screen to use it like a regular app: the “App” page of the website explains how.",
       "answer_ln": "Te. Application ya SMART MOVE efungwamaka na navigateur ya telefone na yo. Okoki kobakisa yango na écran d’accueil mpo omona yango lokola application ya solo. Page « Application » na site elakisi ndenge ya kosala yango.",
-      "order": 130
+      "order": 130,
+      "is_published": true
     },
     {
       "category": "clients",
@@ -138,7 +151,8 @@
       "answer_fr": "Dans l'application, touchez « Créer un compte client ou partenaire », puis indiquez votre nom, votre numéro de téléphone et un code personnel à 4 chiffres. Gardez ce code pour vous : il protège votre compte.",
       "answer_en": "In the app, tap “Create a customer or partner account”, then enter your name, phone number and a personal 4-digit code. Keep this code to yourself: it protects your account.",
       "answer_ln": "Na application, finá « Créer un compte client ou partenaire », na nsima kotisa kombo na yo, nimero ya telefone mpe code secret ya chiffres minei (4). Koyebisa moto mosusu code yango te, mpo ebatelaka compte na yo.",
-      "order": 140
+      "order": 140,
+      "is_published": true
     },
     {
       "category": "clients",
@@ -148,37 +162,41 @@
       "answer_fr": "Oui. Notre service client peut enregistrer votre demande par téléphone. Le numéro est indiqué sur la page Contact.",
       "answer_en": "Yes. Our customer service can take your request by phone. The number is shown on the Contact page.",
       "answer_ln": "Iyo. Service client na biso ekoki kokoma demande na yo na téléphone. Nimero na biso ezali na page « Contact ».",
-      "order": 150
+      "order": 150,
+      "is_published": true
     },
     {
       "category": "clients",
       "question_fr": "Que se passe-t-il si aucun véhicule n'est disponible ?",
       "question_en": "What happens if no vehicle is available?",
       "question_ln": "Soki motuka ya ofele ezali te, nini esalemaka?",
-      "answer_fr": "L'application peut vous montrer des véhicules actuellement occupés, avec un délai estimé. Vous pouvez indiquer votre intérêt et attendre : le chauffeur confirme après sa course en cours.",
-      "answer_en": "The app can show vehicles that are currently busy, with an estimated wait. You can register your interest and wait: the driver confirms after finishing the current trip.",
-      "answer_ln": "Application ekoki kolakisa yo mituka oyo ezali naino na mobembo, mpe ntango oyo okoki kozela. Okoki kolakisa ete olingi motuka mpe kozela. Chauffeur akoyanola na demande na yo soki asilisi mobembo oyo azali kosala.",
-      "order": 160
+      "answer_fr": "Si aucun véhicule correspondant à votre demande n'est disponible, l'application peut vous proposer d'autres véhicules disponibles. Vous pouvez choisir une autre catégorie ou réessayer un peu plus tard.",
+      "answer_en": "If no vehicle matching your request is available, the app may suggest other available vehicles. You can choose another category or try again a little later.",
+      "answer_ln": "Soki motuka oyo ekokani na demande na yo ezali te, application ekoki kolakisa yo mituka mosusu oyo ezali disponible. Okoki kopona catégorie mosusu to komeka lisusu mwa sima.",
+      "order": 160,
+      "is_published": true
     },
     {
       "category": "clients",
       "question_fr": "Comment payer ma course ?",
       "question_en": "How do I pay for my trip?",
       "question_ln": "Ndenge nini nakofuta mobembo na ngai?",
-      "answer_fr": "Le paiement se fait directement auprès du chauffeur, à la fin de la course, au prix estimé affiché avant votre confirmation. Le paiement dans l'application n'est pas encore disponible.",
-      "answer_en": "Payment is made directly to the driver at the end of the trip, at the estimated price shown before you confirmed. In-app payment is not available yet.",
-      "answer_ln": "Ofutaka chauffeur mbala moko na suka ya mobembo, na prix oyo omonaki liboso ya kondima. Naino, kofuta na kati ya application ezali te.",
-      "order": 170
+      "answer_fr": "Les moyens et modalités de paiement disponibles sont indiqués au moment de la commande ou confirmés par notre service client. Vérifiez toujours le montant avant de payer.",
+      "answer_en": "Available payment methods and terms are shown when you place your order or confirmed by our customer service. Always check the amount before paying.",
+      "answer_ln": "Ndenge mpe lolenge ya kofuta oyo ezali, ekomonisama ntango ozali kosala demande to service client na biso akoyebisa yo. Tala malamu montant liboso ya kofuta.",
+      "order": 170,
+      "is_published": true
     },
     {
       "category": "safety",
-      "question_fr": "Puis-je partager ma course avec un proche ?",
-      "question_en": "Can I share my trip with someone close?",
-      "question_ln": "Nakoki kotindela moto ya libota to moninga lien ya mobembo na ngai?",
-      "answer_fr": "Oui. Depuis l'application, vous pouvez envoyer à un proche un lien privé qui lui permet de suivre les étapes de votre course, sans créer de compte.",
-      "answer_en": "Yes. From the app, you can send someone close a private link that lets them follow the steps of your trip, without creating an account.",
-      "answer_ln": "Iyo. Na application, okoki kotindela moto ya libota to moninga lien ya sekele mpo alanda mobembo na yo, ata soki azali na compte te.",
-      "order": 180
+      "question_fr": "Comment suivre ma course ?",
+      "question_en": "How can I follow my trip?",
+      "question_ln": "Ndenge nini nakoki kolanda mobembo na ngai?",
+      "answer_fr": "Les informations de suivi disponibles pour votre course s'affichent dans l'application. Si vous avez besoin d'aide, contactez notre service client.",
+      "answer_en": "The trip-tracking information available for your ride is shown in the app. If you need help, contact our customer service.",
+      "answer_ln": "Ba informations ya kolanda mobembo na yo oyo ezali, ekomonana na application. Soki ozali na besoin ya lisungi, benga service client na biso.",
+      "order": 180,
+      "is_published": true
     }
   ],
   "legal": [
