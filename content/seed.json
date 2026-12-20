@@ -189,12 +189,12 @@
     },
     {
       "category": "safety",
-      "question_fr": "Comment suivre ma course ?",
-      "question_en": "How can I follow my trip?",
-      "question_ln": "Ndenge nini nakoki kolanda mobembo na ngai?",
-      "answer_fr": "Les informations de suivi disponibles pour votre course s'affichent dans l'application. Si vous avez besoin d'aide, contactez notre service client.",
-      "answer_en": "The trip-tracking information available for your ride is shown in the app. If you need help, contact our customer service.",
-      "answer_ln": "Ba informations ya kolanda mobembo na yo oyo ezali, ekomonana na application. Soki ozali na besoin ya lisungi, benga service client na biso.",
+      "question_fr": "Puis-je partager ma course avec un proche ?",
+      "question_en": "Can I share my trip with someone close?",
+      "question_ln": "Nakoki kotindela moto ya libota lien ya mobembo na ngai?",
+      "answer_fr": "Les options de suivi et de partage éventuellement disponibles pour votre course sont indiquées dans l'application. Pour connaître les possibilités actuellement actives, contactez notre service client.",
+      "answer_en": "Any trip-tracking and sharing options available for your ride are shown in the app. To confirm which features are currently active, contact our customer service.",
+      "answer_ln": "Ba options ya kolanda mpe kokabola mobembo, soki ezali, ekomonana na application. Mpo na koyeba oyo ezali kosala sikoyo, benga service client na biso.",
       "order": 180,
       "is_published": true
     }
